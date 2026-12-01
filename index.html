@@ -80,43 +80,60 @@
     padding: 18px 20px; margin-bottom: 16px;
   }
 
+  /* TURUNCU KARE QR OKUT ALANI */
   .qr-orange-panel {
     background: var(--orange-dark); border: 2px solid var(--orange);
-    border-radius: 2px; padding: 20px; margin-bottom: 16px;
+    border-radius: 2px; padding: 22px; margin-bottom: 16px;
   }
   .qr-orange-header {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(251, 146, 60, 0.45);
+    padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid rgba(251, 146, 60, 0.45);
   }
   .qr-orange-header h2 { font-size: 17px; color: #fff7ed; font-weight: 700; }
   .qr-orange-tag {
     background: var(--orange); color: #fff; font-size: 11px; font-weight: 700;
     padding: 4px 10px; border-radius: 2px; text-transform: uppercase;
   }
-  .qr-square-controls { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: stretch; }
-  @media (max-width: 800px) { .qr-square-controls { grid-template-columns: 1fr; } }
-  .qr-square-input {
-    background: #1f140e !important; border: 2px solid rgba(251, 146, 60, 0.8) !important;
-    border-radius: 2px !important; color: #fff !important; padding: 13px 14px !important;
-    font-size: 15px !important; outline: none;
+  .qr-action-row {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;
   }
-  .qr-square-input:focus { border-color: #fdba74 !important; }
-  .btn-cam-square {
-    background: var(--orange); color: #fff; border: 2px solid #fb923c; border-radius: 2px;
-    padding: 13px 22px; font-size: 14px; font-weight: 800; letter-spacing: 0.4px;
+  .btn-cam-big {
+    flex: 1; min-width: 240px; min-height: 68px;
+    background: var(--orange); color: #fff; border: 2px solid #fdba74; border-radius: 2px;
+    padding: 16px 26px; font-size: 18px; font-weight: 900; letter-spacing: 0.6px;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    gap: 8px; transition: 0.15s; text-transform: uppercase;
+    gap: 12px; transition: 0.15s; text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(234, 88, 12, 0.35);
   }
-  .btn-cam-square:hover { background: var(--orange-hover); }
-  .btn-cam-square.active-cam { background: #dc2626; border-color: #fca5a5; }
+  .btn-cam-big:hover { background: var(--orange-hover); transform: translateY(-1px); }
+  .btn-cam-big.active-cam { background: #dc2626; border-color: #fca5a5; }
+  .cam-emoji { font-size: 26px; line-height: 1; }
+
   .btn-open-square {
+    min-height: 68px;
     background: #472514; color: #ffedd5; border: 2px solid var(--orange); border-radius: 2px;
-    padding: 13px 16px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    padding: 14px 20px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   }
   .btn-open-square:hover { background: #5c301a; color: #fff; }
 
+  .manual-code-drawer {
+    display: none; margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed rgba(251, 146, 60, 0.45);
+  }
+  .manual-code-drawer.open {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch;
+  }
+  .qr-square-input {
+    flex: 1; min-width: 220px;
+    background: #1f140e !important; border: 2px solid rgba(251, 146, 60, 0.8) !important;
+    border-radius: 2px !important; color: #fff !important; padding: 12px 14px !important;
+    font-size: 15px !important; outline: none;
+  }
+  .qr-square-input:focus { border-color: #fdba74 !important; }
+
   #reader {
-    width: 100%; max-width: 420px; margin: 14px auto 0;
+    width: 100%; max-width: 420px; margin: 16px auto 0;
     border: 2px solid var(--orange); border-radius: 2px; overflow: hidden; display: none; background: #000;
   }
 
@@ -265,6 +282,23 @@
     padding: 24px; border-radius: 4px; width: 100%; max-width: 460px;
     box-shadow: 0 18px 45px rgba(0,0,0,0.65);
   }
+  .done-card {
+    background: var(--card); color: var(--text); border: 2px solid #22c55e;
+    padding: 24px; border-radius: 6px; width: 100%; max-width: 420px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.7); text-align: center;
+  }
+  .done-icon {
+    width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 999px;
+    background: rgba(34, 197, 94, 0.2); border: 2px solid #22c55e; color: #86efac;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;
+  }
+  .done-card h3 { font-size: 19px; color: #fff; margin-bottom: 8px; }
+  .done-detail {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 5px;
+    padding: 12px; margin: 12px 0 14px; font-size: 13.5px; color: var(--text); line-height: 1.5;
+  }
+  .done-timer-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
   .popup-header {
     display: flex; justify-content: space-between; align-items: center;
     padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
@@ -305,7 +339,6 @@
   }
   .popup-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* 100 mm x 100 mm TEK SAYFA QR ETİKET */
   .qr-modal-card {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     padding: 18px; border-radius: 6px; text-align: center;
@@ -352,7 +385,7 @@
     html, body {
       margin: 0 !important; padding: 0 !important; background: #fff !important; overflow: hidden !important;
     }
-    .container, #scanPopupModal, #pinModal, .qr-size-caption, .modal-actions { display: none !important; }
+    .container, #scanPopupModal, #pinModal, #donePopupModal, .qr-size-caption, .modal-actions { display: none !important; }
     #qrModal {
       display: block !important; position: static !important; inset: auto !important;
       padding: 0 !important; margin: 0 !important; background: #fff !important;
@@ -374,7 +407,7 @@
 <body>
 
 <div class="container">
-  <!-- EN YUKARIDAKİ BAR: SATILANLARIN SAĞINDA YÖNETİCİ -->
+  <!-- EN YUKARIDAKİ BAR -->
   <div class="top-bar">
     <div class="top-left-group">
       <div class="brand">
@@ -396,28 +429,35 @@
     </div>
   </div>
 
-  <!-- ANA SAYFA İÇERİĞİ (SADECE KAMERA / QR OKUTMA - ŞİFRE YOK) -->
+  <!-- ANA SAYFA İÇERİĞİ -->
   <div id="homeScreen">
     <div class="qr-orange-panel">
       <div class="qr-orange-header">
-        <h2>QR Okut & Stoktan Düş (Şifresiz Hızlı Kesim / Çıkış)</h2>
-        <span class="qr-orange-tag">Kamera & QR</span>
+        <h2>QR Okut & Stoktan Düş</h2>
+        <span class="qr-orange-tag">Hızlı Okutma</span>
       </div>
 
-      <div class="qr-square-controls">
-        <input type="text" id="scanInput" class="qr-square-input" placeholder="QR Kodunu okutun veya Stok Kodu yazın (Örn: GLV-...)..." autocomplete="off">
-        <button type="button" id="camSquareBtn" class="btn-cam-square" onclick="toggleCamera()">
-          📷 KAMERA OKUT
+      <div class="qr-action-row">
+        <button type="button" id="camSquareBtn" class="btn-cam-big" onclick="toggleCamera()">
+          <span class="cam-emoji">📷</span>
+          <span>KAMERA OKUT</span>
         </button>
-        <button type="button" class="btn-open-square" onclick="manualScanOpen()">
-          QR Kodunu Aç
+        <button type="button" id="openCodeDrawerBtn" class="btn-open-square" onclick="toggleManualCodeDrawer()">
+          ⌨ QR Kodunu Aç
         </button>
+      </div>
+
+      <!-- QR NUMARASI KUTUSU: SADECE QR KODUNU AÇ'A BASINCA AÇILIR -->
+      <div class="manual-code-drawer" id="manualCodeDrawer">
+        <input type="text" id="scanInput" class="qr-square-input" placeholder="Stok Kodu yazın veya okutun (Örn: GLV-...)..." autocomplete="off">
+        <button type="button" class="btn btn-primary" onclick="manualScanOpen()">Kodu Bul</button>
+        <button type="button" class="btn btn-dark" onclick="closeManualCodeDrawer()">Gizle</button>
       </div>
 
       <div id="reader"></div>
 
       <p style="color:#fed7aa; font-size:13px; margin-top:12px;">
-        <strong>KAMERA OKUT</strong> butonuna basarak veya el tipi okuyucu ile QR okutabilirsiniz. Stoktaki rulo okutulunca ortada kesim onay pop-up'ı açılır ve şifre sormadan stoktan düşülür.
+        <strong>KAMERA OKUT</strong> butonuna basarak doğrudan QR okutabilirsiniz. Onaylandığında <strong>Tamamlandı</strong> pop-up'ı açılır ve 3 saniye sonra otomatik kapanır.
       </p>
     </div>
   </div>
@@ -464,7 +504,6 @@
       </div>
     </div>
 
-    <!-- YÖNETİCİ İÇİNDE YENİ SAC EKLE FORMU -->
     <div class="panel" id="adminAddPanel">
       <div class="section-top-row">
         <h3>Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
@@ -677,7 +716,7 @@
   </div>
 </div>
 
-<!-- ORTADA AÇILAN QR İŞLEM POP-UP'I (ŞİFRESİZ KESİM / ÇIKIŞ) -->
+<!-- ORTADA AÇILAN QR İŞLEM POP-UP'I -->
 <div class="modal" id="scanPopupModal">
   <div class="popup-card">
     <div class="popup-header">
@@ -727,6 +766,21 @@
   </div>
 </div>
 
+<!-- TAMAMLANDI BİLDİRİM POP-UP'I (3 SN OTOMATİK KAPANIR) -->
+<div class="modal" id="donePopupModal">
+  <div class="done-card">
+    <div class="done-icon">✔</div>
+    <h3 id="donePopupTitle">Tamamlandı</h3>
+    <div id="donePopupDetail" class="done-detail"></div>
+    <div class="done-timer-note" id="doneTimerNote">3 saniye içinde otomatik kapanacak...</div>
+    <div style="display:flex; justify-content:center;">
+      <button type="button" class="btn btn-success" style="min-width:140px; justify-content:center;" onclick="closeDonePopup()">
+        Tamam
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- 100 MM X 100 MM TEK SAYFA QR ETİKET MODAL -->
 <div class="modal" id="qrModal">
   <div class="qr-modal-card">
@@ -772,7 +826,7 @@
   let items = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
   let isAdminUnlocked = false;
   let pendingAdminAction = null;
-  let currentView = "home"; // 'home' | 'admin' | 'stock' | 'sold'
+  let currentView = "home";
   let searchQuery = "";
   let selectedCategoryView = "ALL";
   let selectedThickness = "ALL";
@@ -781,6 +835,8 @@
   let popupItemId = null;
   let html5QrCode = null;
   let cameraActive = false;
+  let manualDrawerOpen = false;
+  let doneAutoCloseTimer = null;
 
   const syncEl = document.getElementById("syncStatus");
 
@@ -823,6 +879,44 @@
       console.warn("Firebase yazma uyarısı:", err);
     });
   }
+
+  window.showDonePopup = function(titleText, detailHtml) {
+    if (doneAutoCloseTimer) {
+      clearTimeout(doneAutoCloseTimer);
+      doneAutoCloseTimer = null;
+    }
+    document.getElementById("donePopupTitle").textContent = titleText || "Tamamlandı";
+    document.getElementById("donePopupDetail").innerHTML = detailHtml || "İşlem başarıyla tamamlandı.";
+    document.getElementById("doneTimerNote").textContent = "3 saniye içinde otomatik kapanacak...";
+    document.getElementById("donePopupModal").classList.add("open");
+
+    doneAutoCloseTimer = setTimeout(() => {
+      closeDonePopup();
+    }, 3000);
+  };
+
+  window.closeDonePopup = function() {
+    if (doneAutoCloseTimer) {
+      clearTimeout(doneAutoCloseTimer);
+      doneAutoCloseTimer = null;
+    }
+    document.getElementById("donePopupModal").classList.remove("open");
+  };
+
+  window.toggleManualCodeDrawer = function() {
+    manualDrawerOpen = !manualDrawerOpen;
+    const drawer = document.getElementById("manualCodeDrawer");
+    drawer.classList.toggle("open", manualDrawerOpen);
+    if (manualDrawerOpen) {
+      setTimeout(() => document.getElementById("scanInput").focus(), 40);
+    }
+  };
+
+  window.closeManualCodeDrawer = function() {
+    manualDrawerOpen = false;
+    document.getElementById("manualCodeDrawer").classList.remove("open");
+    document.getElementById("scanInput").value = "";
+  };
 
   function autoFormatThicknessInput(raw) {
     let cleaned = raw.replace(",", ".").replace(/[^0-9.]/g, "");
@@ -877,7 +971,6 @@
     updatePartialCutPreview();
   });
 
-  // Şifre Kontrolü (Yeni Sac Ekle ve Stoğum Şifreli)
   function requireAdmin(callback, titleText = "Yönetici Şifresi") {
     if (isAdminUnlocked) {
       callback();
@@ -922,7 +1015,7 @@
     isAdminUnlocked = false;
     currentView = "home";
     applyViewState();
-    alert("Yönetici oturumu kilitlendi.");
+    showDonePopup("Oturum Kilitlendi", "Yönetici şifresi tekrar kilitlendi.");
   };
 
   function applyViewState() {
@@ -1197,7 +1290,7 @@
     scanDebounce = setTimeout(() => {
       if (items.some(i => i.id.toUpperCase() === val)) {
         openScanPopupByCode(val);
-        scanInput.value = "";
+        closeManualCodeDrawer();
       }
     }, 180);
   });
@@ -1209,18 +1302,18 @@
       const val = this.value.trim().toUpperCase();
       if (!val) return;
       openScanPopupByCode(val);
-      scanInput.value = "";
+      closeManualCodeDrawer();
     }
   });
 
   window.manualScanOpen = function() {
     const val = scanInput.value.trim().toUpperCase();
     if (!val) {
-      alert("Lütfen bir stok kodu girin, QR okutun veya KAMERA OKUT butonuna basın.");
+      alert("Lütfen bir stok kodu girin veya okutun.");
       return;
     }
     openScanPopupByCode(val);
-    scanInput.value = "";
+    closeManualCodeDrawer();
   };
 
   window.setFullCutWeight = function() {
@@ -1340,7 +1433,6 @@
     popupItemId = null;
   };
 
-  // Şifresiz stoktan düşme / kesim onayı
   window.confirmCutFromPopup = function() {
     if (!popupItemId) return;
     const item = items.find(i => i.id === popupItemId);
@@ -1361,6 +1453,7 @@
     const now = new Date();
     const customerName = document.getElementById("popCustomerInput").value.trim() || "-";
     const remainingKg = totalKg - cutKg;
+    const oldCode = item.id;
 
     if (remainingKg === 0) {
       item.status = "OUT";
@@ -1372,7 +1465,10 @@
       saveDB();
       closeScanPopup();
       if (currentView === "sold") renderPages();
-      alert(`${item.id} kodlu rulonun tamamı (${formatKgWithTon(totalKg)}) stoktan düşüldü ve Satılanlar'a aktarıldı.`);
+      showDonePopup(
+        "Tamamlandı",
+        `<strong>${oldCode}</strong> kodlu rulo (<strong>${formatKgWithTon(totalKg)}</strong>) stoktan düşüldü ve <strong>Satılanlar</strong> listesine aktarıldı.`
+      );
     } else {
       const soldRecord = {
         id: item.id,
@@ -1413,7 +1509,11 @@
       saveDB();
       closeScanPopup();
       if (currentView === "stock" || currentView === "sold") renderPages();
-      showQRModal(remainingItem.id, `KALAN RULO (${item.id} Kalanı)`);
+      showDonePopup(
+        "Tamamlandı",
+        `<strong>${oldCode}</strong> kodlu rulodan <strong>${formatKgShort(cutKg)}</strong> satıldı.<br>Kalan <strong>${formatKgShort(remainingKg)}</strong> için yeni kod (<strong>${remainingItem.id}</strong>) ve QR etiket oluşturuldu.`
+      );
+      showQRModal(remainingItem.id, `KALAN RULO (${oldCode} Kalanı)`);
     }
   };
 
@@ -1436,17 +1536,20 @@
     saveDB();
     closeScanPopup();
     if (currentView === "stock") renderPages();
-    alert(item.id + " kodlu sac stoğa geri eklendi!");
+    showDonePopup(
+      "Tamamlandı",
+      `<strong>${item.id}</strong> kodlu rulo (<strong>${formatKgShort(item.weight)}</strong>) tekrar aktif stoğa eklendi.`
+    );
   };
 
   function setCamButtonState(isOn) {
     const btn = document.getElementById("camSquareBtn");
     cameraActive = isOn;
     if (isOn) {
-      btn.textContent = "⏹ KAMERAYI KAPAT";
+      btn.innerHTML = `<span class="cam-emoji">⏹</span><span>KAMERAYI KAPAT</span>`;
       btn.classList.add("active-cam");
     } else {
-      btn.textContent = "📷 KAMERA OKUT";
+      btn.innerHTML = `<span class="cam-emoji">📷</span><span>KAMERA OKUT</span>`;
       btn.classList.remove("active-cam");
     }
   }
@@ -1752,6 +1855,7 @@
       if (!confirm("Bu kaydı kalıcı olarak silmek istiyor musunuz?")) return;
       items = items.filter(i => i.id !== id);
       saveDB();
+      showDonePopup("Tamamlandı", `<strong>${id}</strong> kodlu kayıt kalıcı olarak silindi.`);
     }, "Kayıt Silme - Şifre");
   };
 
