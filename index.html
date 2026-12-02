@@ -80,7 +80,6 @@
     padding: 18px 20px; margin-bottom: 16px;
   }
 
-  /* TURUNCU KARE QR OKUT ALANI */
   .qr-orange-panel {
     background: var(--orange-dark); border: 2px solid var(--orange);
     border-radius: 2px; padding: 22px; margin-bottom: 16px;
@@ -447,7 +446,6 @@
         </button>
       </div>
 
-      <!-- QR NUMARASI KUTUSU: SADECE QR KODUNU AÇ'A BASINCA AÇILIR -->
       <div class="manual-code-drawer" id="manualCodeDrawer">
         <input type="text" id="scanInput" class="qr-square-input" placeholder="Stok Kodu yazın veya okutun (Örn: GLV-...)..." autocomplete="off">
         <button type="button" class="btn btn-primary" onclick="manualScanOpen()">Kodu Bul</button>
@@ -1257,11 +1255,11 @@
 
     document.getElementById("lblCode").textContent = item.id;
     document.getElementById("lblSpecs").innerHTML = `
-      <div><strong>Kategori:</strong> ${cat}</div>
+      <div><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
       <div><strong>Kalite:</strong> ${q}</div>
       <div><strong>Genişlik:</strong> ${item.width} mm</div>
       <div><strong>Kalınlık:</strong> ${formatThickness(item.thickness)} mm</div>
-      <div class="spec-full"><strong>Kilo:</strong> ${formatKgShort(item.weight)} • ${item.createdAt}</div>
+      <div class="spec-full"><strong>Tarih:</strong> ${item.createdAt}</div>
     `;
 
     const qrContainer = document.getElementById("qrcode");
