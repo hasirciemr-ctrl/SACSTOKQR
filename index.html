@@ -172,8 +172,9 @@
   .section-top-row h2, .section-top-row h3 { font-size: 16px; color: #fff; font-weight: 700; }
 
   .form-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-  @media (max-width: 1020px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 550px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-grid-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  @media (max-width: 1120px) { .form-grid, .form-grid-wall { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 550px) { .form-grid, .form-grid-wall { grid-template-columns: 1fr; } }
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   .form-group.full { grid-column: 1 / -1; }
   label { font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -192,6 +193,7 @@
   .badge-q { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
   .badge-cat-tosyali { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
   .badge-cat-ithal { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
+  .badge-wall { background: rgba(234, 88, 12, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); margin-left: 4px; }
 
   .cat-view-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .cat-view-btn {
@@ -240,8 +242,9 @@
   .summary-card strong { font-size: 18px; color: #fff; }
   .summary-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-  .admin-control-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
-  @media (max-width: 820px) { .admin-control-grid { grid-template-columns: 1fr; } }
+  .admin-control-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
+  @media (max-width: 980px) { .admin-control-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .admin-control-grid { grid-template-columns: 1fr; } }
   .admin-box {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 16px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
@@ -320,9 +323,14 @@
     margin-top: 8px; font-size: 12.5px; padding: 8px 10px; border-radius: 4px;
     background: rgba(255,255,255,0.04); border: 1px dashed var(--border);
   }
+  .wall-step-row {
+    display: flex; gap: 8px; align-items: center; margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .wall-step-row label { margin: 0; font-size: 11.5px; color: #fde68a; }
+  .wall-step-row input { flex: 1; min-width: 120px; padding: 7px 10px; font-size: 13px; }
   .popup-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME */
   .qr-modal-card {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     padding: 18px; border-radius: 6px; text-align: center;
@@ -442,9 +450,17 @@
         <div class="admin-box">
           <div>
             <h4>+ Yeni Sac Ekle</h4>
-            <p>İthal veya Tosyalı yeni rulo sac girişi yap ve 100×100 mm QR etiket üret.</p>
+            <p>İthal veya Tosyalı tek rulo sac girişi yap ve 100×100 mm QR etiket üret.</p>
           </div>
-          <button type="button" class="btn btn-primary" onclick="openSection('add')">+ Yeni Sac Ekle Aç</button>
+          <button type="button" class="btn btn-primary" onclick="openSection('add')">+ Yeni Sac Ekle</button>
+        </div>
+
+        <div class="admin-box">
+          <div>
+            <h4>+ Duvar QR Sac Ekle</h4>
+            <p>Duvara yapıştırılacak tek QR ile büyük tonaj/kilo gir; her okutmada ayarlanan kilo kadar düş.</p>
+          </div>
+          <button type="button" class="btn btn-success" onclick="openSection('wallAdd')">+ Duvar QR Sac Ekle</button>
         </div>
 
         <div class="admin-box">
@@ -465,6 +481,7 @@
       </div>
     </div>
 
+    <!-- 1. YENİ SAC EKLE FORMU -->
     <div class="panel" id="adminAddPanel">
       <div class="section-top-row">
         <h3>Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
@@ -504,6 +521,56 @@
         <div class="form-group full">
           <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:15px;">
             + Ürünü Ekle ve QR Oluştur
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. DUVAR QR SAC EKLE FORMU (TEK QR + HER OKUTMADA AYARLANAN KİLO DÜŞER) -->
+    <div class="panel" id="adminWallAddPanel" style="border-color: rgba(251, 146, 60, 0.65);">
+      <div class="section-top-row">
+        <h3>+ Duvar QR Sac Ekle (Tek QR • Her Okutmada Ayarlanan Kilo Düşer)</h3>
+        <span class="badge badge-wall">DUVAR QR</span>
+      </div>
+      <form id="wallAddForm" class="form-grid-wall">
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="wallCategory" required>
+            <option value="İTHAL" selected>İTHAL</option>
+            <option value="TOSYALI">TOSYALI</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kalite</label>
+          <select id="wallQuality" required>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="A3">A3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Genişlik (mm)</label>
+          <input type="number" id="wallWidth" step="any" placeholder="Örn: 1250" required>
+        </div>
+        <div class="form-group">
+          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(020 → 0.20)</span></label>
+          <input type="text" id="wallThickness" inputmode="decimal" placeholder="Örn: 020" required>
+        </div>
+        <div class="form-group">
+          <label>Toplam Kilo (kg) <span style="color:#fde68a; font-weight:400;">(Örn: 1500000 = 1500 T)</span></label>
+          <input type="text" id="wallWeight" inputmode="numeric" placeholder="Örn: 1500000" required>
+        </div>
+        <div class="form-group">
+          <label>Her Okutmada Düşecek (kg) <span style="color:#86efac; font-weight:400;">(Örn: 6000)</span></label>
+          <input type="text" id="wallStepKg" inputmode="numeric" placeholder="Örn: 6000" value="6000" required>
+        </div>
+        <div class="form-group full">
+          <label>Not / Duvar Konumu (Opsiyonel)</label>
+          <input type="text" id="wallNote" placeholder="Örn: Kesim Hattı Duvar QR">
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-success" style="width:100%; justify-content:center; padding:12px; font-size:15px;">
+            + Duvar QR Oluştur ve Yazdır
           </button>
         </div>
       </form>
@@ -702,11 +769,18 @@
     <div id="popCutForm" style="display:none; margin-bottom:14px;">
       <div class="partial-cut-box">
         <div class="partial-cut-top">
-          <label style="margin:0; color:#f8fafc;">Kesilen Kilo (kg) <span style="color:#fde68a; font-weight:400;">(Örn: 1500)</span></label>
-          <button type="button" class="btn btn-dark btn-sm" onclick="setFullCutWeight()">Tamamı</button>
+          <label style="margin:0; color:#f8fafc;">Kesilen / Düşülen Kilo (kg)</label>
+          <button type="button" class="btn btn-dark btn-sm" id="popFullOrStepBtn" onclick="setFullCutWeight()">Tamamı</button>
         </div>
-        <input type="text" id="popCutWeightInput" inputmode="numeric" placeholder="Örn: 1500" style="width:100%;">
+        <input type="text" id="popCutWeightInput" inputmode="numeric" placeholder="Örn: 6000" style="width:100%;">
         <div id="partialCutSummary" class="partial-cut-summary"></div>
+
+        <!-- DUVAR QR OKUTMA DÜŞÜM AYARI -->
+        <div class="wall-step-row" id="wallStepSettingBox" style="display:none;">
+          <label for="popWallStepInput">Her Okutmada Düşecek Ayarı (kg):</label>
+          <input type="text" id="popWallStepInput" inputmode="numeric" placeholder="Örn: 6000">
+          <button type="button" class="btn btn-dark btn-sm" onclick="saveWallStepSetting()">Ayarı Kaydet</button>
+        </div>
       </div>
 
       <label style="display:block; margin-bottom:6px;">Müşteri / Firma Adı (Opsiyonel)</label>
@@ -909,6 +983,16 @@
     return `${kg.toLocaleString("tr-TR")} kg`;
   }
 
+  function attachOnlyDigits(elId, onChangeCb) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.addEventListener("input", function() {
+      const cleaned = this.value.replace(/[^0-9]/g, "");
+      if (this.value !== cleaned) this.value = cleaned;
+      if (typeof onChangeCb === "function") onChangeCb();
+    });
+  }
+
   const thicknessInput = document.getElementById("thickness");
   thicknessInput.addEventListener("input", function() {
     const formatted = autoFormatThicknessInput(this.value);
@@ -919,18 +1003,21 @@
     if (!isNaN(num) && num > 0) this.value = num.toFixed(2);
   });
 
-  const weightInput = document.getElementById("weight");
-  weightInput.addEventListener("input", function() {
-    const cleaned = this.value.replace(/[^0-9]/g, "");
-    if (this.value !== cleaned) this.value = cleaned;
+  const wallThicknessInput = document.getElementById("wallThickness");
+  wallThicknessInput.addEventListener("input", function() {
+    const formatted = autoFormatThicknessInput(this.value);
+    if (this.value !== formatted) this.value = formatted;
+  });
+  wallThicknessInput.addEventListener("blur", function() {
+    const num = parseFloat(this.value.replace(",", "."));
+    if (!isNaN(num) && num > 0) this.value = num.toFixed(2);
   });
 
-  const popCutWeightInput = document.getElementById("popCutWeightInput");
-  popCutWeightInput.addEventListener("input", function() {
-    const cleaned = this.value.replace(/[^0-9]/g, "");
-    if (this.value !== cleaned) this.value = cleaned;
-    updatePartialCutPreview();
-  });
+  attachOnlyDigits("weight");
+  attachOnlyDigits("wallWeight");
+  attachOnlyDigits("wallStepKg");
+  attachOnlyDigits("popCutWeightInput", updatePartialCutPreview);
+  attachOnlyDigits("popWallStepInput");
 
   function requireAdmin(callback, titleText = "Yönetici Şifresi") {
     if (isAdminUnlocked) {
@@ -1007,6 +1094,14 @@
         applyViewState();
         document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
       }, "Yeni Sac Ekle - Şifre");
+      return;
+    }
+    if (sec === "wallAdd") {
+      requireAdmin(() => {
+        currentView = "admin";
+        applyViewState();
+        document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
+      }, "Duvar QR Sac Ekle - Şifre");
       return;
     }
     if (sec === "stock") {
@@ -1144,7 +1239,7 @@
       currentView === "sold" ? "Açık ●" : `${soldItems.length} Kayıt →`;
   }
 
-  function generateCode() {
+  function generateCode(prefix = "GLV") {
     const now = new Date();
     const y = String(now.getFullYear()).slice(-2);
     const m = String(now.getMonth() + 1).padStart(2, "0");
@@ -1152,11 +1247,12 @@
     let code = "";
     do {
       const rand = Math.floor(1000 + Math.random() * 9000);
-      code = `GLV-${y}${m}${d}-${rand}`;
+      code = `${prefix}-${y}${m}${d}-${rand}`;
     } while (items.some(i => i.id === code));
     return code;
   }
 
+  // 1. Standart Yeni Sac Ekle
   document.getElementById("addForm").addEventListener("submit", function(e) {
     e.preventDefault();
     if (!isAdminUnlocked) {
@@ -1179,7 +1275,9 @@
 
     const now = new Date();
     const newItem = {
-      id: generateCode(),
+      id: generateCode("GLV"),
+      isWallQr: false,
+      deductStepKg: null,
       category: document.getElementById("category").value,
       quality: document.getElementById("quality").value,
       width: parseFloat(document.getElementById("width").value),
@@ -1200,20 +1298,73 @@
     showQRModal(newItem.id);
   });
 
+  // 2. Duvar QR Sac Ekle (Tek QR + Her Okutmada Ayarlanan Kilo Düşer)
+  document.getElementById("wallAddForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (!isAdminUnlocked) {
+      requireAdmin(() => {}, "Duvar QR Sac Ekle - Şifre");
+      return;
+    }
+
+    const formattedThick = autoFormatThicknessInput(document.getElementById("wallThickness").value);
+    const thickNum = parseFloat(formattedThick);
+    if (isNaN(thickNum) || thickNum <= 0) {
+      alert("Lütfen geçerli bir kalınlık girin (Örn: 020 veya 0.60).");
+      return;
+    }
+
+    const totalKgNum = parseKgInput(document.getElementById("wallWeight").value);
+    if (isNaN(totalKgNum) || totalKgNum <= 0) {
+      alert("Lütfen geçerli bir toplam kilo girin (Örn: 1500000).");
+      return;
+    }
+
+    const stepKgNum = parseKgInput(document.getElementById("wallStepKg").value);
+    if (isNaN(stepKgNum) || stepKgNum <= 0) {
+      alert("Lütfen her okutmada düşecek geçerli kilo girin (Örn: 6000).");
+      return;
+    }
+
+    const now = new Date();
+    const newWallItem = {
+      id: generateCode("DVR"),
+      isWallQr: true,
+      deductStepKg: stepKgNum,
+      category: document.getElementById("wallCategory").value,
+      quality: document.getElementById("wallQuality").value,
+      width: parseFloat(document.getElementById("wallWidth").value),
+      thickness: parseFloat(thickNum.toFixed(2)),
+      weight: totalKgNum,
+      note: document.getElementById("wallNote").value.trim() || "Duvar QR",
+      status: "IN",
+      createdAt: now.toLocaleString("tr-TR"),
+      soldAt: null,
+      soldAtMs: null,
+      soldIso: null,
+      customer: ""
+    };
+    items.unshift(newWallItem);
+    saveDB();
+    this.reset();
+    document.getElementById("wallCategory").value = "İTHAL";
+    document.getElementById("wallStepKg").value = "6000";
+    showQRModal(newWallItem.id, `DUVAR QR • Her Okutmada ${formatKgShort(stepKgNum)} Düşer`);
+  });
+
   window.showQRModal = function(id, subNoteText = "") {
     const item = items.find(i => i.id === id);
     if (!item) return;
 
     lastLabelItem = item;
-    lastLabelSubNote = subNoteText || "";
+    lastLabelSubNote = subNoteText || (item.isWallQr ? `DUVAR QR • Okutmada ${formatKgShort(item.deductStepKg || 6000)}` : "");
 
     const q = getQualityLabel(item);
     const cat = getCategoryLabel(item);
     document.getElementById("lblTitle").textContent = `${cat} GALVANİZ (${q})`;
 
     const subNoteEl = document.getElementById("lblSubNote");
-    if (subNoteText) {
-      subNoteEl.textContent = subNoteText;
+    if (lastLabelSubNote) {
+      subNoteEl.textContent = lastLabelSubNote;
       subNoteEl.style.display = "block";
     } else {
       subNoteEl.style.display = "none";
@@ -1366,8 +1517,31 @@
     if (!popupItemId) return;
     const item = items.find(i => i.id === popupItemId);
     if (!item) return;
-    popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
+    if (item.isWallQr) {
+      const stepVal = Math.max(1, Math.round(Number(item.deductStepKg || 6000)));
+      popCutWeightInput.value = String(stepVal);
+    } else {
+      popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
+    }
     updatePartialCutPreview();
+  };
+
+  window.saveWallStepSetting = function() {
+    if (!popupItemId) return;
+    const item = items.find(i => i.id === popupItemId);
+    if (!item || !item.isWallQr) return;
+
+    const newStep = parseKgInput(document.getElementById("popWallStepInput").value);
+    if (isNaN(newStep) || newStep <= 0) {
+      alert("Lütfen geçerli bir düşüm kilosu (kg) girin.");
+      return;
+    }
+
+    item.deductStepKg = newStep;
+    saveDB();
+    popCutWeightInput.value = String(newStep);
+    updatePartialCutPreview();
+    showDonePopup("Ayar Kaydedildi", `<strong>${item.id}</strong> Duvar QR için her okutmada düşecek kilo <strong>${formatKgShort(newStep)}</strong> olarak ayarlandı.`);
   };
 
   function updatePartialCutPreview() {
@@ -1380,7 +1554,7 @@
     const cutKg = parseKgInput(popCutWeightInput.value);
 
     if (isNaN(cutKg) || cutKg <= 0) {
-      summaryEl.innerHTML = `<span style="color:#fda4af;">Lütfen geçerli bir kesim kilosu (kg) girin.</span>`;
+      summaryEl.innerHTML = `<span style="color:#fda4af;">Lütfen geçerli bir kesim/düşüm kilosu (kg) girin.</span>`;
       return;
     }
     if (cutKg > totalKg) {
@@ -1389,6 +1563,18 @@
     }
 
     const remKg = totalKg - cutKg;
+    if (item.isWallQr) {
+      if (remKg === 0) {
+        summaryEl.innerHTML = `<span style="color:#86efac;"><strong>Son Düşüm:</strong> Kalan son ${formatKgWithTon(totalKg)} düşülecek ve Duvar QR tamamlanacak.</span>`;
+      } else {
+        summaryEl.innerHTML = `
+          <span style="color:#fde68a;"><strong>Duvar QR Düşümü:</strong> ${formatKgShort(cutKg)} düşülecek • </span>
+          <span style="color:#86efac;"><strong>Kalan Stok:</strong> ${formatKgWithTon(remKg)} (Aynı Duvar QR kalır)</span>
+        `;
+      }
+      return;
+    }
+
     if (remKg === 0) {
       summaryEl.innerHTML = `<span style="color:#86efac;"><strong>Tam Kesim:</strong> Rulonun tamamı (${formatKgWithTon(totalKg)}) Satılanlar'a aktarılacak.</span>`;
     } else {
@@ -1423,6 +1609,8 @@
     const cutForm = document.getElementById("popCutForm");
     const confirmCutBtn = document.getElementById("popConfirmCutBtn");
     const restoreBtn = document.getElementById("popRestoreBtn");
+    const wallStepBox = document.getElementById("wallStepSettingBox");
+    const fullOrStepBtn = document.getElementById("popFullOrStepBtn");
     const badge = document.getElementById("popupBadge");
 
     questionBox.style.display = "none";
@@ -1431,19 +1619,31 @@
     cutForm.style.display = "none";
     confirmCutBtn.style.display = "none";
     restoreBtn.style.display = "none";
+    wallStepBox.style.display = "none";
 
     if (item.status === "IN") {
-      document.getElementById("popupTitle").textContent = "Kesim Onayı";
+      document.getElementById("popupTitle").textContent = item.isWallQr ? "Duvar QR Düşüm Onayı" : "Kesim Onayı";
       document.getElementById("popDate").textContent = item.createdAt;
-      badge.textContent = "STOKTA MEVCUT";
+      badge.textContent = item.isWallQr ? "DUVAR QR • STOKTA" : "STOKTA MEVCUT";
       badge.className = "badge badge-in";
 
-      questionBox.textContent = `Bu sacı kesiyorsun, onaylıyor musun? (${item.id} • ${cat} • ${formatThickness(item.thickness)} mm • ${formatKgShort(item.weight)})`;
+      if (item.isWallQr) {
+        const defaultStep = Math.max(1, Math.round(Number(item.deductStepKg || 6000)));
+        const stepToUse = Math.min(defaultStep, Math.round(Number(item.weight || 0)));
+        questionBox.textContent = `Bu sacı kesiyorsun, onaylıyor musun? (${item.id} • Ayarlanan düşüm: ${formatKgShort(defaultStep)})`;
+        fullOrStepBtn.textContent = `Ayar (${formatKgShort(defaultStep)})`;
+        wallStepBox.style.display = "flex";
+        document.getElementById("popWallStepInput").value = String(defaultStep);
+        popCutWeightInput.value = String(stepToUse);
+      } else {
+        questionBox.textContent = `Bu sacı kesiyorsun, onaylıyor musun? (${item.id} • ${cat} • ${formatThickness(item.thickness)} mm • ${formatKgShort(item.weight)})`;
+        fullOrStepBtn.textContent = "Tamamı";
+        popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
+      }
+
       questionBox.style.display = "block";
       cutForm.style.display = "block";
       confirmCutBtn.style.display = "inline-flex";
-
-      popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
       updatePartialCutPreview();
     } else {
       document.getElementById("popupTitle").textContent = "Kesilmiş / Satılmış Sac";
@@ -1488,11 +1688,11 @@
     const cutKg = parseKgInput(popCutWeightInput.value);
 
     if (isNaN(cutKg) || cutKg <= 0) {
-      alert("Lütfen geçerli bir kesim kilosu (kg) girin.");
+      alert("Lütfen geçerli bir kesim/düşüm kilosu (kg) girin.");
       return;
     }
     if (cutKg > totalKg) {
-      alert(`Kesilen kilo (${formatKgShort(cutKg)}), rulo kilosundan (${formatKgShort(totalKg)}) büyük olamaz!`);
+      alert(`Girilen kilo (${formatKgShort(cutKg)}), mevcut kilodan (${formatKgShort(totalKg)}) fazla olamaz!`);
       return;
     }
 
@@ -1500,6 +1700,47 @@
     const customerName = document.getElementById("popCustomerInput").value.trim() || "-";
     const remainingKg = totalKg - cutKg;
     const oldCode = item.id;
+
+    if (item.isWallQr) {
+      const soldEntry = {
+        id: generateCode("SAT"),
+        sourceWallId: item.id,
+        category: getCategoryLabel(item),
+        quality: getQualityLabel(item),
+        width: item.width,
+        thickness: item.thickness,
+        weight: cutKg,
+        note: `${item.id} Duvar QR düşümü`,
+        status: "OUT",
+        createdAt: item.createdAt,
+        soldAt: now.toLocaleString("tr-TR"),
+        soldAtMs: now.getTime(),
+        soldIso: toIsoDate(now),
+        customer: customerName
+      };
+
+      items.unshift(soldEntry);
+
+      if (remainingKg === 0) {
+        item.weight = 0;
+        item.status = "OUT";
+        item.soldAt = now.toLocaleString("tr-TR");
+        item.soldAtMs = now.getTime();
+        item.soldIso = toIsoDate(now);
+        item.customer = customerName;
+      } else {
+        item.weight = remainingKg;
+      }
+
+      saveDB();
+      closeScanPopup();
+      if (currentView === "stock" || currentView === "sold") renderPages();
+      showDonePopup(
+        "Tamamlandı",
+        `<strong>${oldCode}</strong> Duvar QR'dan <strong>${formatKgShort(cutKg)}</strong> düşüldü.<br>Kalan Stok: <strong>${formatKgWithTon(remainingKg)}</strong>`
+      );
+      return;
+    }
 
     if (remainingKg === 0) {
       item.status = "OUT";
@@ -1533,7 +1774,9 @@
       };
 
       const remainingItem = {
-        id: generateCode(),
+        id: generateCode("GLV"),
+        isWallQr: false,
+        deductStepKg: null,
         category: getCategoryLabel(item),
         quality: getQualityLabel(item),
         width: item.width,
@@ -1572,6 +1815,23 @@
     if (soldMs === null || (Date.now() - soldMs) > SEVEN_DAYS_MS) {
       alert("1 haftalık (7 gün) stoğa geri ekleme süresi dolduğu için bu ürün geri alınamaz.");
       return;
+    }
+
+    if (item.sourceWallId) {
+      const wallParent = items.find(w => w.id === item.sourceWallId);
+      if (wallParent) {
+        wallParent.weight = Math.round(Number(wallParent.weight || 0)) + Math.round(Number(item.weight || 0));
+        wallParent.status = "IN";
+        items = items.filter(x => x.id !== item.id);
+        saveDB();
+        closeScanPopup();
+        if (currentView === "stock" || currentView === "sold") renderPages();
+        showDonePopup(
+          "Tamamlandı",
+          `<strong>${formatKgShort(item.weight)}</strong> geri alındı ve <strong>${wallParent.id}</strong> Duvar QR stoğuna eklendi.`
+        );
+        return;
+      }
     }
 
     item.status = "IN";
@@ -1850,23 +2110,28 @@
     const stockBody = document.getElementById("stockTableBody");
     stockBody.innerHTML = stockList.length === 0
       ? `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:25px;">Seçili filtreye uygun stok kaydı yok.</td></tr>`
-      : stockList.map(i => `
-        <tr>
-          <td><strong>${i.id}</strong></td>
-          <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
-          <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
-          <td>${i.width} mm</td>
-          <td><strong>${formatThickness(i.thickness)} mm</strong></td>
-          <td><strong>${formatKgShort(i.weight)}</strong> <small style="color:var(--muted);">(${(Number(i.weight || 0) / 1000).toFixed(3)} T)</small></td>
-          <td>${i.note || "-"}</td>
-          <td>${i.createdAt}</td>
-          <td style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button>
-            <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">Kesim Onayı</button>
-            <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
-          </td>
-        </tr>
-      `).join("");
+      : stockList.map(i => {
+        const wallBadge = i.isWallQr
+          ? `<span class="badge badge-wall">DUVAR QR (-${formatKgShort(i.deductStepKg || 6000)})</span>`
+          : "";
+        return `
+          <tr>
+            <td><strong>${i.id}</strong>${wallBadge}</td>
+            <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
+            <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
+            <td>${i.width} mm</td>
+            <td><strong>${formatThickness(i.thickness)} mm</strong></td>
+            <td><strong>${formatKgShort(i.weight)}</strong> <small style="color:var(--muted);">(${(Number(i.weight || 0) / 1000).toFixed(3)} T)</small></td>
+            <td>${i.note || "-"}</td>
+            <td>${i.createdAt}</td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button>
+              <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">${i.isWallQr ? "Düşüm / Ayar" : "Kesim Onayı"}</button>
+              <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
 
     const soldBody = document.getElementById("soldTableBody");
     soldBody.innerHTML = soldList.length === 0
@@ -1876,7 +2141,7 @@
         const canRestore = soldMs !== null && (Date.now() - soldMs) <= SEVEN_DAYS_MS;
         return `
           <tr>
-            <td><strong>${i.id}</strong></td>
+            <td><strong>${i.id}</strong>${i.sourceWallId ? `<span class="badge badge-wall">${i.sourceWallId}</span>` : ""}</td>
             <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
             <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
             <td>${i.width} mm</td>
