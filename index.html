@@ -331,7 +331,7 @@
   .wall-step-row input { flex: 1; min-width: 120px; padding: 7px 10px; font-size: 13px; }
   .popup-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME (QR SABİT 39mm, DEĞERLER -20% = 17.2pt) */
+  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME (KALINLIK YAZISI +15% BÜYÜK = 26pt) */
   .qr-modal-card {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     padding: 18px; border-radius: 6px; text-align: center;
@@ -363,20 +363,65 @@
     font-size: 10pt; font-weight: 900; letter-spacing: 0.3px; line-height: 1.02; text-align: center;
   }
   .label-specs-100 {
-    width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 1.4mm;
-    font-size: 17.2pt; font-weight: 900; line-height: 1.08; text-align: left;
-    border-top: 1.5px solid #000; padding-top: 1.2mm;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+    border-top: 1.5px solid #000;
+    padding-top: 1.2mm;
   }
-  .label-specs-100 div {
-    background: #f4f4f5; border: 1.5px solid #000; border-radius: 1mm;
-    padding: 0.8mm 1.4mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  .spec-row-top {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.5fr 0.5fr;
+    gap: 1.4mm;
   }
-  .label-specs-100 div strong {
-    font-size: 10pt; font-weight: 800;
+  .spec-row-bottom {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 1.4mm;
   }
-  .label-specs-100 .spec-full {
-    grid-column: 1 / -1; background: transparent; border: none;
-    padding: 0.2mm 0 0 0; font-size: 7pt; font-weight: 600; text-align: center; color: #222;
+  .spec-box {
+    background: #f4f4f5;
+    border: 1.5px solid #000;
+    border-radius: 1mm;
+    padding: 0.8mm 1.3mm;
+    font-size: 17pt;
+    font-weight: 900;
+    line-height: 1.08;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .spec-box strong {
+    font-size: 9.5pt;
+    font-weight: 800;
+  }
+  .spec-box.box-qual {
+    font-size: 13pt;
+    padding: 0.8mm 1mm;
+    text-align: center;
+  }
+  .spec-box.box-qual strong {
+    font-size: 8pt;
+  }
+  .spec-box.box-thick {
+    font-size: 26pt;
+    line-height: 1.02;
+    padding: 0.5mm 1.2mm;
+  }
+  .spec-box.box-thick strong {
+    font-size: 11pt;
+  }
+  .spec-full {
+    width: 100%;
+    font-size: 7pt;
+    font-weight: 600;
+    text-align: center;
+    color: #222;
+    padding-top: 0.2mm;
   }
   .modal-actions { display: flex; gap: 10px; justify-content: center; width: 100%; }
 </style>
@@ -1373,10 +1418,14 @@
 
     document.getElementById("lblCode").textContent = item.id;
     document.getElementById("lblSpecs").innerHTML = `
-      <div><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
-      <div><strong>Kalite:</strong> ${q}</div>
-      <div><strong>En:</strong> ${item.width} mm</div>
-      <div><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div>
+      <div class="spec-row-top">
+        <div class="spec-box"><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
+        <div class="spec-box box-qual"><strong>Kalite:</strong> ${q}</div>
+      </div>
+      <div class="spec-row-bottom">
+        <div class="spec-box"><strong>En:</strong> ${item.width}</div>
+        <div class="spec-box box-thick"><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div>
+      </div>
       <div class="spec-full">${item.createdAt}</div>
     `;
 
@@ -1433,19 +1482,28 @@
         .qr-wrap img { width: 39mm; height: 39mm; display: block; }
         .code { font-size: 10pt; font-weight: 900; letter-spacing: 0.3px; text-align: center; }
         .specs {
-          width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 1.4mm;
-          font-size: 17.2pt; font-weight: 900; line-height: 1.08; border-top: 1.5px solid #000; padding-top: 1.2mm;
+          width: 100%; display: flex; flex-direction: column; gap: 1mm;
+          border-top: 1.5px solid #000; padding-top: 1.2mm;
         }
-        .specs div {
-          border: 1.5px solid #000; background: #f4f4f5; padding: 0.8mm 1.4mm;
-          border-radius: 1mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        .row-top {
+          width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm;
         }
-        .specs div strong {
-          font-size: 10pt; font-weight: 800;
+        .row-bottom {
+          width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm;
         }
-        .specs .full {
-          grid-column: 1 / -1; border: none; background: transparent;
-          padding: 0.2mm 0 0 0; font-size: 7pt; font-weight: 600; text-align: center; color: #222;
+        .box {
+          border: 1.5px solid #000; background: #f4f4f5; padding: 0.8mm 1.3mm;
+          border-radius: 1mm; font-size: 17pt; font-weight: 900; line-height: 1.08;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .box strong { font-size: 9.5pt; font-weight: 800; }
+        .box-qual { font-size: 13pt; padding: 0.8mm 1mm; text-align: center; }
+        .box-qual strong { font-size: 8pt; }
+        .box-thick { font-size: 26pt; line-height: 1.02; padding: 0.5mm 1.2mm; }
+        .box-thick strong { font-size: 11pt; }
+        .full {
+          width: 100%; font-size: 7pt; font-weight: 600; text-align: center; color: #222;
+          padding-top: 0.2mm;
         }
       </style>
       </head>
@@ -1456,10 +1514,14 @@
           <div class="qr-wrap">${qrDataUrl ? `<img src="${qrDataUrl}" alt="QR">` : ""}</div>
           <div class="code">${item.id}</div>
           <div class="specs">
-            <div><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
-            <div><strong>Kalite:</strong> ${q}</div>
-            <div><strong>En:</strong> ${item.width} mm</div>
-            <div><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div>
+            <div class="row-top">
+              <div class="box"><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
+              <div class="box box-qual"><strong>Kalite:</strong> ${q}</div>
+            </div>
+            <div class="row-bottom">
+              <div class="box"><strong>En:</strong> ${item.width}</div>
+              <div class="box box-thick"><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div>
+            </div>
             <div class="full">${item.createdAt}</div>
           </div>
         </div>
