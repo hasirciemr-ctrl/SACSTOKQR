@@ -322,7 +322,7 @@
   }
   .popup-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* 100 mm x 100 mm QR ETİKET */
+  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME */
   .qr-modal-card {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     padding: 18px; border-radius: 6px; text-align: center;
@@ -332,14 +332,13 @@
   .qr-size-caption { font-size: 12px; color: var(--muted); }
   .label-box-100 {
     width: 100mm; height: 100mm; background: #fff; color: #000;
-    border: 2px solid #000; padding: 3mm;
+    border: 2px solid #000; padding: 2.5mm 3mm;
     display: flex; flex-direction: column; justify-content: space-between; align-items: center;
     overflow: hidden;
   }
   .label-box-100 h3 {
     font-size: 12.5pt; font-weight: 900; line-height: 1.15; width: 100%;
-    text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 1.5mm;
-    margin: 0;
+    text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 1.5mm; margin: 0;
   }
   .label-sub-note {
     font-size: 8.5pt; font-weight: 800; line-height: 1.1; color: #000; text-align: center;
@@ -352,8 +351,7 @@
     width: 34mm !important; height: 34mm !important; display: block;
   }
   .lbl-code-100 {
-    font-size: 12pt; font-weight: 900; letter-spacing: 0.6px; line-height: 1.15;
-    text-align: center;
+    font-size: 12pt; font-weight: 900; letter-spacing: 0.6px; line-height: 1.15; text-align: center;
   }
   .label-specs-100 {
     width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 2.5mm;
@@ -369,82 +367,6 @@
     padding: 0.5mm 0 0 0; font-size: 8pt; color: #222; text-align: center;
   }
   .modal-actions { display: flex; gap: 10px; justify-content: center; width: 100%; }
-
-  @page {
-    size: 100mm 100mm;
-    margin: 0mm;
-  }
-
-  @media print {
-    * {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    html, body {
-      width: 100mm !important;
-      height: 100mm !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #fff !important;
-      overflow: hidden !important;
-    }
-    .container, #scanPopupModal, #pinModal, #donePopupModal, .qr-size-caption, .modal-actions {
-      display: none !important;
-    }
-    #qrModal {
-      display: block !important;
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100mm !important;
-      height: 100mm !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: #fff !important;
-    }
-    .qr-modal-card {
-      display: block !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      background: #fff !important;
-      width: 100mm !important;
-      height: 100mm !important;
-    }
-    #printArea {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100mm !important;
-      height: 100mm !important;
-      margin: 0 !important;
-      padding: 2.5mm 3mm !important;
-      border: 2px solid #000 !important;
-      background: #fff !important;
-      color: #000 !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-    }
-    #printArea h3 {
-      padding-bottom: 1.5mm !important;
-      margin-bottom: 1mm !important;
-    }
-    #printArea #qrcode {
-      width: 34mm !important;
-      height: 34mm !important;
-      margin: 1mm auto !important;
-    }
-    #printArea #qrcode img, #printArea #qrcode canvas {
-      width: 34mm !important;
-      height: 34mm !important;
-    }
-    #printArea .label-specs-100 div {
-      padding: 1.2mm 2mm !important;
-    }
-  }
 </style>
 </head>
 <body>
@@ -818,10 +740,10 @@
   </div>
 </div>
 
-<!-- 100 MM X 100 MM TEK SAYFA QR ETİKET MODAL -->
+<!-- 100 MM X 100 MM QR ETİKET MODAL -->
 <div class="modal" id="qrModal">
   <div class="qr-modal-card">
-    <div class="qr-size-caption">Etiket Ölçüsü: <strong>100 mm × 100 mm</strong> (Tek Sayfa Çıktı)</div>
+    <div class="qr-size-caption">Etiket Ölçüsü: <strong>100 mm × 100 mm</strong></div>
     <div id="printArea" class="label-box-100">
       <h3 id="lblTitle">GALVANİZ RULO SAC</h3>
       <div id="lblSubNote" class="label-sub-note" style="display:none;"></div>
@@ -830,7 +752,7 @@
       <div id="lblSpecs" class="label-specs-100"></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-primary" onclick="window.print()">Etiketi Yazdır (100×100)</button>
+      <button class="btn btn-primary" onclick="printLabelClean()">Etiketi Yazdır (100×100)</button>
       <button class="btn btn-dark" onclick="closeModal()">Kapat</button>
     </div>
   </div>
@@ -870,6 +792,8 @@
   let selectedSoldThickness = "ALL";
   let selectedQuality = "ALL";
   let popupItemId = null;
+  let lastLabelItem = null;
+  let lastLabelSubNote = "";
   let html5QrCode = null;
   let cameraActive = false;
   let manualDrawerOpen = false;
@@ -1280,6 +1204,9 @@
     const item = items.find(i => i.id === id);
     if (!item) return;
 
+    lastLabelItem = item;
+    lastLabelSubNote = subNoteText || "";
+
     const q = getQualityLabel(item);
     const cat = getCategoryLabel(item);
     document.getElementById("lblTitle").textContent = `${cat} GALVANİZ (${q})`;
@@ -1311,6 +1238,88 @@
     });
 
     document.getElementById("qrModal").classList.add("open");
+  };
+
+  window.printLabelClean = function() {
+    if (!lastLabelItem) return;
+    const item = lastLabelItem;
+    const q = getQualityLabel(item);
+    const cat = getCategoryLabel(item);
+    const qrSourceCanvas = document.querySelector("#qrcode canvas");
+    const qrSourceImg = document.querySelector("#qrcode img");
+    const qrDataUrl = qrSourceCanvas ? qrSourceCanvas.toDataURL("image/png") : (qrSourceImg ? qrSourceImg.src : "");
+
+    const win = window.open("", "_blank", "width=460,height=480");
+    if (!win) {
+      alert("Pop-up engelleyici pencereyi açamadı. Tarayıcıdan izin verip tekrar deneyin.");
+      return;
+    }
+
+    win.document.open();
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="tr">
+      <head>
+      <meta charset="UTF-8">
+      <title>${item.id}</title>
+      <style>
+        @page { size: 100mm 100mm; margin: 0mm; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        html, body { width: 100mm; height: 100mm; margin: 0; padding: 0; background: #fff; color: #000; }
+        .sheet {
+          width: 100mm; height: 100mm;
+          border: 1.5px solid #000;
+          padding: 2.5mm 3mm;
+          display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+        }
+        .hdr {
+          width: 100%; text-align: center; font-size: 12pt; font-weight: 900;
+          border-bottom: 1.5px solid #000; padding-bottom: 1.5mm;
+        }
+        .sub { font-size: 8.5pt; font-weight: 800; text-align: center; }
+        .qr-wrap { width: 35mm; height: 35mm; display: flex; justify-content: center; align-items: center; }
+        .qr-wrap img { width: 35mm; height: 35mm; display: block; }
+        .code { font-size: 11.5pt; font-weight: 900; letter-spacing: 0.5px; text-align: center; }
+        .specs {
+          width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 2.5mm;
+          font-size: 11pt; border-top: 1.5px solid #000; padding-top: 2mm;
+        }
+        .specs div {
+          border: 1px solid #000; background: #f4f4f5; padding: 1.2mm 2mm;
+          border-radius: 1mm; white-space: nowrap;
+        }
+        .specs .full {
+          grid-column: 1 / -1; border: none; background: transparent;
+          padding: 0.5mm 0 0 0; font-size: 8pt; text-align: center; color: #222;
+        }
+      </style>
+      </head>
+      <body>
+        <div class="sheet">
+          <div class="hdr">${cat} GALVANİZ (${q})</div>
+          ${lastLabelSubNote ? `<div class="sub">${lastLabelSubNote}</div>` : ""}
+          <div class="qr-wrap">${qrDataUrl ? `<img src="${qrDataUrl}" alt="QR">` : ""}</div>
+          <div class="code">${item.id}</div>
+          <div class="specs">
+            <div><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
+            <div><strong>Kalite:</strong> ${q}</div>
+            <div><strong>Genişlik:</strong> ${item.width} mm</div>
+            <div><strong>Kalınlık:</strong> ${formatThickness(item.thickness)} mm</div>
+            <div class="full"><strong>Tarih:</strong> ${item.createdAt}</div>
+          </div>
+        </div>
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+              window.close();
+            }, 120);
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+    win.document.close();
   };
 
   window.closeModal = function() {
