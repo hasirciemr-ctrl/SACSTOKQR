@@ -79,6 +79,8 @@
     background: var(--card); border: 1px solid var(--border); border-radius: 8px;
     padding: 18px 20px; margin-bottom: 16px;
   }
+  .admin-form-panel { display: none; }
+  .admin-form-panel.open { display: block; }
 
   .qr-orange-panel {
     background: var(--orange-dark); border: 2px solid var(--orange);
@@ -331,7 +333,7 @@
   .wall-step-row input { flex: 1; min-width: 120px; padding: 7px 10px; font-size: 13px; }
   .popup-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME (KALINLIK YAZISI +15% BÜYÜK = 26pt) */
+  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME */
   .qr-modal-card {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     padding: 18px; border-radius: 6px; text-align: center;
@@ -501,7 +503,7 @@
             <h4>+ Yeni Sac Ekle</h4>
             <p>İthal veya Tosyalı tek rulo sac girişi yap ve 100×100 mm QR etiket üret.</p>
           </div>
-          <button type="button" class="btn btn-primary" onclick="openSection('add')">+ Yeni Sac Ekle</button>
+          <button type="button" class="btn btn-primary" id="btnOpenAddForm" onclick="toggleAdminForm('add')">+ Yeni Sac Ekle</button>
         </div>
 
         <div class="admin-box">
@@ -509,7 +511,7 @@
             <h4>+ Duvar QR Sac Ekle</h4>
             <p>Duvara yapıştırılacak tek QR ile büyük tonaj/kilo gir; her okutmada ayarlanan kilo kadar düş.</p>
           </div>
-          <button type="button" class="btn btn-success" onclick="openSection('wallAdd')">+ Duvar QR Sac Ekle</button>
+          <button type="button" class="btn btn-success" id="btnOpenWallForm" onclick="toggleAdminForm('wallAdd')">+ Duvar QR Sac Ekle</button>
         </div>
 
         <div class="admin-box">
@@ -530,10 +532,11 @@
       </div>
     </div>
 
-    <!-- 1. YENİ SAC EKLE FORMU -->
-    <div class="panel" id="adminAddPanel">
+    <!-- 1. YENİ SAC EKLE FORMU (VARSAYILAN KAPALI) -->
+    <div class="panel admin-form-panel" id="adminAddPanel">
       <div class="section-top-row">
         <h3>Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
+        <button type="button" class="btn btn-dark btn-sm" onclick="toggleAdminForm('add')">Kapat ▲</button>
       </div>
       <form id="addForm" class="form-grid">
         <div class="form-group">
@@ -575,11 +578,14 @@
       </form>
     </div>
 
-    <!-- 2. DUVAR QR SAC EKLE FORMU -->
-    <div class="panel" id="adminWallAddPanel" style="border-color: rgba(251, 146, 60, 0.65);">
+    <!-- 2. DUVAR QR SAC EKLE FORMU (VARSAYILAN KAPALI) -->
+    <div class="panel admin-form-panel" id="adminWallAddPanel" style="border-color: rgba(251, 146, 60, 0.65);">
       <div class="section-top-row">
         <h3>+ Duvar QR Sac Ekle (Tek QR • Her Okutmada Ayarlanan Kilo Düşer)</h3>
-        <span class="badge badge-wall">DUVAR QR</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="badge badge-wall">DUVAR QR</span>
+          <button type="button" class="btn btn-dark btn-sm" onclick="toggleAdminForm('wallAdd')">Kapat ▲</button>
+        </div>
       </div>
       <form id="wallAddForm" class="form-grid-wall">
         <div class="form-group">
@@ -908,6 +914,7 @@
   let isAdminUnlocked = false;
   let pendingAdminAction = null;
   let currentView = "home";
+  let activeAdminForm = null; // null | 'add' | 'wallAdd'
   let searchQuery = "";
   let selectedCategoryView = "ALL";
   let selectedThickness = "ALL";
@@ -1067,6 +1074,24 @@
   attachOnlyDigits("popCutWeightInput", updatePartialCutPreview);
   attachOnlyDigits("popWallStepInput");
 
+  function applyAdminFormsState() {
+    document.getElementById("adminAddPanel").classList.toggle("open", activeAdminForm === "add");
+    document.getElementById("adminWallAddPanel").classList.toggle("open", activeAdminForm === "wallAdd");
+  }
+
+  window.toggleAdminForm = function(formType) {
+    requireAdmin(() => {
+      activeAdminForm = (activeAdminForm === formType) ? null : formType;
+      currentView = "admin";
+      applyViewState();
+      if (activeAdminForm === "add") {
+        document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
+      } else if (activeAdminForm === "wallAdd") {
+        document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
+      }
+    }, formType === "wallAdd" ? "Duvar QR Sac Ekle - Şifre" : "Yeni Sac Ekle - Şifre");
+  };
+
   function requireAdmin(callback, titleText = "Yönetici Şifresi") {
     if (isAdminUnlocked) {
       callback();
@@ -1109,6 +1134,8 @@
 
   window.lockAdminSession = function() {
     isAdminUnlocked = false;
+    activeAdminForm = null;
+    applyAdminFormsState();
     currentView = "home";
     applyViewState();
     showDonePopup("Oturum Kilitlendi", "Yönetici şifresi tekrar kilitlendi.");
@@ -1119,6 +1146,7 @@
     document.getElementById("sectionAdmin").classList.toggle("open", currentView === "admin" && isAdminUnlocked);
     document.getElementById("sectionStock").classList.toggle("open", currentView === "stock" && isAdminUnlocked);
     document.getElementById("sectionSold").classList.toggle("open", currentView === "sold");
+    applyAdminFormsState();
 
     document.getElementById("btnTopAdmin").classList.toggle("active", currentView === "admin" || currentView === "stock");
     document.getElementById("btnTopSold").classList.toggle("active", currentView === "sold");
@@ -1137,19 +1165,11 @@
 
   window.openSection = function(sec) {
     if (sec === "add") {
-      requireAdmin(() => {
-        currentView = "admin";
-        applyViewState();
-        document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
-      }, "Yeni Sac Ekle - Şifre");
+      toggleAdminForm("add");
       return;
     }
     if (sec === "wallAdd") {
-      requireAdmin(() => {
-        currentView = "admin";
-        applyViewState();
-        document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
-      }, "Duvar QR Sac Ekle - Şifre");
+      toggleAdminForm("wallAdd");
       return;
     }
     if (sec === "stock") {
