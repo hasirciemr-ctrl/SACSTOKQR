@@ -211,7 +211,19 @@
     padding: 2px 6px; border-radius: 4px;
   }
 
-  /* AÇILIR KALINLIK FİLTRE KUTUSU & ARALIK FİLTRESİ */
+  .sold-date-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 14px; margin-bottom: 16px;
+  }
+  .sold-date-bar > label { margin: 0; font-size: 13px; color: #fff; font-weight: 700; }
+  .date-picker-input {
+    background: var(--card) !important; border: 1px solid var(--border) !important;
+    color: #fff !important; padding: 8px 12px !important; border-radius: 5px !important;
+    font-size: 13.5px !important; outline: none;
+  }
+  .date-picker-input:focus { border-color: var(--orange) !important; }
+
   .thickness-filter-box {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 6px;
     padding: 13px 15px; margin-bottom: 16px;
@@ -227,36 +239,24 @@
     padding: 3px 9px; border-radius: 4px; font-size: 11px; font-weight: 700;
   }
   .thickness-filter-body {
-    display: none;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
+    display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
   }
-  .thickness-filter-body.open {
-    display: block;
-  }
+  .thickness-filter-body.open { display: block; }
 
   .range-filter-bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
     background: var(--card); border: 1px solid var(--border); border-radius: 6px;
     padding: 10px 12px; margin-bottom: 12px;
   }
-  .range-filter-bar > span {
-    font-size: 12px; font-weight: 700; color: #fde68a;
-  }
+  .range-filter-bar > span { font-size: 12px; font-weight: 700; color: #fde68a; }
   .range-input {
     width: 115px; padding: 7px 10px !important; font-size: 13.5px !important;
     background: var(--card-2) !important; border: 1px solid var(--border) !important;
   }
   .range-result-pill {
     margin-left: auto;
-    background: rgba(34, 197, 94, 0.16);
-    border: 1px solid rgba(34, 197, 94, 0.45);
-    color: #86efac;
-    padding: 6px 12px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 700;
+    background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #86efac; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 700;
   }
 
   .thickness-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -301,6 +301,25 @@
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover { background: rgba(255,255,255,0.04); }
 
+  /* Satır Detay Kutusu (Detaylar Butonuna Basılınca Açılır) */
+  .row-detail-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid #38bdf8;
+    border-radius: 5px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .row-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    gap: 6px 14px;
+  }
+  .row-detail-grid span { color: var(--muted); font-weight: 600; }
+
   .modal {
     display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
     justify-content: center; align-items: center; z-index: 999; padding: 20px;
@@ -312,14 +331,20 @@
     padding: 24px; border-radius: 4px; width: 100%; max-width: 480px;
     box-shadow: 0 18px 45px rgba(0,0,0,0.65); max-height: 92vh; overflow-y: auto;
   }
+  .delete-card {
+    background: var(--card); color: var(--text); border: 2px solid var(--accent);
+    padding: 24px; border-radius: 6px; width: 100%; max-width: 420px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.7); text-align: center;
+  }
+  .delete-card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
+  .delete-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+
   .edit-card {
     background: var(--card); color: var(--text); border: 2px solid #3b82f6;
     padding: 24px; border-radius: 6px; width: 100%; max-width: 520px;
     box-shadow: 0 18px 45px rgba(0,0,0,0.7); max-height: 92vh; overflow-y: auto;
   }
-  .edit-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
-  }
+  .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
   @media (max-width: 520px) { .edit-grid { grid-template-columns: 1fr; } }
 
   .done-card {
@@ -415,37 +440,15 @@
     font-size: 10pt; font-weight: 900; letter-spacing: 0.3px; line-height: 1.02; text-align: center;
   }
   .label-specs-100 {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 1mm;
-    border-top: 1.5px solid #000;
-    padding-top: 1.2mm;
+    width: 100%; display: flex; flex-direction: column; gap: 1mm;
+    border-top: 1.5px solid #000; padding-top: 1.2mm;
   }
-  .spec-row-top {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1.5fr 0.5fr;
-    gap: 1.4mm;
-  }
-  .spec-row-bottom {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 0.72fr 1.28fr;
-    gap: 1.4mm;
-  }
+  .spec-row-top { width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm; }
+  .spec-row-bottom { width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm; }
   .spec-box {
-    background: #f4f4f5;
-    border: 1.5px solid #000;
-    border-radius: 1mm;
-    padding: 0.8mm 1.3mm;
-    font-size: 17pt;
-    font-weight: 900;
-    line-height: 1.08;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    background: #f4f4f5; border: 1.5px solid #000; border-radius: 1mm;
+    padding: 0.8mm 1.3mm; font-size: 17pt; font-weight: 900; line-height: 1.08;
+    text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .spec-box strong { font-size: 9.5pt; font-weight: 800; }
   .spec-box.box-qual { font-size: 13pt; padding: 0.8mm 1mm; text-align: center; }
@@ -508,7 +511,7 @@
       <div id="reader"></div>
 
       <p style="color:#fed7aa; font-size:13px; margin-top:12px;">
-        <strong>KAMERA OKUT</strong> butonuna basarak doğrudan QR okutabilirsiniz. Onaylandığında <strong>Tamamlandı</strong> pop-up'ı açılır ve 3 saniye sonra otomatik kapanır.
+        <strong>KAMERA OKUT</strong> butonuna basarak doğrudan QR okutabilirsiniz. Onaylandığında <strong>Tamamlandı</strong> pop-up'ı açılır ve 1,5 saniye sonra otomatik kapanır.
       </p>
     </div>
   </div>
@@ -562,7 +565,7 @@
       </div>
     </div>
 
-    <!-- 1. YENİ SAC EKLE FORMU (VARSAYILAN KAPALI) -->
+    <!-- 1. YENİ SAC EKLE FORMU -->
     <div class="panel admin-form-panel" id="adminAddPanel">
       <div class="section-top-row">
         <h3>Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
@@ -608,7 +611,7 @@
       </form>
     </div>
 
-    <!-- 2. DUVAR QR SAC EKLE FORMU (VARSAYILAN KAPALI) -->
+    <!-- 2. DUVAR QR SAC EKLE FORMU -->
     <div class="panel admin-form-panel" id="adminWallAddPanel" style="border-color: rgba(251, 146, 60, 0.65);">
       <div class="section-top-row">
         <h3>+ Duvar QR Sac Ekle (Tek QR • Her Okutmada Ayarlanan Kilo Düşer)</h3>
@@ -662,6 +665,7 @@
     </div>
   </div>
 
+  <!-- STOĞUM SAYFASI -->
   <div class="subpage-screen" id="sectionStock">
     <div class="subpage-topbar">
       <div class="subpage-title-group">
@@ -719,12 +723,11 @@
         </div>
 
         <div class="thickness-filter-body" id="thicknessFilterBody">
-          <!-- KALINLIK ARALIĞI FİLTRESİ (ÖRN: 050 - 055) -->
           <div class="range-filter-bar">
             <span>Kalınlık Aralığı (mm):</span>
-            <input type="text" id="thickMinInput" class="range-input" inputmode="decimal" placeholder="Min (Örn: 050)">
+            <input type="text" id="thickMinInput" class="range-input" inputmode="decimal" placeholder="Min (050)">
             <span>—</span>
-            <input type="text" id="thickMaxInput" class="range-input" inputmode="decimal" placeholder="Max (Örn: 055)">
+            <input type="text" id="thickMaxInput" class="range-input" inputmode="decimal" placeholder="Max (055)">
             <button type="button" class="btn btn-dark btn-sm" onclick="clearThicknessRange()">Temizle</button>
             <div class="range-result-pill" id="rangeSummaryPill">Tüm Kalınlıklar</div>
           </div>
@@ -747,13 +750,9 @@
             <tr>
               <th>Stok Kodu</th>
               <th>Kategori</th>
-              <th>Kalite</th>
-              <th>BVC Kodu</th>
               <th>Genişlik (mm)</th>
               <th>Kalınlık (mm)</th>
               <th>Kilo (kg)</th>
-              <th>Not / Konum</th>
-              <th>Giriş Tarihi</th>
               <th>İşlem</th>
             </tr>
           </thead>
@@ -763,6 +762,7 @@
     </div>
   </div>
 
+  <!-- SATILANLAR SAYFASI -->
   <div class="subpage-screen" id="sectionSold">
     <div class="subpage-topbar">
       <div class="subpage-title-group">
@@ -776,6 +776,15 @@
     </div>
 
     <div class="panel">
+      <!-- TARİH SEÇİCİ (VARSAYILAN BUGÜN, GEÇMİŞE DÖNÜK SEÇİLEBİLİR) -->
+      <div class="sold-date-bar">
+        <label for="soldDatePicker">Satış Tarihi:</label>
+        <input type="date" id="soldDatePicker" class="date-picker-input" onchange="onSoldDateChange(this.value)">
+        <button type="button" class="btn btn-dark btn-sm" onclick="setSoldDateToday()">Bugün</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnAllSoldDates" onclick="setSoldDateAll()">Tüm Tarihler</button>
+        <span id="soldActiveDateLabel" style="margin-left:auto; font-size:13px; font-weight:700; color:#86efac;"></span>
+      </div>
+
       <div class="thickness-filter-box">
         <div class="thickness-filter-top" onclick="toggleSoldThicknessFilterDrawer()">
           <span class="filter-title-label">
@@ -793,17 +802,17 @@
         <div class="summary-card">
           <small>Bugün Satılan (Günlük)</small>
           <strong id="dailySoldKg" style="color:#86efac;">0 kg</strong>
-          <span id="dailySoldCount">0 Satış (0.000 Ton)</span>
+          <span id="dailySoldCount">0 Satış</span>
         </div>
         <div class="summary-card">
           <small>Bu Ay Satılan (Aylık)</small>
           <strong id="monthlySoldKg" style="color:#fde68a;">0 kg</strong>
-          <span id="monthlySoldCount">0 Satış (0.000 Ton)</span>
+          <span id="monthlySoldCount">0 Satış</span>
         </div>
         <div class="summary-card">
-          <small>Listelenen Toplam</small>
+          <small>Seçili Görünüm Toplamı</small>
           <strong id="filteredSoldKg" style="color:#fda4af;">0 kg</strong>
-          <span id="filteredSoldCount">0 Satış (0.000 Ton)</span>
+          <span id="filteredSoldCount">0 Satış</span>
         </div>
       </div>
 
@@ -813,19 +822,27 @@
             <tr>
               <th>Stok Kodu</th>
               <th>Kategori</th>
-              <th>Kalite</th>
-              <th>BVC Kodu</th>
               <th>Genişlik (mm)</th>
               <th>Kalınlık (mm)</th>
               <th>Kilo (kg)</th>
-              <th>Müşteri / Firma</th>
-              <th>Çıkış Tarihi</th>
               <th>İşlem</th>
             </tr>
           </thead>
           <tbody id="soldTableBody"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- SİLME ONAY POP-UP'I -->
+<div class="modal" id="deleteConfirmModal">
+  <div class="delete-card">
+    <h3>Silme Onayı</h3>
+    <p id="deleteConfirmText">Bu ürünü silmek istediğinden emin misin?</p>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button type="button" class="btn btn-primary" onclick="confirmDeleteItem()">Evet, Sil</button>
+      <button type="button" class="btn btn-dark" onclick="closeDeleteModal()">Vazgeç</button>
     </div>
   </div>
 </div>
@@ -973,13 +990,13 @@
   </div>
 </div>
 
-<!-- TAMAMLANDI BİLDİRİM POP-UP'I (3 SN OTOMATİK KAPANIR) -->
+<!-- TAMAMLANDI BİLDİRİM POP-UP'I (1,5 SN OTOMATİK KAPANIR) -->
 <div class="modal" id="donePopupModal">
   <div class="done-card">
     <div class="done-icon">✔</div>
     <h3 id="donePopupTitle">Tamamlandı</h3>
     <div id="donePopupDetail" class="done-detail"></div>
-    <div class="done-timer-note" id="doneTimerNote">3 saniye içinde otomatik kapanacak...</div>
+    <div class="done-timer-note" id="doneTimerNote">1,5 saniye içinde otomatik kapanacak...</div>
     <div style="display:flex; justify-content:center;">
       <button type="button" class="btn btn-success" style="min-width:140px; justify-content:center;" onclick="closeDonePopup()">
         Tamam
@@ -1028,6 +1045,7 @@
 
   const ADMIN_PIN = "25";
   const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+  const DONE_POPUP_MS = 1500;
   const LOCAL_KEY = "sac_stok_db";
 
   let items = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
@@ -1044,8 +1062,12 @@
   let soldThickFilterOpen = false;
   let thickRangeMin = null;
   let thickRangeMax = null;
+  let expandedRowIds = {};
+  let selectedSoldDate = toIsoDate(new Date()); // Varsayılan bugün
+  let soldShowAllDates = false;
   let popupItemId = null;
   let editingItemId = null;
+  let pendingDeleteId = null;
   let lastLabelItem = null;
   let lastLabelSubNote = "";
   let html5QrCode = null;
@@ -1054,6 +1076,65 @@
   let doneAutoCloseTimer = null;
 
   const syncEl = document.getElementById("syncStatus");
+
+  function toIsoDate(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function syncSoldDateControls() {
+    const picker = document.getElementById("soldDatePicker");
+    const labelEl = document.getElementById("soldActiveDateLabel");
+    const allBtn = document.getElementById("btnAllSoldDates");
+    if (!picker || !labelEl) return;
+
+    if (soldShowAllDates) {
+      picker.value = "";
+      labelEl.textContent = "Gösterilen: Tüm Tarihler";
+      if (allBtn) allBtn.classList.add("active");
+    } else {
+      const target = selectedSoldDate || toIsoDate(new Date());
+      selectedSoldDate = target;
+      picker.value = target;
+      const isToday = target === toIsoDate(new Date());
+      labelEl.textContent = isToday ? `Bugün (${target})` : `Seçili Tarih: ${target}`;
+      if (allBtn) allBtn.classList.remove("active");
+    }
+  }
+
+  window.onSoldDateChange = function(val) {
+    if (!val) {
+      setSoldDateToday();
+      return;
+    }
+    selectedSoldDate = val;
+    soldShowAllDates = false;
+    syncSoldDateControls();
+    renderPages();
+  };
+
+  window.setSoldDateToday = function() {
+    selectedSoldDate = toIsoDate(new Date());
+    soldShowAllDates = false;
+    syncSoldDateControls();
+    renderPages();
+  };
+
+  window.setSoldDateAll = function() {
+    soldShowAllDates = !soldShowAllDates;
+    if (!soldShowAllDates && !selectedSoldDate) {
+      selectedSoldDate = toIsoDate(new Date());
+    }
+    syncSoldDateControls();
+    renderPages();
+  };
+
+  window.toggleRowDetails = function(id) {
+    expandedRowIds[id] = !expandedRowIds[id];
+    renderPages();
+  };
 
   onValue(connectedRef, (snap) => {
     const isConnected = snap.val() === true;
@@ -1102,12 +1183,12 @@
     }
     document.getElementById("donePopupTitle").textContent = titleText || "Tamamlandı";
     document.getElementById("donePopupDetail").innerHTML = detailHtml || "İşlem başarıyla tamamlandı.";
-    document.getElementById("doneTimerNote").textContent = "3 saniye içinde otomatik kapanacak...";
+    document.getElementById("doneTimerNote").textContent = "1,5 saniye içinde otomatik kapanacak...";
     document.getElementById("donePopupModal").classList.add("open");
 
     doneAutoCloseTimer = setTimeout(() => {
       closeDonePopup();
-    }, 3000);
+    }, DONE_POPUP_MS);
   };
 
   window.closeDonePopup = function() {
@@ -1192,7 +1273,6 @@
   attachThicknessFormatter("wallThickness");
   attachThicknessFormatter("editThickness");
 
-  // Kalınlık aralığı (Min - Max) inputları (Örn: 050 - 055 -> 0.50 - 0.55)
   attachThicknessFormatter("thickMinInput", applyThicknessRangeFromInputs);
   attachThicknessFormatter("thickMaxInput", applyThicknessRangeFromInputs);
 
@@ -1316,6 +1396,10 @@
     document.getElementById("btnTopAdmin").classList.toggle("active", currentView === "admin" || currentView === "stock");
     document.getElementById("btnTopSold").classList.toggle("active", currentView === "sold");
 
+    if (currentView === "sold") {
+      syncSoldDateControls();
+    }
+
     updateStats();
     if ((currentView === "stock" && isAdminUnlocked) || currentView === "sold") {
       renderPages();
@@ -1385,13 +1469,6 @@
     });
     renderPages();
   };
-
-  function toIsoDate(d = new Date()) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  }
 
   function parseSoldTimestamp(item) {
     if (item.soldAtMs) return Number(item.soldAtMs);
@@ -1485,7 +1562,6 @@
     return code;
   }
 
-  // 1. Yeni Sac Ekle (BVC kodu burada yok, sadece Düzenle'den girilir)
   document.getElementById("addForm").addEventListener("submit", function(e) {
     e.preventDefault();
     if (!isAdminUnlocked) {
@@ -1532,7 +1608,6 @@
     showQRModal(newItem.id);
   });
 
-  // 2. Duvar QR Sac Ekle
   document.getElementById("wallAddForm").addEventListener("submit", function(e) {
     e.preventDefault();
     if (!isAdminUnlocked) {
@@ -1586,7 +1661,6 @@
     showQRModal(newWallItem.id, `DUVAR QR • Her Okutmada ${formatKgShort(stepKgNum)} Düşer`);
   });
 
-  // STOK DÜZENLEME İŞLEMLERİ (BVC KODU BURADAN GİRİLİR)
   window.openEditModal = function(id) {
     requireAdmin(() => {
       const item = items.find(i => i.id === id);
@@ -1755,12 +1829,8 @@
           width: 100%; display: flex; flex-direction: column; gap: 1mm;
           border-top: 1.5px solid #000; padding-top: 1.2mm;
         }
-        .row-top {
-          width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm;
-        }
-        .row-bottom {
-          width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm;
-        }
+        .row-top { width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm; }
+        .row-bottom { width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm; }
         .box {
           border: 1.5px solid #000; background: #f4f4f5; padding: 0.8mm 1.3mm;
           border-radius: 1mm; font-size: 17pt; font-weight: 900; line-height: 1.08;
@@ -2351,7 +2421,7 @@
     if (thickRangeMin !== null || thickRangeMax !== null) {
       const minStr = thickRangeMin !== null ? thickRangeMin.toFixed(2) : "0.00";
       const maxStr = thickRangeMax !== null ? thickRangeMax.toFixed(2) : "∞";
-      thickText = `${minStr} - ${maxStr} mm Aralığı`;
+      thickText = `${minStr} - ${maxStr} mm`;
     } else if (selectedThickness !== "ALL") {
       thickText = `${selectedThickness} mm`;
     }
@@ -2363,9 +2433,9 @@
 
     const rangePill = document.getElementById("rangeSummaryPill");
     if (thickRangeMin !== null || thickRangeMax !== null) {
-      rangePill.textContent = `Aralık Toplamı: ${filteredByThickAndQual.length} Rulo • ${(filteredKg / 1000).toFixed(3)} Ton (${formatKgShort(filteredKg)})`;
+      rangePill.textContent = `Aralıkta ${filteredByThickAndQual.length} Rulo • ${(filteredKg / 1000).toFixed(3)} Ton (${formatKgShort(filteredKg)})`;
     } else {
-      rangePill.textContent = `Tüm Kalınlıklar: ${(filteredKg / 1000).toFixed(3)} Ton`;
+      rangePill.textContent = `Toplam: ${(filteredKg / 1000).toFixed(3)} Ton`;
     }
   }
 
@@ -2413,6 +2483,24 @@
     }
   }
 
+  function renderDetailBoxHtml(item) {
+    const q = getQualityLabel(item);
+    const bvc = item.bvcCode ? item.bvcCode : "-";
+    const note = item.note ? item.note : "-";
+    const dateVal = item.status === "OUT" ? (item.soldAt || item.createdAt || "-") : (item.createdAt || "-");
+    const dateLabel = item.status === "OUT" ? "Çıkış / Giriş" : "Giriş Tarihi";
+    return `
+      <div class="row-detail-box">
+        <div class="row-detail-grid">
+          <div><span>Kalite:</span> <strong>${q}</strong></div>
+          <div><span>BVC Kodu:</span> <strong>${bvc}</strong></div>
+          <div><span>${dateLabel}:</span> <strong>${dateVal}</strong></div>
+          <div><span>Konum / Not:</span> <strong>${note}</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
   window.renderPages = function() {
     if ((currentView === "stock" && !isAdminUnlocked)) return;
     if (currentView !== "stock" && currentView !== "sold") return;
@@ -2451,9 +2539,18 @@
       return matchThick && matchQual && matchFn(i);
     });
 
+    const todayStr = toIsoDate(new Date());
+    const monthStr = todayStr.slice(0, 7);
+
+    const allDailyItems = allSold.filter(i => parseRecordDate(i) === todayStr);
+    const allMonthlyItems = allSold.filter(i => parseRecordDate(i).startsWith(monthStr));
+    const allDailyKg = allDailyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
+    const allMonthlyKg = allMonthlyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
+
     const soldList = allSold.filter(i => {
       const matchThick = selectedSoldThickness === "ALL" || Number(i.thickness).toFixed(2) === selectedSoldThickness;
-      return matchThick && matchFn(i);
+      const matchDate = soldShowAllDates || (parseRecordDate(i) === (selectedSoldDate || todayStr));
+      return matchThick && matchDate && matchFn(i);
     });
 
     const stockKg = stockList.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
@@ -2465,53 +2562,42 @@
     document.getElementById("statWeight").textContent = formatKgShort(stockKg);
     document.getElementById("statWeightTon").textContent = (stockKg / 1000).toFixed(3) + " Ton";
 
-    const todayStr = toIsoDate(new Date());
-    const monthStr = todayStr.slice(0, 7);
-
-    const dailyItems = soldList.filter(i => parseRecordDate(i) === todayStr);
-    const monthlyItems = soldList.filter(i => parseRecordDate(i).startsWith(monthStr));
-
-    const dailyKg = dailyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
-    const monthlyKg = monthlyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
-
     document.getElementById("stockPageSummary").textContent = `${stockList.length} Kalem | ${formatKgWithTon(stockKg)}`;
     document.getElementById("soldPageSummary").textContent = `${soldList.length} Satış | ${formatKgWithTon(soldKg)}`;
 
-    document.getElementById("dailySoldKg").textContent = formatKgShort(dailyKg);
-    document.getElementById("dailySoldCount").textContent = `${dailyItems.length} Satış (${(dailyKg / 1000).toFixed(3)} Ton)`;
+    document.getElementById("dailySoldKg").textContent = formatKgShort(allDailyKg);
+    document.getElementById("dailySoldCount").textContent = `${allDailyItems.length} Satış (${todayStr})`;
 
-    document.getElementById("monthlySoldKg").textContent = formatKgShort(monthlyKg);
-    document.getElementById("monthlySoldCount").textContent = `${monthlyItems.length} Satış (${(monthlyKg / 1000).toFixed(3)} Ton)`;
+    document.getElementById("monthlySoldKg").textContent = formatKgShort(allMonthlyKg);
+    document.getElementById("monthlySoldCount").textContent = `${allMonthlyItems.length} Satış (${monthStr})`;
 
     document.getElementById("filteredSoldKg").textContent = formatKgShort(soldKg);
     document.getElementById("filteredSoldCount").textContent = `${soldList.length} Satış (${(soldKg / 1000).toFixed(3)} Ton)`;
 
     const stockBody = document.getElementById("stockTableBody");
     stockBody.innerHTML = stockList.length === 0
-      ? `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:25px;">Seçili filtreye uygun stok kaydı yok.</td></tr>`
+      ? `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:25px;">Seçili filtreye uygun stok kaydı yok.</td></tr>`
       : stockList.map(i => {
         const wallBadge = i.isWallQr
           ? `<span class="badge badge-wall">DUVAR QR (-${formatKgShort(i.deductStepKg || 6000)})</span>`
           : "";
-        const bvcHtml = i.bvcCode
-          ? `<span class="badge badge-bvc">${i.bvcCode}</span>`
-          : `<span style="color:var(--muted); font-size:12px;">-</span>`;
+        const isOpen = !!expandedRowIds[i.id];
         return `
           <tr>
             <td><strong>${i.id}</strong>${wallBadge}</td>
             <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
-            <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
-            <td>${bvcHtml}</td>
             <td>${i.width} mm</td>
             <td><strong>${formatThickness(i.thickness)} mm</strong></td>
-            <td><strong>${formatKgShort(i.weight)}</strong> <small style="color:var(--muted);">(${(Number(i.weight || 0) / 1000).toFixed(3)} T)</small></td>
-            <td>${i.note || "-"}</td>
-            <td>${i.createdAt}</td>
-            <td style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-blue btn-sm" onclick="openEditModal('${i.id}')">Düzenle</button>
-              <button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button>
-              <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">${i.isWallQr ? "Düşüm / Ayar" : "Kesim Onayı"}</button>
-              <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
+            <td><strong>${formatKgShort(i.weight)}</strong></td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-blue btn-sm" onclick="openEditModal('${i.id}')">Düzenle</button>
+                <button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button>
+                <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">${i.isWallQr ? "Düşüm / Ayar" : "Kesim Onayı"}</button>
+                <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
+                <button class="btn btn-dark btn-sm" onclick="toggleRowDetails('${i.id}')">${isOpen ? "Kapat" : "Detaylar"}</button>
+              </div>
+              ${isOpen ? renderDetailBoxHtml(i) : ""}
             </td>
           </tr>
         `;
@@ -2519,30 +2605,28 @@
 
     const soldBody = document.getElementById("soldTableBody");
     soldBody.innerHTML = soldList.length === 0
-      ? `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:25px;">Satılanlar listesinde kayıt yok.</td></tr>`
+      ? `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:25px;">Seçili tarih/filtrede satış kaydı yok.</td></tr>`
       : soldList.map(i => {
         const soldMs = parseSoldTimestamp(i);
         const canRestore = soldMs !== null && (Date.now() - soldMs) <= SEVEN_DAYS_MS;
-        const bvcHtml = i.bvcCode
-          ? `<span class="badge badge-bvc">${i.bvcCode}</span>`
-          : `<span style="color:var(--muted); font-size:12px;">-</span>`;
+        const isOpen = !!expandedRowIds[i.id];
         return `
           <tr>
             <td><strong>${i.id}</strong>${i.sourceWallId ? `<span class="badge badge-wall">${i.sourceWallId}</span>` : ""}</td>
             <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
-            <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
-            <td>${bvcHtml}</td>
             <td>${i.width} mm</td>
             <td><strong>${formatThickness(i.thickness)} mm</strong></td>
-            <td><strong>${formatKgShort(i.weight)}</strong> <small style="color:var(--muted);">(${(Number(i.weight || 0) / 1000).toFixed(3)} T)</small></td>
-            <td>${i.customer || "-"}</td>
-            <td>${i.soldAt || "-"}</td>
-            <td style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${canRestore
-                ? `<button class="btn btn-dark btn-sm" onclick="openScanPopupByCode('${i.id}')">Stoğa Geri Ekle (7 Gün İçinde)</button>`
-                : `<span style="color:var(--muted); font-size:12px;">7 gün geçti</span>`
-              }
-              <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
+            <td><strong>${formatKgShort(i.weight)}</strong></td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${canRestore
+                  ? `<button class="btn btn-dark btn-sm" onclick="openScanPopupByCode('${i.id}')">Stoğa Geri Ekle (7 Gün)</button>`
+                  : `<span style="color:var(--muted); font-size:12px; align-self:center;">7 gün geçti</span>`
+                }
+                <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
+                <button class="btn btn-dark btn-sm" onclick="toggleRowDetails('${i.id}')">${isOpen ? "Kapat" : "Detaylar"}</button>
+              </div>
+              ${isOpen ? renderDetailBoxHtml(i) : ""}
             </td>
           </tr>
         `;
@@ -2551,13 +2635,29 @@
 
   window.deleteItem = function(id) {
     requireAdmin(() => {
-      if (!confirm("Bu kaydı kalıcı olarak silmek istiyor musunuz?")) return;
-      items = items.filter(i => i.id !== id);
-      saveDB();
-      showDonePopup("Tamamlandı", `<strong>${id}</strong> kodlu kayıt kalıcı olarak silindi.`);
+      pendingDeleteId = id;
+      document.getElementById("deleteConfirmText").innerHTML =
+        `<strong>${id}</strong> kodlu ürünü silmek istediğinden emin misin?`;
+      document.getElementById("deleteConfirmModal").classList.add("open");
     }, "Kayıt Silme - Şifre");
   };
 
+  window.closeDeleteModal = function() {
+    document.getElementById("deleteConfirmModal").classList.remove("open");
+    pendingDeleteId = null;
+  };
+
+  window.confirmDeleteItem = function() {
+    if (!pendingDeleteId) return;
+    const idToDelete = pendingDeleteId;
+    items = items.filter(i => i.id !== idToDelete);
+    delete expandedRowIds[idToDelete];
+    saveDB();
+    closeDeleteModal();
+    showDonePopup("Tamamlandı", `<strong>${idToDelete}</strong> kodlu ürün silindi.`);
+  };
+
+  syncSoldDateControls();
   updateStats();
 </script>
 </body>
