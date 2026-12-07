@@ -22,10 +22,12 @@
     --orange-dark: #3b1e10;
     --success: #16a34a;
     --success-hover: #15803d;
+    --blue: #2563eb;
+    --blue-hover: #1d4ed8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg); color: var(--text); padding: 18px; line-height: 1.45; }
-  .container { max-width: 1220px; margin: 0 auto; }
+  .container { max-width: 1260px; margin: 0 auto; }
 
   .top-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -56,7 +58,6 @@
   }
   .top-nav-btn:hover { background: var(--card-3); border-color: #64748b; }
   .top-nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .top-nav-btn.add-btn.active { background: var(--orange); color: #fff; border-color: #fb923c; }
   .top-nav-btn.admin-btn.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
   .top-nav-btn small {
     font-size: 10.5px; opacity: 0.95; background: rgba(0,0,0,0.28);
@@ -71,6 +72,8 @@
   .btn-primary:hover { background: var(--accent-hover); }
   .btn-success { background: var(--success); color: #fff; }
   .btn-success:hover { background: var(--success-hover); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: var(--blue-hover); }
   .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
   .btn-dark:hover { background: var(--card-3); }
   .btn-sm { padding: 6px 11px; font-size: 12px; }
@@ -136,7 +139,7 @@
 
   .search-input {
     background: var(--card-2); border: 1px solid var(--border); color: var(--text);
-    padding: 8px 12px; border-radius: 5px; font-size: 13px; outline: none; min-width: 210px;
+    padding: 8px 12px; border-radius: 5px; font-size: 13px; outline: none; min-width: 220px;
   }
   .search-input:focus { border-color: var(--accent); }
 
@@ -151,9 +154,6 @@
   .kpi-card small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
   .kpi-card strong { font-size: 20px; color: #fff; font-weight: 700; }
   .kpi-card span { font-size: 12px; color: var(--muted); }
-
-  .collapsible-section { display: none; }
-  .collapsible-section.open { display: block; }
 
   .subpage-screen { display: none; min-height: calc(100vh - 95px); }
   .subpage-screen.open { display: block; }
@@ -193,6 +193,7 @@
   .badge-in { background: rgba(34, 197, 94, 0.2); color: #86efac; }
   .badge-out { background: rgba(225, 29, 72, 0.24); color: #fda4af; }
   .badge-q { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .badge-bvc { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.45); }
   .badge-cat-tosyali { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
   .badge-cat-ithal { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
   .badge-wall { background: rgba(234, 88, 12, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); margin-left: 4px; }
@@ -210,15 +211,54 @@
     padding: 2px 6px; border-radius: 4px;
   }
 
+  /* AÇILIR KALINLIK FİLTRE KUTUSU & ARALIK FİLTRESİ */
   .thickness-filter-box {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 6px;
-    padding: 14px; margin-bottom: 16px;
+    padding: 13px 15px; margin-bottom: 16px;
   }
   .thickness-filter-top {
     display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px; flex-wrap: wrap; gap: 8px;
+    flex-wrap: wrap; gap: 8px; cursor: pointer; user-select: none;
   }
-  .thickness-filter-top span { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .thickness-filter-top:hover .filter-title-label { color: #fff; }
+  .filter-title-label { font-size: 12.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
+  .filter-toggle-pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 3px 9px; border-radius: 4px; font-size: 11px; font-weight: 700;
+  }
+  .thickness-filter-body {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .thickness-filter-body.open {
+    display: block;
+  }
+
+  .range-filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 12px; margin-bottom: 12px;
+  }
+  .range-filter-bar > span {
+    font-size: 12px; font-weight: 700; color: #fde68a;
+  }
+  .range-input {
+    width: 115px; padding: 7px 10px !important; font-size: 13.5px !important;
+    background: var(--card-2) !important; border: 1px solid var(--border) !important;
+  }
+  .range-result-pill {
+    margin-left: auto;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #86efac;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
   .thickness-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .thick-chip {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
@@ -256,7 +296,7 @@
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th, td { padding: 12px 11px; text-align: left; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; background: var(--card-2); letter-spacing: 0.4px; }
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover { background: rgba(255,255,255,0.04); }
@@ -269,9 +309,19 @@
 
   .popup-card {
     background: var(--card); color: var(--text); border: 2px solid var(--orange);
-    padding: 24px; border-radius: 4px; width: 100%; max-width: 460px;
-    box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+    padding: 24px; border-radius: 4px; width: 100%; max-width: 480px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.65); max-height: 92vh; overflow-y: auto;
   }
+  .edit-card {
+    background: var(--card); color: var(--text); border: 2px solid #3b82f6;
+    padding: 24px; border-radius: 6px; width: 100%; max-width: 520px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.7); max-height: 92vh; overflow-y: auto;
+  }
+  .edit-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 520px) { .edit-grid { grid-template-columns: 1fr; } }
+
   .done-card {
     background: var(--card); color: var(--text); border: 2px solid #22c55e;
     padding: 24px; border-radius: 6px; width: 100%; max-width: 420px;
@@ -397,33 +447,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .spec-box strong {
-    font-size: 9.5pt;
-    font-weight: 800;
-  }
-  .spec-box.box-qual {
-    font-size: 13pt;
-    padding: 0.8mm 1mm;
-    text-align: center;
-  }
-  .spec-box.box-qual strong {
-    font-size: 8pt;
-  }
-  .spec-box.box-thick {
-    font-size: 26pt;
-    line-height: 1.02;
-    padding: 0.5mm 1.2mm;
-  }
-  .spec-box.box-thick strong {
-    font-size: 11pt;
-  }
+  .spec-box strong { font-size: 9.5pt; font-weight: 800; }
+  .spec-box.box-qual { font-size: 13pt; padding: 0.8mm 1mm; text-align: center; }
+  .spec-box.box-qual strong { font-size: 8pt; }
+  .spec-box.box-thick { font-size: 26pt; line-height: 1.02; padding: 0.5mm 1.2mm; }
+  .spec-box.box-thick strong { font-size: 11pt; }
   .spec-full {
-    width: 100%;
-    font-size: 7pt;
-    font-weight: 600;
-    text-align: center;
-    color: #222;
-    padding-top: 0.2mm;
+    width: 100%; font-size: 7pt; font-weight: 600; text-align: center; color: #222; padding-top: 0.2mm;
   }
   .modal-actions { display: flex; gap: 10px; justify-content: center; width: 100%; }
 </style>
@@ -517,7 +547,7 @@
         <div class="admin-box">
           <div>
             <h4>Stoğum</h4>
-            <p>İthal ve Tosyalı stokları görüntüle, kalınlık ve kaliteye göre filtrele, kayıt sil.</p>
+            <p>İthal ve Tosyalı stokları görüntüle, kalınlık aralığı ve kaliteye göre filtrele, düzenle.</p>
           </div>
           <button type="button" class="btn btn-dark" onclick="openSection('stock')">Stoğum Sayfasını Aç →</button>
         </div>
@@ -639,7 +669,7 @@
         <h2>Stoğum (Galvaniz Rulo Sac Sayfası)</h2>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, kalınlık veya kod ara..." oninput="syncSearch(this.value)">
+        <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, BVC, kalınlık veya kod..." oninput="syncSearch(this.value)">
         <span id="stockPageSummary" style="color:var(--muted); font-size:13px;"></span>
       </div>
     </div>
@@ -678,19 +708,36 @@
         </div>
       </div>
 
+      <!-- TIKLAYINCA AÇILAN KALINLIK & ARALIK FİLTRELEME -->
       <div class="thickness-filter-box">
-        <div class="thickness-filter-top">
-          <span>Kalınlığa Göre Filtrele (Tıkla ve Gör)</span>
+        <div class="thickness-filter-top" onclick="toggleThicknessFilterDrawer()">
+          <span class="filter-title-label">
+            <span>Kalınlığa Göre Filtrele (Tıkla ve Gör)</span>
+            <span class="filter-toggle-pill" id="thickFilterToggleBadge">Aç ▼</span>
+          </span>
           <strong id="selectedThicknessInfo" style="font-size:13px; color:#86efac;">Tümü Gösteriliyor</strong>
         </div>
-        <div class="thickness-chips" id="thicknessChips"></div>
 
-        <div class="quality-filter-row">
-          <span>Kalite:</span>
-          <button type="button" class="thick-chip active" id="qBtnALL" onclick="setQualityFilter('ALL')">Tümü</button>
-          <button type="button" class="thick-chip" id="qBtnA1" onclick="setQualityFilter('A1')">A1</button>
-          <button type="button" class="thick-chip" id="qBtnA2" onclick="setQualityFilter('A2')">A2</button>
-          <button type="button" class="thick-chip" id="qBtnA3" onclick="setQualityFilter('A3')">A3</button>
+        <div class="thickness-filter-body" id="thicknessFilterBody">
+          <!-- KALINLIK ARALIĞI FİLTRESİ (ÖRN: 050 - 055) -->
+          <div class="range-filter-bar">
+            <span>Kalınlık Aralığı (mm):</span>
+            <input type="text" id="thickMinInput" class="range-input" inputmode="decimal" placeholder="Min (Örn: 050)">
+            <span>—</span>
+            <input type="text" id="thickMaxInput" class="range-input" inputmode="decimal" placeholder="Max (Örn: 055)">
+            <button type="button" class="btn btn-dark btn-sm" onclick="clearThicknessRange()">Temizle</button>
+            <div class="range-result-pill" id="rangeSummaryPill">Tüm Kalınlıklar</div>
+          </div>
+
+          <div class="thickness-chips" id="thicknessChips"></div>
+
+          <div class="quality-filter-row">
+            <span>Kalite:</span>
+            <button type="button" class="thick-chip active" id="qBtnALL" onclick="setQualityFilter('ALL')">Tümü</button>
+            <button type="button" class="thick-chip" id="qBtnA1" onclick="setQualityFilter('A1')">A1</button>
+            <button type="button" class="thick-chip" id="qBtnA2" onclick="setQualityFilter('A2')">A2</button>
+            <button type="button" class="thick-chip" id="qBtnA3" onclick="setQualityFilter('A3')">A3</button>
+          </div>
         </div>
       </div>
 
@@ -701,6 +748,7 @@
               <th>Stok Kodu</th>
               <th>Kategori</th>
               <th>Kalite</th>
+              <th>BVC Kodu</th>
               <th>Genişlik (mm)</th>
               <th>Kalınlık (mm)</th>
               <th>Kilo (kg)</th>
@@ -722,18 +770,23 @@
         <h2>Satılanlar (Kesilen / Çıkış Yapılanlar Sayfası)</h2>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, kalınlık veya kod ara..." oninput="syncSearch(this.value)">
+        <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, BVC, kalınlık veya kod..." oninput="syncSearch(this.value)">
         <span id="soldPageSummary" style="color:var(--muted); font-size:13px;"></span>
       </div>
     </div>
 
     <div class="panel">
       <div class="thickness-filter-box">
-        <div class="thickness-filter-top">
-          <span>Satılanlarda Kalınlığa Göre Filtrele (Tıkla ve Gör)</span>
+        <div class="thickness-filter-top" onclick="toggleSoldThicknessFilterDrawer()">
+          <span class="filter-title-label">
+            <span>Satılanlarda Kalınlığa Göre Filtrele (Tıkla ve Gör)</span>
+            <span class="filter-toggle-pill" id="soldThickFilterToggleBadge">Aç ▼</span>
+          </span>
           <strong id="selectedSoldThicknessInfo" style="font-size:13px; color:#fde68a;">Tümü Gösteriliyor</strong>
         </div>
-        <div class="thickness-chips" id="soldThicknessChips"></div>
+        <div class="thickness-filter-body" id="soldThicknessFilterBody">
+          <div class="thickness-chips" id="soldThicknessChips"></div>
+        </div>
       </div>
 
       <div class="summary-grid">
@@ -761,6 +814,7 @@
               <th>Stok Kodu</th>
               <th>Kategori</th>
               <th>Kalite</th>
+              <th>BVC Kodu</th>
               <th>Genişlik (mm)</th>
               <th>Kalınlık (mm)</th>
               <th>Kilo (kg)</th>
@@ -773,6 +827,72 @@
         </table>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- STOK DÜZENLEME MODALI (BVC KODU BURADAN GİRİLİR) -->
+<div class="modal" id="editItemModal">
+  <div class="edit-card">
+    <div class="popup-header">
+      <h3 id="editModalTitle">Stok Kaydını Düzenle</h3>
+      <span class="badge badge-in" id="editCodeBadge"></span>
+    </div>
+
+    <form id="editItemForm">
+      <div class="edit-grid">
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="editCategory" required>
+            <option value="İTHAL">İTHAL</option>
+            <option value="TOSYALI">TOSYALI</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kalite</label>
+          <select id="editQuality" required>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="A3">A3</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label style="color:#7dd3fc;">BVC Kodu (Sadece Düzenle'den Girilir)</label>
+          <input type="text" id="editBvcCode" placeholder="Örn: BVC-2026-001">
+        </div>
+
+        <div class="form-group">
+          <label>Genişlik (mm)</label>
+          <input type="number" id="editWidth" step="any" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(020 → 0.20)</span></label>
+          <input type="text" id="editThickness" inputmode="decimal" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kilo (kg)</label>
+          <input type="text" id="editWeight" inputmode="numeric" required>
+        </div>
+
+        <div class="form-group" id="editWallStepGroup" style="display:none;">
+          <label>Her Okutmada Düşecek (kg)</label>
+          <input type="text" id="editWallStepKg" inputmode="numeric">
+        </div>
+
+        <div class="form-group full">
+          <label>Not / Konum</label>
+          <input type="text" id="editNote" placeholder="Örn: A Blok Raf 2">
+        </div>
+      </div>
+
+      <div class="popup-actions">
+        <button type="submit" class="btn btn-success">✔ Kaydet</button>
+        <button type="button" class="btn btn-dark" onclick="closeEditModal()">Vazgeç</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -914,13 +1034,18 @@
   let isAdminUnlocked = false;
   let pendingAdminAction = null;
   let currentView = "home";
-  let activeAdminForm = null; // null | 'add' | 'wallAdd'
+  let activeAdminForm = null;
   let searchQuery = "";
   let selectedCategoryView = "ALL";
   let selectedThickness = "ALL";
   let selectedSoldThickness = "ALL";
   let selectedQuality = "ALL";
+  let thickFilterOpen = false;
+  let soldThickFilterOpen = false;
+  let thickRangeMin = null;
+  let thickRangeMax = null;
   let popupItemId = null;
+  let editingItemId = null;
   let lastLabelItem = null;
   let lastLabelSubNote = "";
   let html5QrCode = null;
@@ -1048,29 +1173,69 @@
     });
   }
 
-  const thicknessInput = document.getElementById("thickness");
-  thicknessInput.addEventListener("input", function() {
-    const formatted = autoFormatThicknessInput(this.value);
-    if (this.value !== formatted) this.value = formatted;
-  });
-  thicknessInput.addEventListener("blur", function() {
-    const num = parseFloat(this.value.replace(",", "."));
-    if (!isNaN(num) && num > 0) this.value = num.toFixed(2);
-  });
+  function attachThicknessFormatter(elId, onAfterChange) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.addEventListener("input", function() {
+      const formatted = autoFormatThicknessInput(this.value);
+      if (this.value !== formatted) this.value = formatted;
+      if (typeof onAfterChange === "function") onAfterChange();
+    });
+    el.addEventListener("blur", function() {
+      const num = parseFloat(this.value.replace(",", "."));
+      if (!isNaN(num) && num > 0) this.value = num.toFixed(2);
+      if (typeof onAfterChange === "function") onAfterChange();
+    });
+  }
 
-  const wallThicknessInput = document.getElementById("wallThickness");
-  wallThicknessInput.addEventListener("input", function() {
-    const formatted = autoFormatThicknessInput(this.value);
-    if (this.value !== formatted) this.value = formatted;
-  });
-  wallThicknessInput.addEventListener("blur", function() {
-    const num = parseFloat(this.value.replace(",", "."));
-    if (!isNaN(num) && num > 0) this.value = num.toFixed(2);
-  });
+  attachThicknessFormatter("thickness");
+  attachThicknessFormatter("wallThickness");
+  attachThicknessFormatter("editThickness");
+
+  // Kalınlık aralığı (Min - Max) inputları (Örn: 050 - 055 -> 0.50 - 0.55)
+  attachThicknessFormatter("thickMinInput", applyThicknessRangeFromInputs);
+  attachThicknessFormatter("thickMaxInput", applyThicknessRangeFromInputs);
+
+  function applyThicknessRangeFromInputs() {
+    const minRaw = autoFormatThicknessInput(document.getElementById("thickMinInput").value);
+    const maxRaw = autoFormatThicknessInput(document.getElementById("thickMaxInput").value);
+    const minVal = parseFloat(minRaw);
+    const maxVal = parseFloat(maxRaw);
+
+    thickRangeMin = (!isNaN(minVal) && minVal > 0) ? minVal : null;
+    thickRangeMax = (!isNaN(maxVal) && maxVal > 0) ? maxVal : null;
+
+    if (thickRangeMin !== null || thickRangeMax !== null) {
+      selectedThickness = "ALL";
+    }
+    renderPages();
+  }
+
+  window.clearThicknessRange = function() {
+    document.getElementById("thickMinInput").value = "";
+    document.getElementById("thickMaxInput").value = "";
+    thickRangeMin = null;
+    thickRangeMax = null;
+    renderPages();
+  };
+
+  window.toggleThicknessFilterDrawer = function() {
+    thickFilterOpen = !thickFilterOpen;
+    document.getElementById("thicknessFilterBody").classList.toggle("open", thickFilterOpen);
+    document.getElementById("thickFilterToggleBadge").textContent = thickFilterOpen ? "Kapat ▲" : "Aç ▼";
+  };
+
+  window.toggleSoldThicknessFilterDrawer = function() {
+    soldThickFilterOpen = !soldThickFilterOpen;
+    document.getElementById("soldThicknessFilterBody").classList.toggle("open", soldThickFilterOpen);
+    document.getElementById("soldThickFilterToggleBadge").textContent = soldThickFilterOpen ? "Kapat ▲" : "Aç ▼";
+  };
 
   attachOnlyDigits("weight");
   attachOnlyDigits("wallWeight");
   attachOnlyDigits("wallStepKg");
+  attachOnlyDigits("editWeight");
+  attachOnlyDigits("editWallStepKg");
   attachOnlyDigits("popCutWeightInput", updatePartialCutPreview);
   attachOnlyDigits("popWallStepInput");
 
@@ -1320,6 +1485,7 @@
     return code;
   }
 
+  // 1. Yeni Sac Ekle (BVC kodu burada yok, sadece Düzenle'den girilir)
   document.getElementById("addForm").addEventListener("submit", function(e) {
     e.preventDefault();
     if (!isAdminUnlocked) {
@@ -1343,6 +1509,7 @@
     const now = new Date();
     const newItem = {
       id: generateCode("GLV"),
+      bvcCode: "",
       isWallQr: false,
       deductStepKg: null,
       category: document.getElementById("category").value,
@@ -1365,6 +1532,7 @@
     showQRModal(newItem.id);
   });
 
+  // 2. Duvar QR Sac Ekle
   document.getElementById("wallAddForm").addEventListener("submit", function(e) {
     e.preventDefault();
     if (!isAdminUnlocked) {
@@ -1394,6 +1562,7 @@
     const now = new Date();
     const newWallItem = {
       id: generateCode("DVR"),
+      bvcCode: "",
       isWallQr: true,
       deductStepKg: stepKgNum,
       category: document.getElementById("wallCategory").value,
@@ -1415,6 +1584,87 @@
     document.getElementById("wallCategory").value = "İTHAL";
     document.getElementById("wallStepKg").value = "6000";
     showQRModal(newWallItem.id, `DUVAR QR • Her Okutmada ${formatKgShort(stepKgNum)} Düşer`);
+  });
+
+  // STOK DÜZENLEME İŞLEMLERİ (BVC KODU BURADAN GİRİLİR)
+  window.openEditModal = function(id) {
+    requireAdmin(() => {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      editingItemId = item.id;
+      document.getElementById("editCodeBadge").textContent = item.id;
+      document.getElementById("editCategory").value = getCategoryLabel(item);
+      document.getElementById("editQuality").value = getQualityLabel(item);
+      document.getElementById("editBvcCode").value = item.bvcCode || "";
+      document.getElementById("editWidth").value = item.width;
+      document.getElementById("editThickness").value = Number(item.thickness).toFixed(2);
+      document.getElementById("editWeight").value = Math.round(Number(item.weight || 0));
+      document.getElementById("editNote").value = (item.note && item.note !== "-") ? item.note : "";
+
+      const wallGroup = document.getElementById("editWallStepGroup");
+      if (item.isWallQr) {
+        wallGroup.style.display = "flex";
+        document.getElementById("editWallStepKg").value = Math.round(Number(item.deductStepKg || 6000));
+      } else {
+        wallGroup.style.display = "none";
+      }
+
+      document.getElementById("editItemModal").classList.add("open");
+    }, "Kayıt Düzenleme - Şifre");
+  };
+
+  window.closeEditModal = function() {
+    document.getElementById("editItemModal").classList.remove("open");
+    editingItemId = null;
+  };
+
+  document.getElementById("editItemForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (!editingItemId) return;
+    const item = items.find(i => i.id === editingItemId);
+    if (!item) return;
+
+    const formattedThick = autoFormatThicknessInput(document.getElementById("editThickness").value);
+    const thickNum = parseFloat(formattedThick);
+    if (isNaN(thickNum) || thickNum <= 0) {
+      alert("Lütfen geçerli bir kalınlık girin.");
+      return;
+    }
+
+    const kgNum = parseKgInput(document.getElementById("editWeight").value);
+    if (isNaN(kgNum) || kgNum <= 0) {
+      alert("Lütfen geçerli bir kilo girin.");
+      return;
+    }
+
+    const widthNum = parseFloat(document.getElementById("editWidth").value);
+    if (isNaN(widthNum) || widthNum <= 0) {
+      alert("Lütfen geçerli bir genişlik girin.");
+      return;
+    }
+
+    if (item.isWallQr) {
+      const stepNum = parseKgInput(document.getElementById("editWallStepKg").value);
+      if (isNaN(stepNum) || stepNum <= 0) {
+        alert("Lütfen geçerli bir okutma düşüm kilosu girin.");
+        return;
+      }
+      item.deductStepKg = stepNum;
+    }
+
+    item.category = document.getElementById("editCategory").value;
+    item.quality = document.getElementById("editQuality").value;
+    item.bvcCode = document.getElementById("editBvcCode").value.trim();
+    item.width = widthNum;
+    item.thickness = parseFloat(thickNum.toFixed(2));
+    item.weight = kgNum;
+    item.note = document.getElementById("editNote").value.trim() || "-";
+
+    const savedId = item.id;
+    saveDB();
+    closeEditModal();
+    showDonePopup("Tamamlandı", `<strong>${savedId}</strong> kodlu stok kaydı güncellendi.`);
   });
 
   window.showQRModal = function(id, subNoteText = "") {
@@ -1791,6 +2041,7 @@
       const soldEntry = {
         id: generateCode("SAT"),
         sourceWallId: item.id,
+        bvcCode: item.bvcCode || "",
         category: getCategoryLabel(item),
         quality: getQualityLabel(item),
         width: item.width,
@@ -1845,6 +2096,7 @@
     } else {
       const soldRecord = {
         id: item.id,
+        bvcCode: item.bvcCode || "",
         category: getCategoryLabel(item),
         quality: getQualityLabel(item),
         width: item.width,
@@ -1861,6 +2113,7 @@
 
       const remainingItem = {
         id: generateCode("GLV"),
+        bvcCode: item.bvcCode || "",
         isWallQr: false,
         deductStepKg: null,
         category: getCategoryLabel(item),
@@ -2006,6 +2259,12 @@
 
   window.setThicknessFilter = function(val) {
     selectedThickness = val;
+    if (val !== "ALL") {
+      document.getElementById("thickMinInput").value = "";
+      document.getElementById("thickMaxInput").value = "";
+      thickRangeMin = null;
+      thickRangeMax = null;
+    }
     renderPages();
   };
 
@@ -2028,6 +2287,21 @@
     return allInStock.filter(i => getCategoryLabel(i) === selectedCategoryView);
   }
 
+  function matchesThicknessCondition(itemThickness) {
+    const t = Number(Number(itemThickness).toFixed(2));
+    if (thickRangeMin !== null || thickRangeMax !== null) {
+      const lo = thickRangeMin !== null ? thickRangeMin : 0;
+      const hi = thickRangeMax !== null ? thickRangeMax : Infinity;
+      const minBound = Math.min(lo, hi);
+      const maxBound = Math.max(lo, hi);
+      return t >= minBound - 0.0001 && t <= maxBound + 0.0001;
+    }
+    if (selectedThickness !== "ALL") {
+      return Number(itemThickness).toFixed(2) === selectedThickness;
+    }
+    return true;
+  }
+
   function renderThicknessChips(catStockList) {
     const chipsContainer = document.getElementById("thicknessChips");
     const groups = {};
@@ -2047,15 +2321,16 @@
     const totalCatKg = catStockList.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
 
     let html = `
-      <button type="button" class="thick-chip ${selectedThickness === "ALL" ? "active" : ""}" onclick="setThicknessFilter('ALL')">
+      <button type="button" class="thick-chip ${(selectedThickness === "ALL" && thickRangeMin === null && thickRangeMax === null) ? "active" : ""}" onclick="setThicknessFilter('ALL')">
         Tümü <small>(${catStockList.length} Adet - ${formatKgShort(totalCatKg)})</small>
       </button>
     `;
 
     sortedKeys.forEach(k => {
       const g = groups[k];
+      const isChipActive = (thickRangeMin === null && thickRangeMax === null && selectedThickness === k);
       html += `
-        <button type="button" class="thick-chip ${selectedThickness === k ? "active" : ""}" onclick="setThicknessFilter('${k}')">
+        <button type="button" class="thick-chip ${isChipActive ? "active" : ""}" onclick="setThicknessFilter('${k}')">
           ${k} mm <small>(${g.count} Adet - ${formatKgShort(g.kg)})</small>
         </button>
       `;
@@ -2064,18 +2339,34 @@
     chipsContainer.innerHTML = html;
 
     const filteredByThickAndQual = catStockList.filter(i => {
-      const matchThick = selectedThickness === "ALL" || Number(i.thickness).toFixed(2) === selectedThickness;
+      const matchThick = matchesThicknessCondition(i.thickness);
       const matchQual = selectedQuality === "ALL" || getQualityLabel(i) === selectedQuality;
       return matchThick && matchQual;
     });
 
     const filteredKg = filteredByThickAndQual.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
     const catText = selectedCategoryView === "ALL" ? "Tüm Kategoriler" : selectedCategoryView;
-    const thickText = selectedThickness === "ALL" ? "Tüm Kalınlıklar" : `${selectedThickness} mm`;
+
+    let thickText = "Tüm Kalınlıklar";
+    if (thickRangeMin !== null || thickRangeMax !== null) {
+      const minStr = thickRangeMin !== null ? thickRangeMin.toFixed(2) : "0.00";
+      const maxStr = thickRangeMax !== null ? thickRangeMax.toFixed(2) : "∞";
+      thickText = `${minStr} - ${maxStr} mm Aralığı`;
+    } else if (selectedThickness !== "ALL") {
+      thickText = `${selectedThickness} mm`;
+    }
+
     const qualText = selectedQuality === "ALL" ? "Tüm Kaliteler" : selectedQuality;
 
     document.getElementById("selectedThicknessInfo").textContent =
-      `${catText} • ${thickText} • ${qualText}: ${filteredByThickAndQual.length} Rulo | Toplam ${formatKgWithTon(filteredKg)}`;
+      `${catText} • ${thickText} • ${qualText}: ${filteredByThickAndQual.length} Rulo | ${(filteredKg / 1000).toFixed(3)} Ton`;
+
+    const rangePill = document.getElementById("rangeSummaryPill");
+    if (thickRangeMin !== null || thickRangeMax !== null) {
+      rangePill.textContent = `Aralık Toplamı: ${filteredByThickAndQual.length} Rulo • ${(filteredKg / 1000).toFixed(3)} Ton (${formatKgShort(filteredKg)})`;
+    } else {
+      rangePill.textContent = `Tüm Kalınlıklar: ${(filteredKg / 1000).toFixed(3)} Ton`;
+    }
   }
 
   function renderSoldThicknessChips(allSold) {
@@ -2132,11 +2423,13 @@
     const matchFn = (i) => {
       const qVal = getQualityLabel(i).toLowerCase();
       const catVal = getCategoryLabel(i).toLowerCase();
+      const bvcVal = String(i.bvcCode || "").toLowerCase();
       const thickFormatted = formatThickness(i.thickness);
       return !rawQuery ||
         i.id.toLowerCase().includes(rawQuery) ||
         catVal.includes(rawQuery) ||
         qVal.includes(rawQuery) ||
+        bvcVal.includes(rawQuery) ||
         String(i.width).includes(rawQuery) ||
         thickFormatted.includes(normQuery) ||
         String(i.weight).includes(rawQuery) ||
@@ -2153,7 +2446,7 @@
     renderSoldThicknessChips(allSold);
 
     const stockList = catStockBase.filter(i => {
-      const matchThick = selectedThickness === "ALL" || Number(i.thickness).toFixed(2) === selectedThickness;
+      const matchThick = matchesThicknessCondition(i.thickness);
       const matchQual = selectedQuality === "ALL" || getQualityLabel(i) === selectedQuality;
       return matchThick && matchQual && matchFn(i);
     });
@@ -2195,22 +2488,27 @@
 
     const stockBody = document.getElementById("stockTableBody");
     stockBody.innerHTML = stockList.length === 0
-      ? `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:25px;">Seçili filtreye uygun stok kaydı yok.</td></tr>`
+      ? `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:25px;">Seçili filtreye uygun stok kaydı yok.</td></tr>`
       : stockList.map(i => {
         const wallBadge = i.isWallQr
           ? `<span class="badge badge-wall">DUVAR QR (-${formatKgShort(i.deductStepKg || 6000)})</span>`
           : "";
+        const bvcHtml = i.bvcCode
+          ? `<span class="badge badge-bvc">${i.bvcCode}</span>`
+          : `<span style="color:var(--muted); font-size:12px;">-</span>`;
         return `
           <tr>
             <td><strong>${i.id}</strong>${wallBadge}</td>
             <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
             <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
+            <td>${bvcHtml}</td>
             <td>${i.width} mm</td>
             <td><strong>${formatThickness(i.thickness)} mm</strong></td>
             <td><strong>${formatKgShort(i.weight)}</strong> <small style="color:var(--muted);">(${(Number(i.weight || 0) / 1000).toFixed(3)} T)</small></td>
             <td>${i.note || "-"}</td>
             <td>${i.createdAt}</td>
             <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-blue btn-sm" onclick="openEditModal('${i.id}')">Düzenle</button>
               <button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button>
               <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">${i.isWallQr ? "Düşüm / Ayar" : "Kesim Onayı"}</button>
               <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
@@ -2221,15 +2519,19 @@
 
     const soldBody = document.getElementById("soldTableBody");
     soldBody.innerHTML = soldList.length === 0
-      ? `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:25px;">Satılanlar listesinde kayıt yok.</td></tr>`
+      ? `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:25px;">Satılanlar listesinde kayıt yok.</td></tr>`
       : soldList.map(i => {
         const soldMs = parseSoldTimestamp(i);
         const canRestore = soldMs !== null && (Date.now() - soldMs) <= SEVEN_DAYS_MS;
+        const bvcHtml = i.bvcCode
+          ? `<span class="badge badge-bvc">${i.bvcCode}</span>`
+          : `<span style="color:var(--muted); font-size:12px;">-</span>`;
         return `
           <tr>
             <td><strong>${i.id}</strong>${i.sourceWallId ? `<span class="badge badge-wall">${i.sourceWallId}</span>` : ""}</td>
             <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
             <td><span class="badge badge-q">${getQualityLabel(i)}</span></td>
+            <td>${bvcHtml}</td>
             <td>${i.width} mm</td>
             <td><strong>${formatThickness(i.thickness)} mm</strong></td>
             <td><strong>${formatKgShort(i.weight)}</strong> <small style="color:var(--muted);">(${(Number(i.weight || 0) / 1000).toFixed(3)} T)</small></td>
