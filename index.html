@@ -27,7 +27,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg); color: var(--text); padding: 18px; line-height: 1.45; }
-  .container { max-width: 1260px; margin: 0 auto; }
+  .container { max-width: 1320px; margin: 0 auto; }
 
   .top-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -197,6 +197,11 @@
   .badge-cat-tosyali { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
   .badge-cat-ithal { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
   .badge-wall { background: rgba(234, 88, 12, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); margin-left: 4px; }
+  .badge-preset { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+  .badge-selected-coil {
+    background: rgba(34, 197, 94, 0.28); color: #86efac;
+    border: 1px solid #22c55e; margin-left: 6px;
+  }
 
   .cat-view-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .cat-view-btn {
@@ -275,6 +280,99 @@
   }
   .quality-filter-row > span { font-size: 12px; color: var(--muted); font-weight: 700; margin-right: 4px; }
 
+  .extract-top-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 960px) { .extract-top-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .extract-top-grid { grid-template-columns: 1fr; } }
+
+  .extract-cut-row {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 650px) { .extract-cut-row { grid-template-columns: 1fr; } }
+  .cut-targets-list {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 20px;
+  }
+  .target-pill {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 5px;
+    padding: 7px 11px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .target-pill button {
+    background: transparent; border: none; color: #fda4af; font-weight: 800; cursor: pointer; font-size: 14px;
+  }
+  .preset-active-bar {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 14px; margin-bottom: 16px; font-size: 13px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .multi-coil-box {
+    background: rgba(37, 99, 235, 0.16); border: 2px solid rgba(96, 165, 250, 0.65);
+    border-radius: 6px; padding: 14px 16px; margin-bottom: 16px;
+    cursor: pointer; transition: 0.15s;
+  }
+  .multi-coil-box:hover {
+    background: rgba(37, 99, 235, 0.25);
+    border-color: #93c5fd;
+  }
+  .multi-coil-box.highlighted {
+    background: rgba(22, 163, 74, 0.2);
+    border-color: #22c55e;
+  }
+  .multi-coil-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .multi-coil-header h4 { font-size: 14.5px; color: #93c5fd; margin: 0; }
+  .multi-coil-box.highlighted .multi-coil-header h4 { color: #86efac; }
+  .click-hint-pill {
+    background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .step-plan-list {
+    display: flex; flex-direction: column; gap: 6px; margin: 8px 0;
+  }
+  .step-plan-item {
+    background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 5px; padding: 8px 11px; font-size: 13px; line-height: 1.5;
+  }
+
+  tr.coil-highlight-green {
+    background: rgba(34, 197, 94, 0.2) !important;
+    outline: 2.5px solid #22c55e;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 18px rgba(34, 197, 94, 0.28);
+  }
+  tr.coil-highlight-green td {
+    border-top: 2px solid #22c55e !important;
+    border-bottom: 2px solid #22c55e !important;
+  }
+  tr.coil-highlight-green td:first-child {
+    border-left: 4px solid #22c55e !important;
+  }
+  tr.coil-highlight-green td:last-child {
+    border-right: 4px solid #22c55e !important;
+  }
+
+  .fire-best { color: #86efac; font-weight: 800; }
+  .fire-mid { color: #fde68a; font-weight: 800; }
+  .fire-high { color: #fda4af; font-weight: 800; }
+
+  .preset-settings-drawer {
+    display: none; background: var(--card-2); border: 1px solid #38bdf8;
+    border-radius: 6px; padding: 16px; margin-bottom: 16px;
+  }
+  .preset-settings-drawer.open { display: block; }
+  .fire-limit-box {
+    background: var(--card); border: 1px solid rgba(251, 146, 60, 0.55);
+    border-radius: 6px; padding: 12px 14px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: end; gap: 12px;
+  }
+  .preset-add-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 14px;
+  }
+  @media (max-width: 780px) { .preset-add-grid { grid-template-columns: 1fr; } }
+
   .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
   @media (max-width: 750px) { .summary-grid { grid-template-columns: 1fr; } }
   .summary-card {
@@ -284,11 +382,11 @@
   .summary-card strong { font-size: 18px; color: #fff; }
   .summary-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-  .admin-control-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
-  @media (max-width: 980px) { .admin-control-grid { grid-template-columns: repeat(2, 1fr); } }
+  .admin-control-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 12px; }
+  @media (max-width: 1100px) { .admin-control-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .admin-control-grid { grid-template-columns: 1fr; } }
   .admin-box {
-    background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 16px;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 15px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   }
   .admin-box h4 { font-size: 15px; color: #fff; }
@@ -296,28 +394,17 @@
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 12px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; background: var(--card-2); letter-spacing: 0.4px; }
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover { background: rgba(255,255,255,0.04); }
 
-  /* Satır Detay Kutusu (Detaylar Butonuna Basılınca Açılır) */
   .row-detail-box {
-    margin-top: 8px;
-    padding: 10px 12px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-left: 3px solid #38bdf8;
-    border-radius: 5px;
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--text);
+    margin-top: 8px; padding: 10px 12px; background: var(--card-2);
+    border: 1px solid var(--border); border-left: 3px solid #38bdf8;
+    border-radius: 5px; font-size: 12.5px; line-height: 1.55; color: var(--text);
   }
-  .row-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(150px, 1fr));
-    gap: 6px 14px;
-  }
+  .row-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 6px 14px; }
   .row-detail-grid span { color: var(--muted); font-weight: 600; }
 
   .modal {
@@ -408,7 +495,6 @@
   .wall-step-row input { flex: 1; min-width: 120px; padding: 7px 10px; font-size: 13px; }
   .popup-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* 100 mm x 100 mm QR ETİKET ÖNİZLEME */
   .qr-modal-card {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     padding: 18px; border-radius: 6px; text-align: center;
@@ -440,15 +526,27 @@
     font-size: 10pt; font-weight: 900; letter-spacing: 0.3px; line-height: 1.02; text-align: center;
   }
   .label-specs-100 {
-    width: 100%; display: flex; flex-direction: column; gap: 1mm;
-    border-top: 1.5px solid #000; padding-top: 1.2mm;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+    border-top: 1.5px solid #000;
+    padding-top: 1.2mm;
   }
   .spec-row-top { width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm; }
   .spec-row-bottom { width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm; }
   .spec-box {
-    background: #f4f4f5; border: 1.5px solid #000; border-radius: 1mm;
-    padding: 0.8mm 1.3mm; font-size: 17pt; font-weight: 900; line-height: 1.08;
-    text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: #f4f4f5;
+    border: 1.5px solid #000;
+    border-radius: 1mm;
+    padding: 0.8mm 1.3mm;
+    font-size: 17pt;
+    font-weight: 900;
+    line-height: 1.08;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .spec-box strong { font-size: 9.5pt; font-weight: 800; }
   .spec-box.box-qual { font-size: 13pt; padding: 0.8mm 1mm; text-align: center; }
@@ -562,10 +660,17 @@
           </div>
           <button type="button" class="btn btn-dark" onclick="openSection('sold')">Satılanlar Sayfasını Aç →</button>
         </div>
+
+        <div class="admin-box">
+          <div>
+            <h4>Ölçü Çıkartma Modu</h4>
+            <p>Tüm istenen ölçülere en yakın uyan ruloyu #1 sıraya koy ve kalan kiloyu tamamla.</p>
+          </div>
+          <button type="button" class="btn btn-blue" onclick="openSection('extract')">Ölçü Çıkart →</button>
+        </div>
       </div>
     </div>
 
-    <!-- 1. YENİ SAC EKLE FORMU -->
     <div class="panel admin-form-panel" id="adminAddPanel">
       <div class="section-top-row">
         <h3>Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
@@ -589,15 +694,15 @@
         </div>
         <div class="form-group">
           <label>Genişlik (mm)</label>
-          <input type="number" id="width" step="any" placeholder="Örn: 1250" required>
+          <input type="number" id="width" step="any" placeholder="Örn: 1500" required>
         </div>
         <div class="form-group">
-          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(020 → 0.20)</span></label>
-          <input type="text" id="thickness" inputmode="decimal" placeholder="Örn: 020" required>
+          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(060 → 0.60)</span></label>
+          <input type="text" id="thickness" inputmode="decimal" placeholder="Örn: 060" required>
         </div>
         <div class="form-group">
-          <label>Kilo (kg) <span style="color:#fde68a; font-weight:400;">(Örn: 4550 → 4.550 Ton)</span></label>
-          <input type="text" id="weight" inputmode="numeric" placeholder="Örn: 4550" required>
+          <label>Kilo (kg) <span style="color:#fde68a; font-weight:400;">(Örn: 5500 → 5.500 Ton)</span></label>
+          <input type="text" id="weight" inputmode="numeric" placeholder="Örn: 5500" required>
         </div>
         <div class="form-group full">
           <label>Not / Konum (Opsiyonel)</label>
@@ -611,7 +716,6 @@
       </form>
     </div>
 
-    <!-- 2. DUVAR QR SAC EKLE FORMU -->
     <div class="panel admin-form-panel" id="adminWallAddPanel" style="border-color: rgba(251, 146, 60, 0.65);">
       <div class="section-top-row">
         <h3>+ Duvar QR Sac Ekle (Tek QR • Her Okutmada Ayarlanan Kilo Düşer)</h3>
@@ -638,11 +742,11 @@
         </div>
         <div class="form-group">
           <label>Genişlik (mm)</label>
-          <input type="number" id="wallWidth" step="any" placeholder="Örn: 1250" required>
+          <input type="number" id="wallWidth" step="any" placeholder="Örn: 1500" required>
         </div>
         <div class="form-group">
-          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(020 → 0.20)</span></label>
-          <input type="text" id="wallThickness" inputmode="decimal" placeholder="Örn: 020" required>
+          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(060 → 0.60)</span></label>
+          <input type="text" id="wallThickness" inputmode="decimal" placeholder="Örn: 060" required>
         </div>
         <div class="form-group">
           <label>Toplam Kilo (kg) <span style="color:#fde68a; font-weight:400;">(Örn: 1500000 = 1500 T)</span></label>
@@ -665,7 +769,6 @@
     </div>
   </div>
 
-  <!-- STOĞUM SAYFASI -->
   <div class="subpage-screen" id="sectionStock">
     <div class="subpage-topbar">
       <div class="subpage-title-group">
@@ -673,6 +776,7 @@
         <h2>Stoğum (Galvaniz Rulo Sac Sayfası)</h2>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-blue btn-sm" onclick="openSection('extract')">⚡ Otomatik Ölçü Çıkart</button>
         <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, BVC, kalınlık veya kod..." oninput="syncSearch(this.value)">
         <span id="stockPageSummary" style="color:var(--muted); font-size:13px;"></span>
       </div>
@@ -712,7 +816,6 @@
         </div>
       </div>
 
-      <!-- TIKLAYINCA AÇILAN KALINLIK & ARALIK FİLTRELEME -->
       <div class="thickness-filter-box">
         <div class="thickness-filter-top" onclick="toggleThicknessFilterDrawer()">
           <span class="filter-title-label">
@@ -762,7 +865,6 @@
     </div>
   </div>
 
-  <!-- SATILANLAR SAYFASI -->
   <div class="subpage-screen" id="sectionSold">
     <div class="subpage-topbar">
       <div class="subpage-title-group">
@@ -776,7 +878,6 @@
     </div>
 
     <div class="panel">
-      <!-- TARİH SEÇİCİ (VARSAYILAN BUGÜN, GEÇMİŞE DÖNÜK SEÇİLEBİLİR) -->
       <div class="sold-date-bar">
         <label for="soldDatePicker">Satış Tarihi:</label>
         <input type="date" id="soldDatePicker" class="date-picker-input" onchange="onSoldDateChange(this.value)">
@@ -833,6 +934,151 @@
       </div>
     </div>
   </div>
+
+  <!-- OTOMATİK ÖLÇÜ ÇIKARTMA MODU SAYFASI -->
+  <div class="subpage-screen" id="sectionExtract">
+    <div class="subpage-topbar">
+      <div class="subpage-title-group">
+        <button type="button" class="btn btn-dark btn-sm" onclick="openSection('admin')">← Yönetici Paneline Dön</button>
+        <h2>Otomatik Ölçü Çıkartma Modu (Tüm Ölçülere En Uygun Sac Sıralaması)</h2>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-dark btn-sm" onclick="togglePresetSettingsDrawer()">⚙ Hazır Stok Ölçüleri Ayarları</button>
+        <span id="extractResultCounter" style="color:#86efac; font-size:13px; font-weight:700;"></span>
+      </div>
+    </div>
+
+    <div class="preset-settings-drawer" id="presetSettingsDrawer">
+      <div class="section-top-row">
+        <h3>⚙ Hazır Stok Ölçüleri & En Fire (mm) Tolerans Ayarları</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="resetDefaultPresets()">Varsayılanlara Dön</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="togglePresetSettingsDrawer()">Kapat ▲</button>
+        </div>
+      </div>
+
+      <div class="fire-limit-box">
+        <div class="form-group">
+          <label style="color:#fdba74;">Min En Fire (mm) <span style="font-weight:400;">(Örn: 5)</span></label>
+          <input type="number" id="fireMinMmInput" step="any" min="0" placeholder="Örn: 5">
+        </div>
+        <div class="form-group">
+          <label style="color:#fdba74;">Max En Fire (mm) <span style="font-weight:400;">(Örn: 25)</span></label>
+          <input type="number" id="fireMaxMmInput" step="any" min="0" placeholder="Örn: 25">
+        </div>
+        <button type="button" class="btn btn-success" onclick="saveFireLimitSettings()">✔ Fire Ayarını Kaydet</button>
+        <button type="button" class="btn btn-dark" onclick="clearFireLimitSettings()">Limiti Kaldır</button>
+        <span id="fireLimitActiveBadge" style="font-size:12.5px; color:#86efac; font-weight:700;"></span>
+      </div>
+
+      <div class="preset-add-grid">
+        <div class="form-group">
+          <label>Min Kalınlık (mm) <span style="color:#fde68a;">(050 → 0.50)</span></label>
+          <input type="text" id="presetMinThick" inputmode="decimal" placeholder="Örn: 050">
+        </div>
+        <div class="form-group">
+          <label>Max Kalınlık (mm) <span style="color:#fde68a;">(Tek kalınlıksa aynı yaz)</span></label>
+          <input type="text" id="presetMaxThick" inputmode="decimal" placeholder="Örn: 065">
+        </div>
+        <div class="form-group">
+          <label>Hazır Genişlik (mm)</label>
+          <input type="number" id="presetWidthMm" step="any" placeholder="Örn: 144">
+        </div>
+        <button type="button" class="btn btn-success" onclick="addPresetStockRule()">+ Hazır Ölçü Ekle</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kalınlık Aralığı (mm)</th>
+              <th>Hazır Stok Genişliği (mm)</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="presetTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="extract-top-grid">
+        <div class="form-group">
+          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(060 → 0.60, boş = Tümü)</span></label>
+          <input type="text" id="extThickMin" inputmode="decimal" placeholder="Örn: 060 veya 0.60">
+        </div>
+        <div class="form-group">
+          <label>Üst Kalınlık Aralığı (mm) <span style="color:#fde68a; font-weight:400;">(Örn: 062 → 0.62)</span></label>
+          <input type="text" id="extThickMax" inputmode="decimal" placeholder="Opsiyonel (Örn: 062)">
+        </div>
+        <div class="form-group">
+          <label>Kilo Toleransı (±%) <span style="color:#86efac; font-weight:400;">(2500 kg → 2125-2875)</span></label>
+          <input type="number" id="extTolerancePct" min="1" max="80" value="15">
+        </div>
+        <div class="form-group">
+          <label>Boşluğa Hazır Stok Dizimi</label>
+          <select id="extUsePresets" onchange="runAutoExtraction()">
+            <option value="AUTO" selected>Açık (Kalan boşluğu hazır ölçüyle tamamla)</option>
+            <option value="OFF">Kapalı (Sadece istenen ölçüler)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-top-row">
+        <h3>İhtiyaç Duyulan Kesim Ölçüleri (Genişlik mm & Hedef Kilo)</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="loadSample145And185()">Örnek: 145 (2.5T) + 185 (2T)</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="loadSample20Ton()">Örnek: 186 mm (20T)</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="loadSample105()">Örnek: 105 mm (1T + Hazır Stok)</button>
+        </div>
+      </div>
+
+      <div class="extract-cut-row">
+        <div class="form-group">
+          <label>Genişlik (mm)</label>
+          <input type="number" id="extCutWidth" step="any" placeholder="Örn: 145">
+        </div>
+        <div class="form-group">
+          <label>Hedef Kilo (kg) <span style="color:#fde68a; font-weight:400;">(2.5 Ton = 2500, 2 Ton = 2000)</span></label>
+          <input type="text" id="extCutKg" inputmode="numeric" placeholder="Örn: 2500">
+        </div>
+        <button type="button" class="btn btn-success" onclick="addExtractTarget()">+ Ölçü Ekle</button>
+      </div>
+
+      <div class="cut-targets-list" id="extractTargetsList"></div>
+
+      <div class="preset-active-bar" id="activePresetsSummaryBar"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+        <button type="button" class="btn btn-primary" onclick="runAutoExtraction()">⚡ Hedef Kiloya En Uygun Sacları Sırala</button>
+        <button type="button" class="btn btn-dark" onclick="clearExtractTargets()">Ölçüleri Temizle</button>
+      </div>
+
+      <div class="multi-coil-box" id="multiCoilSuggestionBox" style="display:none;" onclick="toggleHighlightSuggestedCoils()"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Stok Kodu</th>
+              <th>Kategori</th>
+              <th>Rulo En & Kilo</th>
+              <th>Kalınlık</th>
+              <th>En Fire (mm)</th>
+              <th>Yan Yana Dizilim (İstenen + Hazır Stok)</th>
+              <th>Çıkan İstenen Kilo</th>
+              <th>Toplam Fire (kg)</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="extractResultBody">
+            <tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">Kalınlık ve kesim ölçülerini girip "Hedef Kiloya En Uygun Sacları Sırala" butonuna basın.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- SİLME ONAY POP-UP'I -->
@@ -847,7 +1093,7 @@
   </div>
 </div>
 
-<!-- STOK DÜZENLEME MODALI (BVC KODU BURADAN GİRİLİR) -->
+<!-- STOK DÜZENLEME MODALI -->
 <div class="modal" id="editItemModal">
   <div class="edit-card">
     <div class="popup-header">
@@ -885,7 +1131,7 @@
         </div>
 
         <div class="form-group">
-          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(020 → 0.20)</span></label>
+          <label>Kalınlık (mm) <span style="color:#fde68a; font-weight:400;">(060 → 0.60)</span></label>
           <input type="text" id="editThickness" inputmode="decimal" required>
         </div>
 
@@ -943,7 +1189,7 @@
     </div>
 
     <div id="popupQuestionBox" class="popup-question" style="display:none;">
-      Bu sacı kesiyorsun, onaylıyor musun?
+      Bu sacı kesiyorsun, onaylı musun?
     </div>
 
     <div id="popupReturnOkBox" class="popup-info-box" style="display:none;"></div>
@@ -1041,14 +1287,34 @@
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
   const itemsRef = ref(db, "sac_stok_qr/items");
+  const presetsRef = ref(db, "sac_stok_qr/presets");
+  const fireLimitsRef = ref(db, "sac_stok_qr/fire_limits");
   const connectedRef = ref(db, ".info/connected");
 
   const ADMIN_PIN = "25";
   const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
   const DONE_POPUP_MS = 1500;
   const LOCAL_KEY = "sac_stok_db";
+  const LOCAL_PRESET_KEY = "sac_stok_presets";
+  const LOCAL_FIRE_KEY = "sac_stok_fire_limits";
+
+  const DEFAULT_PRESET_RULES = [
+    { minThick: 0.50, maxThick: 0.65, width: 144 },
+    { minThick: 0.60, maxThick: 0.80, width: 186 },
+    { minThick: 1.20, maxThick: 1.40, width: 225 },
+    { minThick: 0.60, maxThick: 1.00, width: 70 },
+    { minThick: 0.60, maxThick: 1.00, width: 77 },
+    { minThick: 0.50, maxThick: 0.60, width: 121 },
+    { minThick: 0.50, maxThick: 0.50, width: 140 },
+    { minThick: 0.55, maxThick: 0.55, width: 139 },
+    { minThick: 0.60, maxThick: 0.90, width: 174 },
+    { minThick: 1.10, maxThick: 1.80, width: 57 }
+  ];
 
   let items = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+  let presetRules = JSON.parse(localStorage.getItem(LOCAL_PRESET_KEY) || "null") || [...DEFAULT_PRESET_RULES];
+  let fireLimits = JSON.parse(localStorage.getItem(LOCAL_FIRE_KEY) || '{"minMm":5,"maxMm":25}');
+
   let isAdminUnlocked = false;
   let pendingAdminAction = null;
   let currentView = "home";
@@ -1063,8 +1329,15 @@
   let thickRangeMin = null;
   let thickRangeMax = null;
   let expandedRowIds = {};
-  let selectedSoldDate = toIsoDate(new Date()); // Varsayılan bugün
+  let selectedSoldDate = toIsoDate(new Date());
   let soldShowAllDates = false;
+  let extractTargets = [
+    { width: 145, targetKg: 2500 },
+    { width: 185, targetKg: 2000 }
+  ];
+  let suggestedMultiCoilIds = [];
+  let suggestedCoilOverrides = {}; // { [coilId]: { layoutHtml, finalWidthWasteMm, rawWidthWasteMm, desiredProducedKg, totalWasteKg, wastePct } }
+  let highlightMultiCoilsActive = false;
   let popupItemId = null;
   let editingItemId = null;
   let pendingDeleteId = null;
@@ -1154,11 +1427,13 @@
       localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
       updateStats();
       if (currentView === "stock" || currentView === "sold") renderPages();
+      if (currentView === "extract") runAutoExtraction();
     } else if (data && typeof data === "object") {
       items = Object.values(data);
       localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
       updateStats();
       if (currentView === "stock" || currentView === "sold") renderPages();
+      if (currentView === "extract") runAutoExtraction();
     } else if (items.length > 0) {
       set(itemsRef, items).catch(() => {});
     }
@@ -1167,14 +1442,101 @@
     syncEl.classList.add("offline");
   });
 
+  onValue(presetsRef, (snapshot) => {
+    const data = snapshot.val();
+    if (Array.isArray(data) && data.length > 0) {
+      presetRules = data;
+      localStorage.setItem(LOCAL_PRESET_KEY, JSON.stringify(presetRules));
+      renderPresetTable();
+      if (currentView === "extract") runAutoExtraction();
+    } else if (data && typeof data === "object") {
+      const arr = Object.values(data);
+      if (arr.length > 0) {
+        presetRules = arr;
+        localStorage.setItem(LOCAL_PRESET_KEY, JSON.stringify(presetRules));
+        renderPresetTable();
+        if (currentView === "extract") runAutoExtraction();
+      }
+    } else if (presetRules.length > 0) {
+      set(presetsRef, presetRules).catch(() => {});
+    }
+  }, () => {});
+
+  onValue(fireLimitsRef, (snapshot) => {
+    const data = snapshot.val();
+    if (data && typeof data === "object") {
+      fireLimits = {
+        minMm: (data.minMm !== undefined && data.minMm !== null && data.minMm !== "") ? Number(data.minMm) : null,
+        maxMm: (data.maxMm !== undefined && data.maxMm !== null && data.maxMm !== "") ? Number(data.maxMm) : null
+      };
+      localStorage.setItem(LOCAL_FIRE_KEY, JSON.stringify(fireLimits));
+      syncFireLimitInputs();
+      if (currentView === "extract") runAutoExtraction();
+    }
+  }, () => {});
+
   function saveDB() {
     localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
     updateStats();
     if (currentView === "stock" || currentView === "sold") renderPages();
+    if (currentView === "extract") runAutoExtraction();
     set(itemsRef, items).catch((err) => {
       console.warn("Firebase yazma uyarısı:", err);
     });
   }
+
+  function savePresetsDB() {
+    localStorage.setItem(LOCAL_PRESET_KEY, JSON.stringify(presetRules));
+    renderPresetTable();
+    if (currentView === "extract") runAutoExtraction();
+    set(presetsRef, presetRules).catch(() => {});
+  }
+
+  function syncFireLimitInputs() {
+    const minEl = document.getElementById("fireMinMmInput");
+    const maxEl = document.getElementById("fireMaxMmInput");
+    const badgeEl = document.getElementById("fireLimitActiveBadge");
+    if (!minEl || !maxEl || !badgeEl) return;
+
+    minEl.value = (fireLimits.minMm !== null && !isNaN(fireLimits.minMm)) ? fireLimits.minMm : "";
+    maxEl.value = (fireLimits.maxMm !== null && !isNaN(fireLimits.maxMm)) ? fireLimits.maxMm : "";
+
+    if (fireLimits.minMm !== null || fireLimits.maxMm !== null) {
+      const lo = fireLimits.minMm !== null ? `${fireLimits.minMm} mm` : "0 mm";
+      const hi = fireLimits.maxMm !== null ? `${fireLimits.maxMm} mm` : "∞";
+      badgeEl.textContent = `Eşit Geçerli Fire Bandı: ${lo} — ${hi}`;
+    } else {
+      badgeEl.textContent = "Limit Yok (Tüm ölçülere en yakın saclar üstte sıralanır)";
+    }
+  }
+
+  window.saveFireLimitSettings = function() {
+    const minRaw = document.getElementById("fireMinMmInput").value.trim();
+    const maxRaw = document.getElementById("fireMaxMmInput").value.trim();
+    const minVal = minRaw === "" ? null : parseFloat(minRaw);
+    const maxVal = maxRaw === "" ? null : parseFloat(maxRaw);
+
+    if ((minVal !== null && (isNaN(minVal) || minVal < 0)) || (maxVal !== null && (isNaN(maxVal) || maxVal < 0))) {
+      alert("Lütfen geçerli bir milimetre (mm) değeri girin.");
+      return;
+    }
+
+    fireLimits = { minMm: minVal, maxMm: maxVal };
+    localStorage.setItem(LOCAL_FIRE_KEY, JSON.stringify(fireLimits));
+    set(fireLimitsRef, fireLimits).catch(() => {});
+    syncFireLimitInputs();
+    runAutoExtraction();
+    showDonePopup("Tamamlandı", "Minimum / Maksimum en fire ayarı kaydedildi.");
+  };
+
+  window.clearFireLimitSettings = function() {
+    fireLimits = { minMm: null, maxMm: null };
+    localStorage.setItem(LOCAL_FIRE_KEY, JSON.stringify(fireLimits));
+    set(fireLimitsRef, fireLimits).catch(() => {});
+    syncFireLimitInputs();
+    runAutoExtraction();
+    showDonePopup("Tamamlandı", "En fire limiti kaldırıldı.");
+  };
 
   window.showDonePopup = function(titleText, detailHtml) {
     if (doneAutoCloseTimer) {
@@ -1272,9 +1634,12 @@
   attachThicknessFormatter("thickness");
   attachThicknessFormatter("wallThickness");
   attachThicknessFormatter("editThickness");
-
   attachThicknessFormatter("thickMinInput", applyThicknessRangeFromInputs);
   attachThicknessFormatter("thickMaxInput", applyThicknessRangeFromInputs);
+  attachThicknessFormatter("extThickMin");
+  attachThicknessFormatter("extThickMax");
+  attachThicknessFormatter("presetMinThick");
+  attachThicknessFormatter("presetMaxThick");
 
   function applyThicknessRangeFromInputs() {
     const minRaw = autoFormatThicknessInput(document.getElementById("thickMinInput").value);
@@ -1316,8 +1681,863 @@
   attachOnlyDigits("wallStepKg");
   attachOnlyDigits("editWeight");
   attachOnlyDigits("editWallStepKg");
+  attachOnlyDigits("extCutKg");
   attachOnlyDigits("popCutWeightInput", updatePartialCutPreview);
   attachOnlyDigits("popWallStepInput");
+
+  window.togglePresetSettingsDrawer = function() {
+    const el = document.getElementById("presetSettingsDrawer");
+    el.classList.toggle("open");
+    syncFireLimitInputs();
+    renderPresetTable();
+  };
+
+  function renderPresetTable() {
+    const body = document.getElementById("presetTableBody");
+    if (!body) return;
+    if (presetRules.length === 0) {
+      body.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:16px;">Tanımlı hazır stok ölçüsü yok.</td></tr>`;
+      return;
+    }
+    body.innerHTML = presetRules.map((p, idx) => {
+      const rangeStr = (Math.abs(p.minThick - p.maxThick) < 0.0001)
+        ? `${Number(p.minThick).toFixed(2)} mm`
+        : `${Number(p.minThick).toFixed(2)} - ${Number(p.maxThick).toFixed(2)} mm`;
+      return `
+        <tr>
+          <td><strong>${rangeStr}</strong></td>
+          <td><span class="badge badge-preset">${p.width} mm</span></td>
+          <td>
+            <button type="button" class="btn btn-primary btn-sm" onclick="removePresetRule(${idx})">Sil</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  window.addPresetStockRule = function() {
+    const minRaw = autoFormatThicknessInput(document.getElementById("presetMinThick").value);
+    const maxRaw = autoFormatThicknessInput(document.getElementById("presetMaxThick").value);
+    const minVal = parseFloat(minRaw);
+    const maxVal = parseFloat(maxRaw);
+    const wVal = parseFloat(document.getElementById("presetWidthMm").value);
+
+    if (isNaN(minVal) || minVal <= 0) {
+      alert("Lütfen geçerli bir minimum kalınlık girin (Örn: 050).");
+      return;
+    }
+    const finalMax = (!isNaN(maxVal) && maxVal > 0) ? maxVal : minVal;
+    if (isNaN(wVal) || wVal <= 0) {
+      alert("Lütfen geçerli bir genişlik (mm) girin.");
+      return;
+    }
+
+    presetRules.push({
+      minThick: Number(Math.min(minVal, finalMax).toFixed(2)),
+      maxThick: Number(Math.max(minVal, finalMax).toFixed(2)),
+      width: wVal
+    });
+
+    document.getElementById("presetMinThick").value = "";
+    document.getElementById("presetMaxThick").value = "";
+    document.getElementById("presetWidthMm").value = "";
+    savePresetsDB();
+  };
+
+  window.removePresetRule = function(idx) {
+    presetRules.splice(idx, 1);
+    savePresetsDB();
+  };
+
+  window.resetDefaultPresets = function() {
+    presetRules = [...DEFAULT_PRESET_RULES];
+    savePresetsDB();
+    showDonePopup("Tamamlandı", "Hazır stok ölçüleri varsayılan listeye sıfırlandı.");
+  };
+
+  function getMatchingPresetWidthsForThickness(thicknessVal) {
+    const t = Number(Number(thicknessVal).toFixed(2));
+    const matched = presetRules
+      .filter(p => t >= p.minThick - 0.0001 && t <= p.maxThick + 0.0001)
+      .map(p => Number(p.width));
+    return [...new Set(matched)].sort((a, b) => b - a);
+  }
+
+  function hasActiveFireLimits() {
+    const hasMin = fireLimits.minMm !== null && !isNaN(fireLimits.minMm);
+    const hasMax = fireLimits.maxMm !== null && !isNaN(fireLimits.maxMm);
+    return hasMin || hasMax;
+  }
+
+  function isWasteWithinFireLimits(wasteMm) {
+    const safeWaste = Number(wasteMm ?? 0);
+    const hasMin = fireLimits.minMm !== null && !isNaN(fireLimits.minMm);
+    const hasMax = fireLimits.maxMm !== null && !isNaN(fireLimits.maxMm);
+    if (!hasMin && !hasMax) return true;
+    const lo = hasMin ? fireLimits.minMm : 0;
+    const hi = hasMax ? fireLimits.maxMm : Infinity;
+    const minB = Math.min(lo, hi);
+    const maxB = Math.max(lo, hi);
+    return safeWaste >= minB - 0.0001 && safeWaste <= maxB + 0.0001;
+  }
+
+  function fireLimitDistance(wasteMm) {
+    const safeWaste = Number(wasteMm ?? 0);
+    const hasMin = fireLimits.minMm !== null && !isNaN(fireLimits.minMm);
+    const hasMax = fireLimits.maxMm !== null && !isNaN(fireLimits.maxMm);
+    if (!hasMin && !hasMax) return safeWaste;
+    const lo = hasMin ? fireLimits.minMm : 0;
+    const hi = hasMax ? fireLimits.maxMm : Infinity;
+    const minB = Math.min(lo, hi);
+    const maxB = Math.max(lo, hi);
+    if (safeWaste < minB) return minB - safeWaste;
+    if (safeWaste > maxB) return safeWaste - maxB;
+    return 0;
+  }
+
+  window.toggleHighlightSuggestedCoils = function() {
+    if (suggestedMultiCoilIds.length === 0) return;
+    highlightMultiCoilsActive = !highlightMultiCoilsActive;
+    runAutoExtraction();
+    updateMultiCoilHighlightVisuals(true);
+  };
+
+  function updateMultiCoilHighlightVisuals(shouldScroll = false) {
+    const box = document.getElementById("multiCoilSuggestionBox");
+    const hint = document.getElementById("multiCoilClickHint");
+    if (box) {
+      box.classList.toggle("highlighted", highlightMultiCoilsActive);
+    }
+    if (hint) {
+      hint.textContent = highlightMultiCoilsActive
+        ? "✔ Rulolar Yeşil İşaretlendi (Kapatmak için tıkla)"
+        : "👆 Ruloları Tabloda Yeşil Görmek İçin Tıkla";
+    }
+
+    let firstHighlightedRow = null;
+    document.querySelectorAll("#extractResultBody tr[data-coil-id]").forEach(tr => {
+      const cid = tr.getAttribute("data-coil-id");
+      const badgeSpan = tr.querySelector(".selected-coil-tag");
+      const isMatch = highlightMultiCoilsActive && suggestedMultiCoilIds.includes(cid);
+      tr.classList.toggle("coil-highlight-green", isMatch);
+      if (badgeSpan) {
+        badgeSpan.style.display = isMatch ? "inline-block" : "none";
+      }
+      if (isMatch && !firstHighlightedRow) {
+        firstHighlightedRow = tr;
+      }
+    });
+
+    if (shouldScroll && firstHighlightedRow) {
+      firstHighlightedRow.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function renderExtractTargets() {
+    const listEl = document.getElementById("extractTargetsList");
+    if (!listEl) return;
+    if (extractTargets.length === 0) {
+      listEl.innerHTML = `<span style="color:var(--muted); font-size:12.5px;">Kesim genişliği ve hedef kilo ekleyin (Örn: 145 mm, 2500 kg ve 185 mm, 2000 kg).</span>`;
+      return;
+    }
+    listEl.innerHTML = extractTargets.map((t, idx) => `
+      <div class="target-pill">
+        <span><strong>${t.width} mm</strong> • Hedef: <strong>${formatKgShort(t.targetKg)}</strong> <small style="color:var(--muted);">(${(t.targetKg / 1000).toFixed(2)} T)</small></span>
+        <button type="button" title="Kaldır" onclick="removeExtractTarget(${idx})">✕</button>
+      </div>
+    `).join("");
+  }
+
+  window.addExtractTarget = function() {
+    const w = parseFloat(document.getElementById("extCutWidth").value);
+    const kg = parseKgInput(document.getElementById("extCutKg").value);
+    if (isNaN(w) || w <= 0) {
+      alert("Lütfen geçerli bir kesim genişliği (mm) girin.");
+      return;
+    }
+    if (isNaN(kg) || kg <= 0) {
+      alert("Lütfen geçerli bir hedef kilo (kg) girin.");
+      return;
+    }
+    extractTargets.push({ width: w, targetKg: kg });
+    document.getElementById("extCutWidth").value = "";
+    document.getElementById("extCutKg").value = "";
+    renderExtractTargets();
+    runAutoExtraction();
+  };
+
+  window.removeExtractTarget = function(idx) {
+    extractTargets.splice(idx, 1);
+    renderExtractTargets();
+    runAutoExtraction();
+  };
+
+  window.clearExtractTargets = function() {
+    extractTargets = [];
+    suggestedMultiCoilIds = [];
+    suggestedCoilOverrides = {};
+    highlightMultiCoilsActive = false;
+    renderExtractTargets();
+    document.getElementById("multiCoilSuggestionBox").style.display = "none";
+    document.getElementById("extractResultBody").innerHTML =
+      `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">Ölçüler temizlendi. Yeni ölçü ekleyip sıralayabilirsiniz.</td></tr>`;
+    document.getElementById("extractResultCounter").textContent = "";
+  };
+
+  window.loadSample145And185 = function() {
+    extractTargets = [
+      { width: 145, targetKg: 2500 },
+      { width: 185, targetKg: 2000 }
+    ];
+    document.getElementById("extThickMin").value = "0.60";
+    document.getElementById("extThickMax").value = "";
+    renderExtractTargets();
+    runAutoExtraction();
+  };
+
+  window.loadSample20Ton = function() {
+    extractTargets = [
+      { width: 186, targetKg: 20000 }
+    ];
+    document.getElementById("extThickMin").value = "0.60";
+    document.getElementById("extThickMax").value = "";
+    renderExtractTargets();
+    runAutoExtraction();
+  };
+
+  window.loadSample105 = function() {
+    extractTargets = [
+      { width: 105, targetKg: 1000 }
+    ];
+    document.getElementById("extThickMin").value = "0.60";
+    document.getElementById("extThickMax").value = "";
+    document.getElementById("extUsePresets").value = "AUTO";
+    renderExtractTargets();
+    runAutoExtraction();
+  };
+
+  function fillRemainingWidthWithPresets(remainingWidthMm, presetWidths) {
+    const rawWaste = Number(Number(remainingWidthMm ?? 0).toFixed(1));
+    if (hasActiveFireLimits() && isWasteWithinFireLimits(rawWaste)) {
+      return {
+        strips: [],
+        filledWidth: 0,
+        finalWasteMm: rawWaste,
+        inLimit: true
+      };
+    }
+
+    const usablePresets = presetWidths.filter(w => w > 0 && w <= rawWaste);
+    if (usablePresets.length === 0) {
+      return {
+        strips: [],
+        filledWidth: 0,
+        finalWasteMm: rawWaste,
+        inLimit: isWasteWithinFireLimits(rawWaste)
+      };
+    }
+
+    let bestChoice = null;
+    const currentCounts = new Array(usablePresets.length).fill(0);
+
+    function evaluateCandidate(rem, countsArr) {
+      const waste = Number(Number(rem ?? 0).toFixed(1));
+      const inLimit = isWasteWithinFireLimits(waste);
+      const dist = fireLimitDistance(waste);
+      const stripCount = countsArr.reduce((a, b) => a + b, 0);
+
+      if (
+        !bestChoice ||
+        (inLimit && !bestChoice.inLimit) ||
+        (inLimit && bestChoice.inLimit && stripCount < bestChoice.stripCount) ||
+        (!inLimit && !bestChoice.inLimit && dist < bestChoice.dist - 0.01)
+      ) {
+        bestChoice = { waste, inLimit, dist, stripCount, counts: [...countsArr] };
+      }
+    }
+
+    function dfs(idx, rem) {
+      evaluateCandidate(rem, currentCounts);
+      if (idx >= usablePresets.length) return;
+
+      const w = usablePresets[idx];
+      const maxC = Math.floor(rem / w);
+      for (let c = maxC; c >= 0; c--) {
+        currentCounts[idx] = c;
+        dfs(idx + 1, rem - c * w);
+      }
+      currentCounts[idx] = 0;
+    }
+
+    dfs(0, rawWaste);
+
+    const strips = [];
+    let filledWidth = 0;
+    if (bestChoice && Array.isArray(bestChoice.counts)) {
+      bestChoice.counts.forEach((cnt, i) => {
+        if (cnt > 0) {
+          strips.push({ width: usablePresets[i], count: cnt });
+          filledWidth += usablePresets[i] * cnt;
+        }
+      });
+    }
+
+    const finalWaste = Number(Math.max(0, rawWaste - filledWidth).toFixed(1));
+    return {
+      strips,
+      filledWidth,
+      finalWasteMm: finalWaste,
+      inLimit: isWasteWithinFireLimits(finalWaste)
+    };
+  }
+
+  function evaluateCoilMultiStrip(coil, targets, tolPct, usePresets) {
+    const coilWidth = Number(coil.width || 0);
+    const coilKg = Math.round(Number(coil.weight || 0));
+    const presetWidths = usePresets ? getMatchingPresetWidthsForThickness(coil.thickness) : [];
+
+    if (!Array.isArray(targets) || targets.length === 0 || coilWidth <= 0) {
+      return {
+        coil,
+        hasAnyFit: true,
+        coversAllTargets: true,
+        allTargetsInBand: true,
+        inBandCount: 0,
+        layoutHtml: "Genel rulo",
+        rawWidthWasteMm: 0,
+        finalWidthWasteMm: 0,
+        meetsFireLimit: isWasteWithinFireLimits(0),
+        desiredUsedWidthMm: coilWidth,
+        desiredProducedKg: coilKg,
+        presetProducedKg: 0,
+        totalWasteKg: 0,
+        wastePct: 0,
+        inWeightBand: true,
+        anySingleInBand: true,
+        bestSingleTargetDiffKg: 0,
+        combinedTargetErrorKg: 0,
+        combinedRelErrorPct: 0,
+        minAllowedKg: coilKg,
+        maxAllowedKg: coilKg,
+        targetDiffKg: 0,
+        targetBreakdown: []
+      };
+    }
+
+    const validTargets = targets.filter(t => t && Number(t.width) > 0 && Number(t.width) <= coilWidth);
+    if (validTargets.length === 0) {
+      return {
+        coil,
+        hasAnyFit: false,
+        coversAllTargets: false,
+        allTargetsInBand: false,
+        inBandCount: 0,
+        layoutHtml: `<span style="color:#fda4af;">Rulo enine sığmıyor</span>`,
+        rawWidthWasteMm: coilWidth,
+        finalWidthWasteMm: coilWidth,
+        meetsFireLimit: false,
+        desiredUsedWidthMm: 0,
+        desiredProducedKg: 0,
+        presetProducedKg: 0,
+        totalWasteKg: coilKg,
+        wastePct: 100,
+        inWeightBand: false,
+        anySingleInBand: false,
+        bestSingleTargetDiffKg: Infinity,
+        combinedTargetErrorKg: Infinity,
+        combinedRelErrorPct: Infinity,
+        minAllowedKg: 0,
+        maxAllowedKg: 0,
+        targetDiffKg: Infinity,
+        targetBreakdown: []
+      };
+    }
+
+    const totalTargetKg = validTargets.reduce((s, t) => s + Number(t.targetKg || 0), 0);
+    let bestCombo = null;
+    const counts = new Array(validTargets.length).fill(0);
+
+    function searchCombos(idx, remWidth) {
+      const usedW = coilWidth - remWidth;
+      if (usedW > 0) {
+        let desiredKgSum = 0;
+        let coveredCount = 0;
+        let inBandCount = 0;
+        let minSingleDiff = Infinity;
+        let combinedErrorKg = 0;
+        let combinedRelPct = 0;
+
+        for (let i = 0; i < validTargets.length; i++) {
+          const c = counts[i];
+          const t = validTargets[i];
+          const tLo = Math.round(t.targetKg * (1 - tolPct / 100));
+          const tHi = Math.round(t.targetKg * (1 + tolPct / 100));
+
+          if (c > 0) {
+            coveredCount += 1;
+            const producedKg = Math.round(((t.width * c) / coilWidth) * coilKg);
+            desiredKgSum += producedKg;
+            const diffSingle = Math.abs(producedKg - t.targetKg);
+            if (diffSingle < minSingleDiff) minSingleDiff = diffSingle;
+            combinedErrorKg += diffSingle;
+            combinedRelPct += (diffSingle / Math.max(1, t.targetKg)) * 100;
+            if (producedKg >= tLo && producedKg <= tHi) {
+              inBandCount += 1;
+            }
+          } else {
+            combinedErrorKg += t.targetKg;
+            combinedRelPct += 100;
+          }
+        }
+
+        const presetFill = fillRemainingWidthWithPresets(remWidth, presetWidths);
+        const finalWasteMm = Number(presetFill.finalWasteMm ?? 0);
+        const meetsLimit = !!presetFill.inLimit;
+        const limitDist = fireLimitDistance(finalWasteMm);
+        const coversAll = (coveredCount === validTargets.length);
+        const allInBand = (inBandCount === validTargets.length);
+        const anySingleInBand = (inBandCount > 0);
+        const desiredKgRounded = Math.round(desiredKgSum);
+        const totalDiffKg = Math.abs(desiredKgRounded - totalTargetKg);
+        const singleDiffVal = (minSingleDiff === Infinity) ? totalDiffKg : minSingleDiff;
+
+        const candidate = {
+          counts: [...counts],
+          usedW,
+          rawWasteMm: Number(Number(remWidth ?? 0).toFixed(1)),
+          presetFill,
+          finalWasteMm,
+          meetsLimit,
+          limitDist,
+          desiredKgSum: desiredKgRounded,
+          bestSingleTargetDiffKg: singleDiffVal,
+          combinedTargetErrorKg: Math.round(combinedErrorKg),
+          combinedRelErrorPct: Number(combinedRelPct.toFixed(2)),
+          anySingleInBand,
+          allTargetsInBand: allInBand,
+          inBandCount,
+          totalTargetDiffKg: totalDiffKg,
+          coversAll,
+          coveredCount
+        };
+
+        let isBetter = false;
+        if (!bestCombo) {
+          isBetter = true;
+        } else if (candidate.meetsLimit !== bestCombo.meetsLimit) {
+          isBetter = candidate.meetsLimit;
+        } else if (!candidate.meetsLimit && Math.abs(candidate.limitDist - bestCombo.limitDist) > 0.01) {
+          isBetter = candidate.limitDist < bestCombo.limitDist;
+        } else if (candidate.allTargetsInBand !== bestCombo.allTargetsInBand) {
+          isBetter = candidate.allTargetsInBand;
+        } else if (candidate.inBandCount !== bestCombo.inBandCount) {
+          isBetter = candidate.inBandCount > bestCombo.inBandCount;
+        } else if (candidate.coversAll !== bestCombo.coversAll) {
+          isBetter = candidate.coversAll;
+        } else if (Math.abs(candidate.combinedRelErrorPct - bestCombo.combinedRelErrorPct) > 0.05) {
+          isBetter = candidate.combinedRelErrorPct < bestCombo.combinedRelErrorPct;
+        } else {
+          isBetter = candidate.combinedTargetErrorKg < bestCombo.combinedTargetErrorKg;
+        }
+
+        if (isBetter) {
+          bestCombo = candidate;
+        }
+      }
+
+      if (idx >= validTargets.length) return;
+      const w = validTargets[idx].width;
+      const maxC = Math.floor(remWidth / w);
+      for (let c = maxC; c >= 0; c--) {
+        counts[idx] = c;
+        searchCombos(idx + 1, remWidth - c * w);
+      }
+      counts[idx] = 0;
+    }
+
+    searchCombos(0, coilWidth);
+
+    if (!bestCombo) {
+      return {
+        coil,
+        hasAnyFit: false,
+        coversAllTargets: false,
+        allTargetsInBand: false,
+        inBandCount: 0,
+        layoutHtml: `<span style="color:#fda4af;">Uygun dizilim yok</span>`,
+        rawWidthWasteMm: coilWidth,
+        finalWidthWasteMm: coilWidth,
+        meetsFireLimit: false,
+        desiredUsedWidthMm: 0,
+        desiredProducedKg: 0,
+        presetProducedKg: 0,
+        totalWasteKg: coilKg,
+        wastePct: 100,
+        inWeightBand: false,
+        anySingleInBand: false,
+        bestSingleTargetDiffKg: Infinity,
+        combinedTargetErrorKg: Infinity,
+        combinedRelErrorPct: Infinity,
+        minAllowedKg: 0,
+        maxAllowedKg: 0,
+        targetDiffKg: Infinity,
+        targetBreakdown: []
+      };
+    }
+
+    const desiredParts = [];
+    const targetBreakdown = [];
+    bestCombo.counts.forEach((c, i) => {
+      if (c > 0) {
+        const t = validTargets[i];
+        const kgVal = Math.round(((t.width * c) / coilWidth) * coilKg);
+        const tLo = Math.round(t.targetKg * (1 - tolPct / 100));
+        const tHi = Math.round(t.targetKg * (1 + tolPct / 100));
+        const inBand = (kgVal >= tLo && kgVal <= tHi);
+        const inBandMark = inBand ? " ✔" : "";
+        desiredParts.push(`<strong>${t.width}mm × ${c}</strong> (${formatKgShort(kgVal)}${inBandMark})`);
+        targetBreakdown.push({
+          width: t.width,
+          count: c,
+          producedKg: kgVal,
+          targetKg: t.targetKg,
+          inBand
+        });
+      }
+    });
+
+    let presetProducedKg = 0;
+    const presetParts = [];
+    (bestCombo.presetFill.strips || []).forEach(ps => {
+      const pKg = Math.round(((ps.width * ps.count) / coilWidth) * coilKg);
+      presetProducedKg += pKg;
+      presetParts.push(`<span class="badge badge-preset">+Hazır ${ps.width}mm × ${ps.count} (${formatKgShort(pKg)})</span>`);
+    });
+
+    const finalWasteMm = Number(bestCombo.finalWasteMm ?? 0);
+    const totalWasteKg = Math.max(0, Math.round(coilKg * (finalWasteMm / coilWidth)));
+    const wastePct = coilKg > 0 ? ((totalWasteKg / coilKg) * 100) : 0;
+
+    const minAllowedKg = Math.round(totalTargetKg * (1 - tolPct / 100));
+    const maxAllowedKg = Math.round(totalTargetKg * (1 + tolPct / 100));
+    const inWeightBand = (bestCombo.desiredKgSum >= minAllowedKg && bestCombo.desiredKgSum <= maxAllowedKg);
+
+    const layoutHtml = [
+      desiredParts.join(" + "),
+      presetParts.length > 0 ? `<div style="margin-top:4px;">${presetParts.join(" ")}</div>` : ""
+    ].join("");
+
+    return {
+      coil,
+      hasAnyFit: true,
+      coversAllTargets: bestCombo.coversAll,
+      allTargetsInBand: bestCombo.allTargetsInBand,
+      inBandCount: bestCombo.inBandCount,
+      layoutHtml,
+      rawWidthWasteMm: Number(bestCombo.rawWasteMm ?? 0),
+      finalWidthWasteMm: finalWasteMm,
+      meetsFireLimit: bestCombo.meetsLimit,
+      desiredUsedWidthMm: bestCombo.usedW,
+      desiredProducedKg: bestCombo.desiredKgSum,
+      presetProducedKg,
+      totalWasteKg,
+      wastePct,
+      inWeightBand,
+      anySingleInBand: bestCombo.anySingleInBand,
+      bestSingleTargetDiffKg: bestCombo.bestSingleTargetDiffKg,
+      combinedTargetErrorKg: bestCombo.combinedTargetErrorKg,
+      combinedRelErrorPct: bestCombo.combinedRelErrorPct,
+      minAllowedKg,
+      maxAllowedKg,
+      targetDiffKg: bestCombo.totalTargetDiffKg,
+      targetBreakdown
+    };
+  }
+
+  function buildMultiCoilCombination(rankedPlans, targets, tolPct, usePresets) {
+    const box = document.getElementById("multiCoilSuggestionBox");
+    suggestedCoilOverrides = {};
+    if (!box) return;
+    if (!Array.isArray(targets) || targets.length === 0 || !Array.isArray(rankedPlans) || rankedPlans.length === 0) {
+      suggestedMultiCoilIds = [];
+      highlightMultiCoilsActive = false;
+      box.style.display = "none";
+      return;
+    }
+
+    const usable = rankedPlans.filter(r => r.hasAnyFit && r.desiredProducedKg > 0);
+    if (usable.length < 2) {
+      suggestedMultiCoilIds = [];
+      highlightMultiCoilsActive = false;
+      box.style.display = "none";
+      return;
+    }
+
+    const remainingNeeds = targets.map(t => ({
+      width: Number(t.width),
+      targetKg: Number(t.targetKg),
+      remainingKg: Number(t.targetKg),
+      minBand: Math.round(Number(t.targetKg) * (1 - tolPct / 100)),
+      maxBand: Math.round(Number(t.targetKg) * (1 + tolPct / 100))
+    }));
+
+    const steps = [];
+    const usedIds = new Set();
+
+    const firstPlan = usable[0];
+    usedIds.add(firstPlan.coil.id);
+
+    const firstAllocations = [];
+    firstPlan.targetBreakdown.forEach(tb => {
+      const needObj = remainingNeeds.find(n => Math.abs(n.width - tb.width) < 0.01);
+      if (needObj && needObj.remainingKg > 0) {
+        const takeKg = Math.min(tb.producedKg, needObj.remainingKg);
+        needObj.remainingKg = Math.max(0, needObj.remainingKg - takeKg);
+        firstAllocations.push(`${tb.width} mm: <strong>${formatKgShort(tb.producedKg)}</strong> çıkıyor (Hedefe sayılan: ${formatKgShort(takeKg)})`);
+      } else {
+        firstAllocations.push(`${tb.width} mm: <strong>${formatKgShort(tb.producedKg)}</strong> yan ürün çıkıyor`);
+      }
+    });
+
+    const firstWaste = Number(firstPlan.finalWidthWasteMm ?? 0);
+    steps.push({
+      coilId: firstPlan.coil.id,
+      text: `<strong>1. Rulo (${firstPlan.coil.id} • ${firstPlan.coil.width}mm • Fire: ${firstWaste}mm):</strong> ${firstAllocations.join(" • ")}`
+    });
+
+    const allTargetsSatisfied = () => remainingNeeds.every(n => {
+      const delivered = n.targetKg - n.remainingKg;
+      return delivered >= n.minBand || n.remainingKg <= 0;
+    });
+
+    let safetyCounter = 0;
+    while (!allTargetsSatisfied() && safetyCounter < 4) {
+      safetyCounter++;
+      const activeRemainingTargets = remainingNeeds
+        .filter(n => n.remainingKg > 0)
+        .map(n => ({ width: n.width, targetKg: n.remainingKg }));
+
+      if (activeRemainingTargets.length === 0) break;
+
+      const candidates = usable
+        .filter(r => !usedIds.has(r.coil.id))
+        .map(r => evaluateCoilMultiStrip(r.coil, activeRemainingTargets, tolPct, usePresets))
+        .filter(ev => ev.hasAnyFit && ev.desiredProducedKg > 0);
+
+      if (candidates.length === 0) break;
+
+      candidates.sort((a, b) => {
+        if (a.meetsFireLimit !== b.meetsFireLimit) return a.meetsFireLimit ? -1 : 1;
+        return a.combinedRelErrorPct - b.combinedRelErrorPct;
+      });
+
+      const nextPlan = candidates[0];
+      usedIds.add(nextPlan.coil.id);
+
+      const nextAllocations = [];
+      const rowDesiredParts = [];
+      nextPlan.targetBreakdown.forEach(tb => {
+        const needObj = remainingNeeds.find(n => Math.abs(n.width - tb.width) < 0.01);
+        if (needObj && needObj.remainingKg > 0) {
+          const takeKg = Math.min(tb.producedKg, needObj.remainingKg);
+          needObj.remainingKg = Math.max(0, needObj.remainingKg - takeKg);
+          nextAllocations.push(`${tb.width} mm: <strong>${formatKgShort(tb.producedKg)}</strong> (Kalan ihtiyacı karşılar)`);
+        }
+        rowDesiredParts.push(`<strong>${tb.width}mm × ${tb.count}</strong> (${formatKgShort(tb.producedKg)})`);
+      });
+
+      const presetWidths = usePresets ? getMatchingPresetWidthsForThickness(nextPlan.coil.thickness) : [];
+      const remWidthAfterTarget = Math.max(0, nextPlan.coil.width - nextPlan.desiredUsedWidthMm);
+      const presetFill = fillRemainingWidthWithPresets(remWidthAfterTarget, presetWidths);
+      const presetParts = (presetFill.strips || []).map(ps => {
+        const pKg = Math.round(((ps.width * ps.count) / Number(nextPlan.coil.width || 1)) * Math.round(Number(nextPlan.coil.weight || 0)));
+        return `<span class="badge badge-preset">+Hazır ${ps.width}mm × ${ps.count} (${formatKgShort(pKg)})</span>`;
+      });
+      const presetText = presetParts.length > 0 ? ` + Yanına Hazır Stok: ${presetParts.join(", ")}` : "";
+      const nextWaste = Number(presetFill.finalWasteMm ?? 0);
+      const nextWasteKg = Math.max(0, Math.round(Math.round(Number(nextPlan.coil.weight || 0)) * (nextWaste / Number(nextPlan.coil.width || 1))));
+      const nextWastePct = Number(nextPlan.coil.weight || 0) > 0 ? ((nextWasteKg / Number(nextPlan.coil.weight)) * 100) : 0;
+
+      suggestedCoilOverrides[nextPlan.coil.id] = {
+        layoutHtml: [
+          rowDesiredParts.join(" + "),
+          presetParts.length > 0 ? `<div style="margin-top:4px;">${presetParts.join(" ")}</div>` : ""
+        ].join(""),
+        finalWidthWasteMm: nextWaste,
+        rawWidthWasteMm: Number(remWidthAfterTarget.toFixed(1)),
+        desiredProducedKg: nextPlan.desiredProducedKg,
+        totalWasteKg: nextWasteKg,
+        wastePct: nextWastePct,
+        meetsFireLimit: isWasteWithinFireLimits(nextWaste)
+      };
+
+      steps.push({
+        coilId: nextPlan.coil.id,
+        text: `<strong>${steps.length + 1}. Rulo (${nextPlan.coil.id} • ${nextPlan.coil.width}mm • Fire: ${nextWaste}mm):</strong> ${nextAllocations.join(" • ")}${presetText} <em>(Biten ölçüler bu ruloya eklenmedi)</em>`
+      });
+    }
+
+    if (steps.length < 2) {
+      suggestedMultiCoilIds = [];
+      suggestedCoilOverrides = {};
+      highlightMultiCoilsActive = false;
+      box.style.display = "none";
+      return;
+    }
+
+    suggestedMultiCoilIds = steps.map(s => s.coilId);
+
+    const remainingSummary = remainingNeeds.map(n => {
+      const delivered = n.targetKg - n.remainingKg;
+      const statusTxt = delivered >= n.minBand
+        ? `<span style="color:#86efac;">✔ ${n.width}mm: ${formatKgShort(delivered)} / ${formatKgShort(n.targetKg)} tamam</span>`
+        : `<span style="color:#fde68a;">${n.width}mm: ${formatKgShort(delivered)} / ${formatKgShort(n.targetKg)} (Eksik: ${formatKgShort(n.remainingKg)})</span>`;
+      return statusTxt;
+    }).join(" • ");
+
+    box.style.display = "block";
+    box.classList.toggle("highlighted", highlightMultiCoilsActive);
+    box.innerHTML = `
+      <div class="multi-coil-header">
+        <h4>📦 Kademeli Rulo & Yan Ürün Birleştirme Planı (${steps.length} Rulo)</h4>
+        <span class="click-hint-pill" id="multiCoilClickHint">${highlightMultiCoilsActive ? "✔ Rulolar Yeşil İşaretlendi (Kapatmak için tıkla)" : "👆 Ruloları Tabloda Yeşil Görmek İçin Tıkla"}</span>
+      </div>
+      <div class="step-plan-list">
+        ${steps.map(s => `<div class="step-plan-item">${s.text}</div>`).join("")}
+      </div>
+      <div style="font-size:13px; font-weight:700; margin-top:6px;">${remainingSummary}</div>
+    `;
+  }
+
+  window.runAutoExtraction = function() {
+    const minRaw = autoFormatThicknessInput(document.getElementById("extThickMin").value);
+    const maxRaw = autoFormatThicknessInput(document.getElementById("extThickMax").value);
+    const minNum = parseFloat(minRaw);
+    const maxNum = parseFloat(maxRaw);
+    const tolPct = Math.max(1, Math.min(80, parseInt(document.getElementById("extTolerancePct").value || "15", 10) || 15));
+    const usePresets = document.getElementById("extUsePresets").value === "AUTO";
+    const limitMode = hasActiveFireLimits();
+
+    const hasMin = !isNaN(minNum) && minNum > 0;
+    const hasMax = !isNaN(maxNum) && maxNum > 0;
+
+    const barEl = document.getElementById("activePresetsSummaryBar");
+    if (barEl) {
+      const limitStr = limitMode
+        ? ` • Eşit Geçerli En Fire Bandı: <strong>${fireLimits.minMm ?? 0} - ${fireLimits.maxMm ?? "∞"} mm</strong>`
+        : "";
+      if (hasMin) {
+        const matchedW = getMatchingPresetWidthsForThickness(minNum);
+        barEl.innerHTML = matchedW.length > 0
+          ? `<span><strong>${minNum.toFixed(2)} mm</strong> Hazır Stok Ölçüleri: ${matchedW.map(w => `<span class="badge badge-preset">${w} mm</span>`).join(" ")}${limitStr}</span>`
+          : `<span style="color:var(--muted);">${minNum.toFixed(2)} mm için tanımlı hazır stok ölçüsü yok.${limitStr}</span>`;
+      } else {
+        barEl.innerHTML = `<span style="color:var(--muted);">Kalınlık girdiğinizde o kalınlığa ait hazır stok ölçüleri otomatik boşluğa dizilir.${limitStr}</span>`;
+      }
+    }
+
+    const activeStock = items.filter(i => {
+      if (i.status !== "IN") return false;
+      const t = Number(Number(i.thickness).toFixed(2));
+      if (hasMin && hasMax) {
+        const lo = Math.min(minNum, maxNum);
+        const hi = Math.max(minNum, maxNum);
+        return t >= lo - 0.0001 && t <= hi + 0.0001;
+      }
+      if (hasMin) return Math.abs(t - minNum) < 0.0001;
+      if (hasMax) return t <= maxNum + 0.0001;
+      return true;
+    });
+
+    const bodyEl = document.getElementById("extractResultBody");
+    const counterEl = document.getElementById("extractResultCounter");
+
+    if (activeStock.length === 0) {
+      suggestedMultiCoilIds = [];
+      suggestedCoilOverrides = {};
+      highlightMultiCoilsActive = false;
+      document.getElementById("multiCoilSuggestionBox").style.display = "none";
+      bodyEl.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">Seçili kalınlıkta aktif stok rulonuz bulunamadı.</td></tr>`;
+      counterEl.textContent = "0 Uygun Rulo";
+      return;
+    }
+
+    const ranked = activeStock.map(coil => evaluateCoilMultiStrip(coil, extractTargets, tolPct, usePresets));
+
+    ranked.sort((a, b) => {
+      if (extractTargets.length > 0) {
+        if (a.hasAnyFit && !b.hasAnyFit) return -1;
+        if (!a.hasAnyFit && b.hasAnyFit) return 1;
+
+        if (a.meetsFireLimit && !b.meetsFireLimit) return -1;
+        if (!a.meetsFireLimit && b.meetsFireLimit) return 1;
+
+        if (a.allTargetsInBand !== b.allTargetsInBand) return a.allTargetsInBand ? -1 : 1;
+        if (a.inBandCount !== b.inBandCount) return b.inBandCount - a.inBandCount;
+
+        if (Math.abs(a.combinedRelErrorPct - b.combinedRelErrorPct) > 0.05) {
+          return a.combinedRelErrorPct - b.combinedRelErrorPct;
+        }
+        if (a.combinedTargetErrorKg !== b.combinedTargetErrorKg) {
+          return a.combinedTargetErrorKg - b.combinedTargetErrorKg;
+        }
+      }
+      return a.coil.id.localeCompare(b.coil.id);
+    });
+
+    buildMultiCoilCombination(ranked, extractTargets, tolPct, usePresets);
+
+    const zeroWasteCount = ranked.filter(r => r.hasAnyFit && r.meetsFireLimit).length;
+    counterEl.textContent = `${ranked.length} Rulo Sıralandı (${zeroWasteCount} Uygun Fire Bandında • Tüm Ölçülere En Yakın Üstte)`;
+
+    bodyEl.innerHTML = ranked.map((r, idx) => {
+      const c = r.coil;
+      const isSelected = highlightMultiCoilsActive && suggestedMultiCoilIds.includes(c.id);
+      const ov = isSelected ? suggestedCoilOverrides[c.id] : null;
+
+      const finalWaste = Number((ov ? ov.finalWidthWasteMm : r.finalWidthWasteMm) ?? 0);
+      const rawWaste = Number((ov ? ov.rawWidthWasteMm : r.rawWidthWasteMm) ?? 0);
+      const meetsLimit = ov ? ov.meetsFireLimit : r.meetsFireLimit;
+      const layoutOut = ov ? ov.layoutHtml : r.layoutHtml;
+      const desiredKgOut = ov ? ov.desiredProducedKg : r.desiredProducedKg;
+      const totalWasteKgOut = ov ? ov.totalWasteKg : r.totalWasteKg;
+      const wastePctOut = ov ? ov.wastePct : r.wastePct;
+
+      const fireClass = meetsLimit ? "fire-best" : (finalWaste <= 60 ? "fire-mid" : "fire-high");
+      const rawNote = (usePresets && rawWaste !== finalWaste)
+        ? `<br><small style="color:var(--muted);">Ham boşluk: ${rawWaste} mm</small>`
+        : "";
+      const limitNote = (extractTargets.length > 0 && limitMode)
+        ? (meetsLimit
+            ? `<br><small style="color:#86efac;">✔ Fire bandı içinde</small>`
+            : `<br><small style="color:#fda4af;">⚠ Fire bandı dışı</small>`)
+        : "";
+      const bandNote = extractTargets.length > 0
+        ? `<br><small style="color:${r.allTargetsInBand ? "#86efac" : (r.anySingleInBand ? "#fde68a" : "#fda4af")};">${r.allTargetsInBand ? "✔ Tüm ölçüler hedefte" : `${r.inBandCount}/${extractTargets.length} ölçü hedefte`} (Sapma: ${formatKgShort(r.combinedTargetErrorKg)})</small>`
+        : "";
+
+      return `
+        <tr data-coil-id="${c.id}" class="${isSelected ? "coil-highlight-green" : ""}">
+          <td><strong>#${idx + 1}</strong></td>
+          <td>
+            <strong>${c.id}</strong>${c.isWallQr ? `<span class="badge badge-wall">DUVAR</span>` : ""}
+            <span class="badge badge-selected-coil selected-coil-tag" style="display:${isSelected ? "inline-block" : "none"};">✔ SEÇİLEN RULO</span>
+          </td>
+          <td>${renderCategoryBadge(getCategoryLabel(c))}</td>
+          <td><strong>${c.width} mm</strong> • ${formatKgShort(c.weight)}</td>
+          <td><strong>${formatThickness(c.thickness)} mm</strong></td>
+          <td class="${fireClass}"><strong>${finalWaste} mm</strong>${rawNote}${limitNote}</td>
+          <td>${layoutOut}</td>
+          <td><strong>${formatKgShort(desiredKgOut)}</strong>${bandNote}</td>
+          <td class="${fireClass}">${formatKgShort(totalWasteKgOut)} (%${Number(wastePctOut ?? 0).toFixed(1)})</td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${c.id}')">Kesim Yap</button>
+            <button class="btn btn-dark btn-sm" onclick="showQRModal('${c.id}')">QR</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  };
 
   function applyAdminFormsState() {
     document.getElementById("adminAddPanel").classList.toggle("open", activeAdminForm === "add");
@@ -1391,9 +2611,10 @@
     document.getElementById("sectionAdmin").classList.toggle("open", currentView === "admin" && isAdminUnlocked);
     document.getElementById("sectionStock").classList.toggle("open", currentView === "stock" && isAdminUnlocked);
     document.getElementById("sectionSold").classList.toggle("open", currentView === "sold");
+    document.getElementById("sectionExtract").classList.toggle("open", currentView === "extract" && isAdminUnlocked);
     applyAdminFormsState();
 
-    document.getElementById("btnTopAdmin").classList.toggle("active", currentView === "admin" || currentView === "stock");
+    document.getElementById("btnTopAdmin").classList.toggle("active", ["admin", "stock", "extract"].includes(currentView));
     document.getElementById("btnTopSold").classList.toggle("active", currentView === "sold");
 
     if (currentView === "sold") {
@@ -1403,6 +2624,12 @@
     updateStats();
     if ((currentView === "stock" && isAdminUnlocked) || currentView === "sold") {
       renderPages();
+    }
+    if (currentView === "extract" && isAdminUnlocked) {
+      syncFireLimitInputs();
+      renderPresetTable();
+      renderExtractTargets();
+      runAutoExtraction();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1428,6 +2655,13 @@
       }, "Stoğum - Şifre");
       return;
     }
+    if (sec === "extract") {
+      requireAdmin(() => {
+        currentView = "extract";
+        applyViewState();
+      }, "Otomatik Ölçü Çıkartma Modu - Şifre");
+      return;
+    }
     if (sec === "admin") {
       requireAdmin(() => {
         currentView = "admin";
@@ -1440,7 +2674,7 @@
   };
 
   window.toggleSection = function(sec) {
-    if (sec === "admin" || sec === "stock") {
+    if (["admin", "stock", "extract"].includes(sec)) {
       if (currentView === sec && isAdminUnlocked) {
         currentView = "home";
         applyViewState();
@@ -1572,13 +2806,13 @@
     const formattedThick = autoFormatThicknessInput(document.getElementById("thickness").value);
     const thickNum = parseFloat(formattedThick);
     if (isNaN(thickNum) || thickNum <= 0) {
-      alert("Lütfen geçerli bir kalınlık girin (Örn: 020 veya 0.60).");
+      alert("Lütfen geçerli bir kalınlık girin (Örn: 060 veya 0.60).");
       return;
     }
 
     const kgNum = parseKgInput(document.getElementById("weight").value);
     if (isNaN(kgNum) || kgNum <= 0) {
-      alert("Lütfen geçerli bir kilo girin (Örn: 4550).");
+      alert("Lütfen geçerli bir kilo girin (Örn: 5500).");
       return;
     }
 
@@ -1618,7 +2852,7 @@
     const formattedThick = autoFormatThicknessInput(document.getElementById("wallThickness").value);
     const thickNum = parseFloat(formattedThick);
     if (isNaN(thickNum) || thickNum <= 0) {
-      alert("Lütfen geçerli bir kalınlık girin (Örn: 020 veya 0.60).");
+      alert("Lütfen geçerli bir kalınlık girin (Örn: 060 veya 0.60).");
       return;
     }
 
@@ -2036,13 +3270,13 @@
       if (item.isWallQr) {
         const defaultStep = Math.max(1, Math.round(Number(item.deductStepKg || 6000)));
         const stepToUse = Math.min(defaultStep, Math.round(Number(item.weight || 0)));
-        questionBox.textContent = `Bu sacı kesiyorsun, onaylıyor musun? (${item.id} • Ayarlanan düşüm: ${formatKgShort(defaultStep)})`;
+        questionBox.textContent = `Bu sacı kesiyorsun, onaylı musun? (${item.id} • Ayarlanan düşüm: ${formatKgShort(defaultStep)})`;
         fullOrStepBtn.textContent = `Ayar (${formatKgShort(defaultStep)})`;
         wallStepBox.style.display = "flex";
         document.getElementById("popWallStepInput").value = String(defaultStep);
         popCutWeightInput.value = String(stepToUse);
       } else {
-        questionBox.textContent = `Bu sacı kesiyorsun, onaylıyor musun? (${item.id} • ${cat} • ${formatThickness(item.thickness)} mm • ${formatKgShort(item.weight)})`;
+        questionBox.textContent = `Bu sacı kesiyorsun, onaylı musun? (${item.id} • ${cat} • ${formatThickness(item.thickness)} mm • ${formatKgShort(item.weight)})`;
         fullOrStepBtn.textContent = "Tamamı";
         popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
       }
@@ -2658,6 +3892,9 @@
   };
 
   syncSoldDateControls();
+  syncFireLimitInputs();
+  renderPresetTable();
+  renderExtractTargets();
   updateStats();
 </script>
 </body>
