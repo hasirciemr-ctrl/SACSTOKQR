@@ -52,13 +52,16 @@
   .top-nav-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .top-nav-btn {
     background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-    padding: 8px 14px; border-radius: 5px; cursor: pointer;
+    padding: 8px 13px; border-radius: 5px; cursor: pointer;
     font-weight: 700; font-size: 13px; transition: 0.15s;
     display: inline-flex; align-items: center; gap: 6px;
   }
   .top-nav-btn:hover { background: var(--card-3); border-color: #64748b; }
   .top-nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .top-nav-btn.admin-btn.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
+  .top-nav-btn.add-btn.active { background: var(--orange); color: #fff; border-color: #fb923c; }
+  .top-nav-btn.wall-btn.active { background: var(--success); color: #fff; border-color: #4ade80; }
+  .top-nav-btn.extract-btn.active { background: var(--blue); color: #fff; border-color: #60a5fa; }
+  .nav-ico { font-size: 15px; line-height: 1; }
   .top-nav-btn small {
     font-size: 10.5px; opacity: 0.95; background: rgba(0,0,0,0.28);
     padding: 2px 6px; border-radius: 3px;
@@ -193,7 +196,6 @@
   .badge-in { background: rgba(34, 197, 94, 0.2); color: #86efac; }
   .badge-out { background: rgba(225, 29, 72, 0.24); color: #fda4af; }
   .badge-q { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
-  .badge-bvc { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.45); }
   .badge-cat-tosyali { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
   .badge-cat-ithal { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
   .badge-wall { background: rgba(234, 88, 12, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); margin-left: 4px; }
@@ -219,7 +221,7 @@
   .sold-date-bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
     background: var(--card-2); border: 1px solid var(--border); border-radius: 6px;
-    padding: 12px 14px; margin-bottom: 16px;
+    padding: 12px 14px; margin-bottom: 14px;
   }
   .sold-date-bar > label { margin: 0; font-size: 13px; color: #fff; font-weight: 700; }
   .date-picker-input {
@@ -228,6 +230,17 @@
     font-size: 13.5px !important; outline: none;
   }
   .date-picker-input:focus { border-color: var(--orange) !important; }
+
+  .sold-extra-cards {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sold-extra-cards.open {
+    display: grid;
+  }
+  @media (max-width: 750px) { .sold-extra-cards.open { grid-template-columns: 1fr; } }
 
   .thickness-filter-box {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 6px;
@@ -373,24 +386,12 @@
   }
   @media (max-width: 780px) { .preset-add-grid { grid-template-columns: 1fr; } }
 
-  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-  @media (max-width: 750px) { .summary-grid { grid-template-columns: 1fr; } }
   .summary-card {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
   }
   .summary-card small { color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 4px; font-weight: 600; }
   .summary-card strong { font-size: 18px; color: #fff; }
   .summary-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
-
-  .admin-control-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 12px; }
-  @media (max-width: 1100px) { .admin-control-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .admin-control-grid { grid-template-columns: 1fr; } }
-  .admin-box {
-    background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 15px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-  }
-  .admin-box h4 { font-size: 15px; color: #fff; }
-  .admin-box p { font-size: 12.5px; color: var(--muted); }
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -572,12 +573,25 @@
 
       <div class="top-nav-buttons">
         <button type="button" class="top-nav-btn" id="btnTopSold" onclick="toggleSection('sold')">
+          <span class="nav-ico">📦</span>
           <span>Satılanlar</span>
-          <small id="badgeTopSold">0 Kayıt →</small>
+          <small id="badgeTopSold">Bugün →</small>
         </button>
-        <button type="button" class="top-nav-btn admin-btn" id="btnTopAdmin" onclick="toggleSection('admin')">
-          <span>Yönetici</span>
-          <small id="badgeTopAdmin">🔒 Kilitli</small>
+        <button type="button" class="top-nav-btn add-btn" id="btnTopAdd" onclick="openSection('add')">
+          <span class="nav-ico">➕</span>
+          <span>Yeni Sac Ekle</span>
+        </button>
+        <button type="button" class="top-nav-btn" id="btnTopStock" onclick="toggleSection('stock')">
+          <span class="nav-ico">🏭</span>
+          <span>Stoğum</span>
+        </button>
+        <button type="button" class="top-nav-btn wall-btn" id="btnTopWallAdd" onclick="openSection('wallAdd')">
+          <span class="nav-ico">🧱</span>
+          <span>Duvar QR Sac Ekle</span>
+        </button>
+        <button type="button" class="top-nav-btn extract-btn" id="btnTopExtract" onclick="toggleSection('extract')">
+          <span class="nav-ico">📐</span>
+          <span>Ölçü Çıkart</span>
         </button>
       </div>
     </div>
@@ -618,63 +632,14 @@
     <div class="subpage-topbar">
       <div class="subpage-title-group">
         <button type="button" class="btn btn-dark btn-sm" onclick="openHomeScreen()">← Ana Ekrana Dön</button>
-        <h2>Yönetici Paneli</h2>
-        <span class="badge badge-in" id="adminLockStatus">🔓 Yetki Aktif</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="lockAdminSession()">🔒 Şifreyi Kilitle</button>
-    </div>
-
-    <div class="panel" style="margin-bottom:16px;">
-      <div class="section-top-row">
-        <h3>Yönetici İşlemleri</h3>
-      </div>
-      <div class="admin-control-grid">
-        <div class="admin-box">
-          <div>
-            <h4>+ Yeni Sac Ekle</h4>
-            <p>İthal veya Tosyalı tek rulo sac girişi yap ve 100×100 mm QR etiket üret.</p>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnOpenAddForm" onclick="toggleAdminForm('add')">+ Yeni Sac Ekle</button>
-        </div>
-
-        <div class="admin-box">
-          <div>
-            <h4>+ Duvar QR Sac Ekle</h4>
-            <p>Duvara yapıştırılacak tek QR ile büyük tonaj/kilo gir; her okutmada ayarlanan kilo kadar düş.</p>
-          </div>
-          <button type="button" class="btn btn-success" id="btnOpenWallForm" onclick="toggleAdminForm('wallAdd')">+ Duvar QR Sac Ekle</button>
-        </div>
-
-        <div class="admin-box">
-          <div>
-            <h4>Stoğum</h4>
-            <p>İthal ve Tosyalı stokları görüntüle, kalınlık aralığı ve kaliteye göre filtrele, düzenle.</p>
-          </div>
-          <button type="button" class="btn btn-dark" onclick="openSection('stock')">Stoğum Sayfasını Aç →</button>
-        </div>
-
-        <div class="admin-box">
-          <div>
-            <h4>Satılanlar</h4>
-            <p>Kesilen/çıkış yapılan ruloları, günlük/aylık kiloları ve 7 günlük geri almaları yönet.</p>
-          </div>
-          <button type="button" class="btn btn-dark" onclick="openSection('sold')">Satılanlar Sayfasını Aç →</button>
-        </div>
-
-        <div class="admin-box">
-          <div>
-            <h4>Ölçü Çıkartma Modu</h4>
-            <p>Tüm istenen ölçülere en yakın uyan ruloyu #1 sıraya koy ve kalan kiloyu tamamla.</p>
-          </div>
-          <button type="button" class="btn btn-blue" onclick="openSection('extract')">Ölçü Çıkart →</button>
-        </div>
+        <h2 id="addFormScreenTitle">Sac Girişi</h2>
       </div>
     </div>
 
     <div class="panel admin-form-panel" id="adminAddPanel">
       <div class="section-top-row">
-        <h3>Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
-        <button type="button" class="btn btn-dark btn-sm" onclick="toggleAdminForm('add')">Kapat ▲</button>
+        <h3>➕ Yeni Galvaniz Rulo Girişi & QR Oluştur</h3>
+        <button type="button" class="btn btn-dark btn-sm" onclick="openHomeScreen()">Kapat ▲</button>
       </div>
       <form id="addForm" class="form-grid">
         <div class="form-group">
@@ -718,10 +683,10 @@
 
     <div class="panel admin-form-panel" id="adminWallAddPanel" style="border-color: rgba(251, 146, 60, 0.65);">
       <div class="section-top-row">
-        <h3>+ Duvar QR Sac Ekle (Tek QR • Her Okutmada Ayarlanan Kilo Düşer)</h3>
+        <h3>🧱 Duvar QR Sac Ekle (Tek QR • Her Okutmada Ayarlanan Kilo Düşer)</h3>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="badge badge-wall">DUVAR QR</span>
-          <button type="button" class="btn btn-dark btn-sm" onclick="toggleAdminForm('wallAdd')">Kapat ▲</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="openHomeScreen()">Kapat ▲</button>
         </div>
       </div>
       <form id="wallAddForm" class="form-grid-wall">
@@ -772,11 +737,11 @@
   <div class="subpage-screen" id="sectionStock">
     <div class="subpage-topbar">
       <div class="subpage-title-group">
-        <button type="button" class="btn btn-dark btn-sm" onclick="openSection('admin')">← Yönetici Paneline Dön</button>
-        <h2>Stoğum (Galvaniz Rulo Sac Sayfası)</h2>
+        <button type="button" class="btn btn-dark btn-sm" onclick="openHomeScreen()">← Ana Ekrana Dön</button>
+        <h2>🏭 Stoğum (Galvaniz Rulo Sac Sayfası)</h2>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn btn-blue btn-sm" onclick="openSection('extract')">⚡ Otomatik Ölçü Çıkart</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="openSection('extract')">📐 Ölçü Çıkart</button>
         <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, BVC, kalınlık veya kod..." oninput="syncSearch(this.value)">
         <span id="stockPageSummary" style="color:var(--muted); font-size:13px;"></span>
       </div>
@@ -869,7 +834,7 @@
     <div class="subpage-topbar">
       <div class="subpage-title-group">
         <button type="button" class="btn btn-dark btn-sm" onclick="openHomeScreen()">← Ana Ekrana Dön</button>
-        <h2>Satılanlar (Kesilen / Çıkış Yapılanlar Sayfası)</h2>
+        <h2>📦 Bugün Satılanlar</h2>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <input type="text" class="search-input table-search-sync" placeholder="Kategori, kalite, BVC, kalınlık veya kod..." oninput="syncSearch(this.value)">
@@ -883,7 +848,23 @@
         <input type="date" id="soldDatePicker" class="date-picker-input" onchange="onSoldDateChange(this.value)">
         <button type="button" class="btn btn-dark btn-sm" onclick="setSoldDateToday()">Bugün</button>
         <button type="button" class="btn btn-dark btn-sm" id="btnAllSoldDates" onclick="setSoldDateAll()">Tüm Tarihler</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnToggleMonthCard" onclick="toggleSoldExtraCards('month')">📅 Bu Ay Satılanlar</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnToggleViewCard" onclick="toggleSoldExtraCards('view')">📊 Seçili Görünüm</button>
         <span id="soldActiveDateLabel" style="margin-left:auto; font-size:13px; font-weight:700; color:#86efac;"></span>
+      </div>
+
+      <!-- TIKLAYINCA AÇILAN AYLIK / GÖRÜNÜM KARTLARI -->
+      <div class="sold-extra-cards" id="soldExtraCards">
+        <div class="summary-card" id="soldMonthCard">
+          <small>Bu Ay Satılan (Aylık)</small>
+          <strong id="monthlySoldKg" style="color:#fde68a;">0 kg</strong>
+          <span id="monthlySoldCount">0 Satış</span>
+        </div>
+        <div class="summary-card" id="soldViewCard">
+          <small>Seçili Görünüm Toplamı</small>
+          <strong id="filteredSoldKg" style="color:#fda4af;">0 kg</strong>
+          <span id="filteredSoldCount">0 Satış</span>
+        </div>
       </div>
 
       <div class="thickness-filter-box">
@@ -896,24 +877,6 @@
         </div>
         <div class="thickness-filter-body" id="soldThicknessFilterBody">
           <div class="thickness-chips" id="soldThicknessChips"></div>
-        </div>
-      </div>
-
-      <div class="summary-grid">
-        <div class="summary-card">
-          <small>Bugün Satılan (Günlük)</small>
-          <strong id="dailySoldKg" style="color:#86efac;">0 kg</strong>
-          <span id="dailySoldCount">0 Satış</span>
-        </div>
-        <div class="summary-card">
-          <small>Bu Ay Satılan (Aylık)</small>
-          <strong id="monthlySoldKg" style="color:#fde68a;">0 kg</strong>
-          <span id="monthlySoldCount">0 Satış</span>
-        </div>
-        <div class="summary-card">
-          <small>Seçili Görünüm Toplamı</small>
-          <strong id="filteredSoldKg" style="color:#fda4af;">0 kg</strong>
-          <span id="filteredSoldCount">0 Satış</span>
         </div>
       </div>
 
@@ -939,8 +902,8 @@
   <div class="subpage-screen" id="sectionExtract">
     <div class="subpage-topbar">
       <div class="subpage-title-group">
-        <button type="button" class="btn btn-dark btn-sm" onclick="openSection('admin')">← Yönetici Paneline Dön</button>
-        <h2>Otomatik Ölçü Çıkartma Modu (Tüm Ölçülere En Uygun Sac Sıralaması)</h2>
+        <button type="button" class="btn btn-dark btn-sm" onclick="openHomeScreen()">← Ana Ekrana Dön</button>
+        <h2>📐 Otomatik Ölçü Çıkartma Modu</h2>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button type="button" class="btn btn-dark btn-sm" onclick="togglePresetSettingsDrawer()">⚙ Hazır Stok Ölçüleri Ayarları</button>
@@ -1159,27 +1122,6 @@
   </div>
 </div>
 
-<!-- ŞİFRE GİRİŞ POP-UP'I (ŞİFRE: 25) -->
-<div class="modal" id="pinModal">
-  <div class="popup-card">
-    <div class="popup-header">
-      <h3 id="pinModalTitle">Yönetici Şifresi</h3>
-      <span class="badge badge-out">🔒 KİLİTLİ</span>
-    </div>
-    <p id="pinModalDesc" style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
-      Bu alana erişmek için yönetici şifresini girin.
-    </p>
-    <div class="form-group" style="margin-bottom:14px;">
-      <label>Şifre</label>
-      <input type="password" id="pinInput" inputmode="numeric" placeholder="Şifre girin" autocomplete="off">
-    </div>
-    <div class="popup-actions">
-      <button type="button" class="btn btn-primary" onclick="submitPin()">Giriş Yap</button>
-      <button type="button" class="btn btn-dark" onclick="closePinModal()">İptal</button>
-    </div>
-  </div>
-</div>
-
 <!-- ORTADA AÇILAN QR İŞLEM POP-UP'I -->
 <div class="modal" id="scanPopupModal">
   <div class="popup-card">
@@ -1291,7 +1233,6 @@
   const fireLimitsRef = ref(db, "sac_stok_qr/fire_limits");
   const connectedRef = ref(db, ".info/connected");
 
-  const ADMIN_PIN = "25";
   const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
   const DONE_POPUP_MS = 1500;
   const LOCAL_KEY = "sac_stok_db";
@@ -1315,8 +1256,6 @@
   let presetRules = JSON.parse(localStorage.getItem(LOCAL_PRESET_KEY) || "null") || [...DEFAULT_PRESET_RULES];
   let fireLimits = JSON.parse(localStorage.getItem(LOCAL_FIRE_KEY) || '{"minMm":5,"maxMm":25}');
 
-  let isAdminUnlocked = false;
-  let pendingAdminAction = null;
   let currentView = "home";
   let activeAdminForm = null;
   let searchQuery = "";
@@ -1326,6 +1265,8 @@
   let selectedQuality = "ALL";
   let thickFilterOpen = false;
   let soldThickFilterOpen = false;
+  let soldShowMonthCard = false;
+  let soldShowViewCard = false;
   let thickRangeMin = null;
   let thickRangeMax = null;
   let expandedRowIds = {};
@@ -1336,7 +1277,7 @@
     { width: 185, targetKg: 2000 }
   ];
   let suggestedMultiCoilIds = [];
-  let suggestedCoilOverrides = {}; // { [coilId]: { layoutHtml, finalWidthWasteMm, rawWidthWasteMm, desiredProducedKg, totalWasteKg, wastePct } }
+  let suggestedCoilOverrides = {};
   let highlightMultiCoilsActive = false;
   let popupItemId = null;
   let editingItemId = null;
@@ -1376,6 +1317,24 @@
       if (allBtn) allBtn.classList.remove("active");
     }
   }
+
+  window.toggleSoldExtraCards = function(which) {
+    if (which === "month") soldShowMonthCard = !soldShowMonthCard;
+    if (which === "view") soldShowViewCard = !soldShowViewCard;
+
+    const wrap = document.getElementById("soldExtraCards");
+    const monthCard = document.getElementById("soldMonthCard");
+    const viewCard = document.getElementById("soldViewCard");
+    const monthBtn = document.getElementById("btnToggleMonthCard");
+    const viewBtn = document.getElementById("btnToggleViewCard");
+
+    monthCard.style.display = soldShowMonthCard ? "block" : "none";
+    viewCard.style.display = soldShowViewCard ? "block" : "none";
+    wrap.classList.toggle("open", soldShowMonthCard || soldShowViewCard);
+
+    if (monthBtn) monthBtn.classList.toggle("active", soldShowMonthCard);
+    if (viewBtn) viewBtn.classList.toggle("active", soldShowViewCard);
+  };
 
   window.onSoldDateChange = function(val) {
     if (!val) {
@@ -2469,8 +2428,7 @@
         if (a.hasAnyFit && !b.hasAnyFit) return -1;
         if (!a.hasAnyFit && b.hasAnyFit) return 1;
 
-        if (a.meetsFireLimit && !b.meetsFireLimit) return -1;
-        if (!a.meetsFireLimit && b.meetsFireLimit) return 1;
+        if (a.meetsFireLimit !== b.meetsFireLimit) return a.meetsFireLimit ? -1 : 1;
 
         if (a.allTargetsInBand !== b.allTargetsInBand) return a.allTargetsInBand ? -1 : 1;
         if (a.inBandCount !== b.inBandCount) return b.inBandCount - a.inBandCount;
@@ -2545,87 +2503,41 @@
   }
 
   window.toggleAdminForm = function(formType) {
-    requireAdmin(() => {
-      activeAdminForm = (activeAdminForm === formType) ? null : formType;
-      currentView = "admin";
-      applyViewState();
-      if (activeAdminForm === "add") {
-        document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
-      } else if (activeAdminForm === "wallAdd") {
-        document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
-      }
-    }, formType === "wallAdd" ? "Duvar QR Sac Ekle - Şifre" : "Yeni Sac Ekle - Şifre");
-  };
-
-  function requireAdmin(callback, titleText = "Yönetici Şifresi") {
-    if (isAdminUnlocked) {
-      callback();
-      return;
-    }
-    pendingAdminAction = callback;
-    document.getElementById("pinModalTitle").textContent = titleText;
-    document.getElementById("pinInput").value = "";
-    document.getElementById("pinModal").classList.add("open");
-    setTimeout(() => document.getElementById("pinInput").focus(), 50);
-  }
-
-  window.closePinModal = function() {
-    document.getElementById("pinModal").classList.remove("open");
-    pendingAdminAction = null;
-  };
-
-  window.submitPin = function() {
-    const val = document.getElementById("pinInput").value.trim();
-    if (val !== ADMIN_PIN) {
-      alert("Hatalı şifre!");
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinInput").focus();
-      return;
-    }
-    isAdminUnlocked = true;
-    const act = pendingAdminAction;
-    document.getElementById("pinModal").classList.remove("open");
-    pendingAdminAction = null;
-    updateStats();
-    if (typeof act === "function") act();
-  };
-
-  document.getElementById("pinInput").addEventListener("keypress", function(e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      submitPin();
-    }
-  });
-
-  window.lockAdminSession = function() {
-    isAdminUnlocked = false;
-    activeAdminForm = null;
-    applyAdminFormsState();
-    currentView = "home";
+    activeAdminForm = (activeAdminForm === formType) ? null : formType;
+    currentView = activeAdminForm ? "admin" : "home";
+    document.getElementById("addFormScreenTitle").textContent =
+      formType === "wallAdd" ? "🧱 Duvar QR Sac Ekle" : "➕ Yeni Sac Ekle";
     applyViewState();
-    showDonePopup("Oturum Kilitlendi", "Yönetici şifresi tekrar kilitlendi.");
+    if (activeAdminForm === "add") {
+      document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
+    } else if (activeAdminForm === "wallAdd") {
+      document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   function applyViewState() {
     document.getElementById("homeScreen").style.display = (currentView === "home") ? "block" : "none";
-    document.getElementById("sectionAdmin").classList.toggle("open", currentView === "admin" && isAdminUnlocked);
-    document.getElementById("sectionStock").classList.toggle("open", currentView === "stock" && isAdminUnlocked);
+    document.getElementById("sectionAdmin").classList.toggle("open", currentView === "admin");
+    document.getElementById("sectionStock").classList.toggle("open", currentView === "stock");
     document.getElementById("sectionSold").classList.toggle("open", currentView === "sold");
-    document.getElementById("sectionExtract").classList.toggle("open", currentView === "extract" && isAdminUnlocked);
+    document.getElementById("sectionExtract").classList.toggle("open", currentView === "extract");
     applyAdminFormsState();
 
-    document.getElementById("btnTopAdmin").classList.toggle("active", ["admin", "stock", "extract"].includes(currentView));
     document.getElementById("btnTopSold").classList.toggle("active", currentView === "sold");
+    document.getElementById("btnTopAdd").classList.toggle("active", currentView === "admin" && activeAdminForm === "add");
+    document.getElementById("btnTopWallAdd").classList.toggle("active", currentView === "admin" && activeAdminForm === "wallAdd");
+    document.getElementById("btnTopStock").classList.toggle("active", currentView === "stock");
+    document.getElementById("btnTopExtract").classList.toggle("active", currentView === "extract");
 
     if (currentView === "sold") {
       syncSoldDateControls();
     }
 
     updateStats();
-    if ((currentView === "stock" && isAdminUnlocked) || currentView === "sold") {
+    if (currentView === "stock" || currentView === "sold") {
       renderPages();
     }
-    if (currentView === "extract" && isAdminUnlocked) {
+    if (currentView === "extract") {
       syncFireLimitInputs();
       renderPresetTable();
       renderExtractTargets();
@@ -2636,6 +2548,7 @@
 
   window.openHomeScreen = function() {
     currentView = "home";
+    activeAdminForm = null;
     applyViewState();
   };
 
@@ -2649,24 +2562,15 @@
       return;
     }
     if (sec === "stock") {
-      requireAdmin(() => {
-        currentView = "stock";
-        applyViewState();
-      }, "Stoğum - Şifre");
+      activeAdminForm = null;
+      currentView = "stock";
+      applyViewState();
       return;
     }
     if (sec === "extract") {
-      requireAdmin(() => {
-        currentView = "extract";
-        applyViewState();
-      }, "Otomatik Ölçü Çıkartma Modu - Şifre");
-      return;
-    }
-    if (sec === "admin") {
-      requireAdmin(() => {
-        currentView = "admin";
-        applyViewState();
-      }, "Yönetici Paneli - Şifre");
+      activeAdminForm = null;
+      currentView = "extract";
+      applyViewState();
       return;
     }
     currentView = sec;
@@ -2674,17 +2578,12 @@
   };
 
   window.toggleSection = function(sec) {
-    if (["admin", "stock", "extract"].includes(sec)) {
-      if (currentView === sec && isAdminUnlocked) {
-        currentView = "home";
-        applyViewState();
-        return;
-      }
-      openSection(sec);
+    if (currentView === sec) {
+      currentView = "home";
+      applyViewState();
       return;
     }
-    currentView = (currentView === sec) ? "home" : sec;
-    applyViewState();
+    openSection(sec);
   };
 
   window.syncSearch = function(val) {
@@ -2778,9 +2677,10 @@
     document.getElementById("statSoldWeight").textContent = formatKgShort(soldKg);
     document.getElementById("statSoldWeightTon").textContent = (soldKg / 1000).toFixed(3) + " Ton";
 
-    document.getElementById("badgeTopAdmin").textContent = isAdminUnlocked ? "🔓 Açık" : "🔒 Kilitli";
+    const todayStr = toIsoDate(new Date());
+    const todayCount = soldItems.filter(i => parseRecordDate(i) === todayStr).length;
     document.getElementById("badgeTopSold").textContent =
-      currentView === "sold" ? "Açık ●" : `${soldItems.length} Kayıt →`;
+      currentView === "sold" ? "Bugün ●" : `Bugün ${todayCount} →`;
   }
 
   function generateCode(prefix = "GLV") {
@@ -2798,10 +2698,6 @@
 
   document.getElementById("addForm").addEventListener("submit", function(e) {
     e.preventDefault();
-    if (!isAdminUnlocked) {
-      requireAdmin(() => {}, "Yeni Sac Ekle - Şifre");
-      return;
-    }
 
     const formattedThick = autoFormatThicknessInput(document.getElementById("thickness").value);
     const thickNum = parseFloat(formattedThick);
@@ -2844,10 +2740,6 @@
 
   document.getElementById("wallAddForm").addEventListener("submit", function(e) {
     e.preventDefault();
-    if (!isAdminUnlocked) {
-      requireAdmin(() => {}, "Duvar QR Sac Ekle - Şifre");
-      return;
-    }
 
     const formattedThick = autoFormatThicknessInput(document.getElementById("wallThickness").value);
     const thickNum = parseFloat(formattedThick);
@@ -2896,30 +2788,28 @@
   });
 
   window.openEditModal = function(id) {
-    requireAdmin(() => {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
+    const item = items.find(i => i.id === id);
+    if (!item) return;
 
-      editingItemId = item.id;
-      document.getElementById("editCodeBadge").textContent = item.id;
-      document.getElementById("editCategory").value = getCategoryLabel(item);
-      document.getElementById("editQuality").value = getQualityLabel(item);
-      document.getElementById("editBvcCode").value = item.bvcCode || "";
-      document.getElementById("editWidth").value = item.width;
-      document.getElementById("editThickness").value = Number(item.thickness).toFixed(2);
-      document.getElementById("editWeight").value = Math.round(Number(item.weight || 0));
-      document.getElementById("editNote").value = (item.note && item.note !== "-") ? item.note : "";
+    editingItemId = item.id;
+    document.getElementById("editCodeBadge").textContent = item.id;
+    document.getElementById("editCategory").value = getCategoryLabel(item);
+    document.getElementById("editQuality").value = getQualityLabel(item);
+    document.getElementById("editBvcCode").value = item.bvcCode || "";
+    document.getElementById("editWidth").value = item.width;
+    document.getElementById("editThickness").value = Number(item.thickness).toFixed(2);
+    document.getElementById("editWeight").value = Math.round(Number(item.weight || 0));
+    document.getElementById("editNote").value = (item.note && item.note !== "-") ? item.note : "";
 
-      const wallGroup = document.getElementById("editWallStepGroup");
-      if (item.isWallQr) {
-        wallGroup.style.display = "flex";
-        document.getElementById("editWallStepKg").value = Math.round(Number(item.deductStepKg || 6000));
-      } else {
-        wallGroup.style.display = "none";
-      }
+    const wallGroup = document.getElementById("editWallStepGroup");
+    if (item.isWallQr) {
+      wallGroup.style.display = "flex";
+      document.getElementById("editWallStepKg").value = Math.round(Number(item.deductStepKg || 6000));
+    } else {
+      wallGroup.style.display = "none";
+    }
 
-      document.getElementById("editItemModal").classList.add("open");
-    }, "Kayıt Düzenleme - Şifre");
+    document.getElementById("editItemModal").classList.add("open");
   };
 
   window.closeEditModal = function() {
@@ -3736,7 +3626,6 @@
   }
 
   window.renderPages = function() {
-    if ((currentView === "stock" && !isAdminUnlocked)) return;
     if (currentView !== "stock" && currentView !== "sold") return;
 
     const rawQuery = searchQuery.trim().toLowerCase();
@@ -3776,9 +3665,7 @@
     const todayStr = toIsoDate(new Date());
     const monthStr = todayStr.slice(0, 7);
 
-    const allDailyItems = allSold.filter(i => parseRecordDate(i) === todayStr);
     const allMonthlyItems = allSold.filter(i => parseRecordDate(i).startsWith(monthStr));
-    const allDailyKg = allDailyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
     const allMonthlyKg = allMonthlyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
 
     const soldList = allSold.filter(i => {
@@ -3798,9 +3685,6 @@
 
     document.getElementById("stockPageSummary").textContent = `${stockList.length} Kalem | ${formatKgWithTon(stockKg)}`;
     document.getElementById("soldPageSummary").textContent = `${soldList.length} Satış | ${formatKgWithTon(soldKg)}`;
-
-    document.getElementById("dailySoldKg").textContent = formatKgShort(allDailyKg);
-    document.getElementById("dailySoldCount").textContent = `${allDailyItems.length} Satış (${todayStr})`;
 
     document.getElementById("monthlySoldKg").textContent = formatKgShort(allMonthlyKg);
     document.getElementById("monthlySoldCount").textContent = `${allMonthlyItems.length} Satış (${monthStr})`;
@@ -3868,12 +3752,10 @@
   };
 
   window.deleteItem = function(id) {
-    requireAdmin(() => {
-      pendingDeleteId = id;
-      document.getElementById("deleteConfirmText").innerHTML =
-        `<strong>${id}</strong> kodlu ürünü silmek istediğinden emin misin?`;
-      document.getElementById("deleteConfirmModal").classList.add("open");
-    }, "Kayıt Silme - Şifre");
+    pendingDeleteId = id;
+    document.getElementById("deleteConfirmText").innerHTML =
+      `<strong>${id}</strong> kodlu ürünü silmek istediğinden emin misin?`;
+    document.getElementById("deleteConfirmModal").classList.add("open");
   };
 
   window.closeDeleteModal = function() {
