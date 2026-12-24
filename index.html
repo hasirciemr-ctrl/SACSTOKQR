@@ -196,6 +196,7 @@
   .badge-in { background: rgba(34, 197, 94, 0.2); color: #86efac; }
   .badge-out { background: rgba(225, 29, 72, 0.24); color: #fda4af; }
   .badge-q { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .badge-bvc { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.45); }
   .badge-cat-tosyali { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
   .badge-cat-ithal { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
   .badge-wall { background: rgba(234, 88, 12, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); margin-left: 4px; }
@@ -237,9 +238,7 @@
     gap: 12px;
     margin-bottom: 16px;
   }
-  .sold-extra-cards.open {
-    display: grid;
-  }
+  .sold-extra-cards.open { display: grid; }
   @media (max-width: 750px) { .sold-extra-cards.open { grid-template-columns: 1fr; } }
 
   .thickness-filter-box {
@@ -324,14 +323,8 @@
     border-radius: 6px; padding: 14px 16px; margin-bottom: 16px;
     cursor: pointer; transition: 0.15s;
   }
-  .multi-coil-box:hover {
-    background: rgba(37, 99, 235, 0.25);
-    border-color: #93c5fd;
-  }
-  .multi-coil-box.highlighted {
-    background: rgba(22, 163, 74, 0.2);
-    border-color: #22c55e;
-  }
+  .multi-coil-box:hover { background: rgba(37, 99, 235, 0.25); border-color: #93c5fd; }
+  .multi-coil-box.highlighted { background: rgba(22, 163, 74, 0.2); border-color: #22c55e; }
   .multi-coil-header {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     margin-bottom: 8px;
@@ -342,9 +335,7 @@
     background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.22);
     color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
   }
-  .step-plan-list {
-    display: flex; flex-direction: column; gap: 6px; margin: 8px 0;
-  }
+  .step-plan-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
   .step-plan-item {
     background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 5px; padding: 8px 11px; font-size: 13px; line-height: 1.5;
@@ -352,20 +343,12 @@
 
   tr.coil-highlight-green {
     background: rgba(34, 197, 94, 0.2) !important;
-    outline: 2.5px solid #22c55e;
-    outline-offset: -2px;
+    outline: 2.5px solid #22c55e; outline-offset: -2px;
     box-shadow: inset 0 0 18px rgba(34, 197, 94, 0.28);
   }
-  tr.coil-highlight-green td {
-    border-top: 2px solid #22c55e !important;
-    border-bottom: 2px solid #22c55e !important;
-  }
-  tr.coil-highlight-green td:first-child {
-    border-left: 4px solid #22c55e !important;
-  }
-  tr.coil-highlight-green td:last-child {
-    border-right: 4px solid #22c55e !important;
-  }
+  tr.coil-highlight-green td { border-top: 2px solid #22c55e !important; border-bottom: 2px solid #22c55e !important; }
+  tr.coil-highlight-green td:first-child { border-left: 4px solid #22c55e !important; }
+  tr.coil-highlight-green td:last-child { border-right: 4px solid #22c55e !important; }
 
   .fire-best { color: #86efac; font-weight: 800; }
   .fire-mid { color: #fde68a; font-weight: 800; }
@@ -527,27 +510,15 @@
     font-size: 10pt; font-weight: 900; letter-spacing: 0.3px; line-height: 1.02; text-align: center;
   }
   .label-specs-100 {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 1mm;
-    border-top: 1.5px solid #000;
-    padding-top: 1.2mm;
+    width: 100%; display: flex; flex-direction: column; gap: 1mm;
+    border-top: 1.5px solid #000; padding-top: 1.2mm;
   }
   .spec-row-top { width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm; }
   .spec-row-bottom { width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm; }
   .spec-box {
-    background: #f4f4f5;
-    border: 1.5px solid #000;
-    border-radius: 1mm;
-    padding: 0.8mm 1.3mm;
-    font-size: 17pt;
-    font-weight: 900;
-    line-height: 1.08;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    background: #f4f4f5; border: 1.5px solid #000; border-radius: 1mm;
+    padding: 0.8mm 1.3mm; font-size: 17pt; font-weight: 900; line-height: 1.08;
+    text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .spec-box strong { font-size: 9.5pt; font-weight: 800; }
   .spec-box.box-qual { font-size: 13pt; padding: 0.8mm 1mm; text-align: center; }
@@ -853,7 +824,6 @@
         <span id="soldActiveDateLabel" style="margin-left:auto; font-size:13px; font-weight:700; color:#86efac;"></span>
       </div>
 
-      <!-- TIKLAYINCA AÇILAN AYLIK / GÖRÜNÜM KARTLARI -->
       <div class="sold-extra-cards" id="soldExtraCards">
         <div class="summary-card" id="soldMonthCard">
           <small>Bu Ay Satılan (Aylık)</small>
@@ -1764,9 +1734,7 @@
   function updateMultiCoilHighlightVisuals(shouldScroll = false) {
     const box = document.getElementById("multiCoilSuggestionBox");
     const hint = document.getElementById("multiCoilClickHint");
-    if (box) {
-      box.classList.toggle("highlighted", highlightMultiCoilsActive);
-    }
+    if (box) box.classList.toggle("highlighted", highlightMultiCoilsActive);
     if (hint) {
       hint.textContent = highlightMultiCoilsActive
         ? "✔ Rulolar Yeşil İşaretlendi (Kapatmak için tıkla)"
@@ -1779,12 +1747,8 @@
       const badgeSpan = tr.querySelector(".selected-coil-tag");
       const isMatch = highlightMultiCoilsActive && suggestedMultiCoilIds.includes(cid);
       tr.classList.toggle("coil-highlight-green", isMatch);
-      if (badgeSpan) {
-        badgeSpan.style.display = isMatch ? "inline-block" : "none";
-      }
-      if (isMatch && !firstHighlightedRow) {
-        firstHighlightedRow = tr;
-      }
+      if (badgeSpan) badgeSpan.style.display = isMatch ? "inline-block" : "none";
+      if (isMatch && !firstHighlightedRow) firstHighlightedRow = tr;
     });
 
     if (shouldScroll && firstHighlightedRow) {
@@ -1810,14 +1774,8 @@
   window.addExtractTarget = function() {
     const w = parseFloat(document.getElementById("extCutWidth").value);
     const kg = parseKgInput(document.getElementById("extCutKg").value);
-    if (isNaN(w) || w <= 0) {
-      alert("Lütfen geçerli bir kesim genişliği (mm) girin.");
-      return;
-    }
-    if (isNaN(kg) || kg <= 0) {
-      alert("Lütfen geçerli bir hedef kilo (kg) girin.");
-      return;
-    }
+    if (isNaN(w) || w <= 0) { alert("Lütfen geçerli bir kesim genişliği (mm) girin."); return; }
+    if (isNaN(kg) || kg <= 0) { alert("Lütfen geçerli bir hedef kilo (kg) girin."); return; }
     extractTargets.push({ width: w, targetKg: kg });
     document.getElementById("extCutWidth").value = "";
     document.getElementById("extCutKg").value = "";
@@ -1844,10 +1802,7 @@
   };
 
   window.loadSample145And185 = function() {
-    extractTargets = [
-      { width: 145, targetKg: 2500 },
-      { width: 185, targetKg: 2000 }
-    ];
+    extractTargets = [{ width: 145, targetKg: 2500 }, { width: 185, targetKg: 2000 }];
     document.getElementById("extThickMin").value = "0.60";
     document.getElementById("extThickMax").value = "";
     renderExtractTargets();
@@ -1855,9 +1810,7 @@
   };
 
   window.loadSample20Ton = function() {
-    extractTargets = [
-      { width: 186, targetKg: 20000 }
-    ];
+    extractTargets = [{ width: 186, targetKg: 20000 }];
     document.getElementById("extThickMin").value = "0.60";
     document.getElementById("extThickMax").value = "";
     renderExtractTargets();
@@ -1865,9 +1818,7 @@
   };
 
   window.loadSample105 = function() {
-    extractTargets = [
-      { width: 105, targetKg: 1000 }
-    ];
+    extractTargets = [{ width: 105, targetKg: 1000 }];
     document.getElementById("extThickMin").value = "0.60";
     document.getElementById("extThickMax").value = "";
     document.getElementById("extUsePresets").value = "AUTO";
@@ -1875,28 +1826,21 @@
     runAutoExtraction();
   };
 
+  // Donmayı önlemek için üst sınır + erken çıkışlı hazır stok yerleşimi
   function fillRemainingWidthWithPresets(remainingWidthMm, presetWidths) {
     const rawWaste = Number(Number(remainingWidthMm ?? 0).toFixed(1));
     if (hasActiveFireLimits() && isWasteWithinFireLimits(rawWaste)) {
-      return {
-        strips: [],
-        filledWidth: 0,
-        finalWasteMm: rawWaste,
-        inLimit: true
-      };
+      return { strips: [], filledWidth: 0, finalWasteMm: rawWaste, inLimit: true };
     }
 
-    const usablePresets = presetWidths.filter(w => w > 0 && w <= rawWaste);
+    const usablePresets = presetWidths.filter(w => w > 0 && w <= rawWaste).slice(0, 6);
     if (usablePresets.length === 0) {
-      return {
-        strips: [],
-        filledWidth: 0,
-        finalWasteMm: rawWaste,
-        inLimit: isWasteWithinFireLimits(rawWaste)
-      };
+      return { strips: [], filledWidth: 0, finalWasteMm: rawWaste, inLimit: isWasteWithinFireLimits(rawWaste) };
     }
 
     let bestChoice = null;
+    let steps = 0;
+    const MAX_STEPS = 12000;
     const currentCounts = new Array(usablePresets.length).fill(0);
 
     function evaluateCandidate(rem, countsArr) {
@@ -1916,12 +1860,15 @@
     }
 
     function dfs(idx, rem) {
+      if (++steps > MAX_STEPS) return;
       evaluateCandidate(rem, currentCounts);
+      if (bestChoice && bestChoice.inLimit && bestChoice.stripCount === 0) return;
       if (idx >= usablePresets.length) return;
 
       const w = usablePresets[idx];
-      const maxC = Math.floor(rem / w);
+      const maxC = Math.min(Math.floor(rem / w), 6);
       for (let c = maxC; c >= 0; c--) {
+        if (steps > MAX_STEPS) return;
         currentCounts[idx] = c;
         dfs(idx + 1, rem - c * w);
       }
@@ -1942,12 +1889,7 @@
     }
 
     const finalWaste = Number(Math.max(0, rawWaste - filledWidth).toFixed(1));
-    return {
-      strips,
-      filledWidth,
-      finalWasteMm: finalWaste,
-      inLimit: isWasteWithinFireLimits(finalWaste)
-    };
+    return { strips, filledWidth, finalWasteMm: finalWaste, inLimit: isWasteWithinFireLimits(finalWaste) };
   }
 
   function evaluateCoilMultiStrip(coil, targets, tolPct, usePresets) {
@@ -1957,66 +1899,37 @@
 
     if (!Array.isArray(targets) || targets.length === 0 || coilWidth <= 0) {
       return {
-        coil,
-        hasAnyFit: true,
-        coversAllTargets: true,
-        allTargetsInBand: true,
-        inBandCount: 0,
-        layoutHtml: "Genel rulo",
-        rawWidthWasteMm: 0,
-        finalWidthWasteMm: 0,
-        meetsFireLimit: isWasteWithinFireLimits(0),
-        desiredUsedWidthMm: coilWidth,
-        desiredProducedKg: coilKg,
-        presetProducedKg: 0,
-        totalWasteKg: 0,
-        wastePct: 0,
-        inWeightBand: true,
-        anySingleInBand: true,
-        bestSingleTargetDiffKg: 0,
-        combinedTargetErrorKg: 0,
-        combinedRelErrorPct: 0,
-        minAllowedKg: coilKg,
-        maxAllowedKg: coilKg,
-        targetDiffKg: 0,
-        targetBreakdown: []
+        coil, hasAnyFit: true, coversAllTargets: true, allTargetsInBand: true, inBandCount: 0,
+        layoutHtml: "Genel rulo", rawWidthWasteMm: 0, finalWidthWasteMm: 0,
+        meetsFireLimit: isWasteWithinFireLimits(0), desiredUsedWidthMm: coilWidth,
+        desiredProducedKg: coilKg, presetProducedKg: 0, totalWasteKg: 0, wastePct: 0,
+        inWeightBand: true, anySingleInBand: true, bestSingleTargetDiffKg: 0,
+        combinedTargetErrorKg: 0, combinedRelErrorPct: 0, minAllowedKg: coilKg,
+        maxAllowedKg: coilKg, targetDiffKg: 0, targetBreakdown: []
       };
     }
 
-    const validTargets = targets.filter(t => t && Number(t.width) > 0 && Number(t.width) <= coilWidth);
+    const validTargets = targets.filter(t => t && Number(t.width) > 0 && Number(t.width) <= coilWidth).slice(0, 5);
     if (validTargets.length === 0) {
       return {
-        coil,
-        hasAnyFit: false,
-        coversAllTargets: false,
-        allTargetsInBand: false,
-        inBandCount: 0,
-        layoutHtml: `<span style="color:#fda4af;">Rulo enine sığmıyor</span>`,
-        rawWidthWasteMm: coilWidth,
-        finalWidthWasteMm: coilWidth,
-        meetsFireLimit: false,
-        desiredUsedWidthMm: 0,
-        desiredProducedKg: 0,
-        presetProducedKg: 0,
-        totalWasteKg: coilKg,
-        wastePct: 100,
-        inWeightBand: false,
-        anySingleInBand: false,
-        bestSingleTargetDiffKg: Infinity,
-        combinedTargetErrorKg: Infinity,
-        combinedRelErrorPct: Infinity,
-        minAllowedKg: 0,
-        maxAllowedKg: 0,
-        targetDiffKg: Infinity,
-        targetBreakdown: []
+        coil, hasAnyFit: false, coversAllTargets: false, allTargetsInBand: false, inBandCount: 0,
+        layoutHtml: `<span style="color:#fda4af;">Rulo enine sığmıyor</span>`, rawWidthWasteMm: coilWidth,
+        finalWidthWasteMm: coilWidth, meetsFireLimit: false, desiredUsedWidthMm: 0,
+        desiredProducedKg: 0, presetProducedKg: 0, totalWasteKg: coilKg, wastePct: 100,
+        inWeightBand: false, anySingleInBand: false, bestSingleTargetDiffKg: Infinity,
+        combinedTargetErrorKg: Infinity, combinedRelErrorPct: Infinity, minAllowedKg: 0,
+        maxAllowedKg: 0, targetDiffKg: Infinity, targetBreakdown: []
       };
     }
 
     const totalTargetKg = validTargets.reduce((s, t) => s + Number(t.targetKg || 0), 0);
     let bestCombo = null;
+    let steps = 0;
+    const MAX_STEPS = 15000;
     const counts = new Array(validTargets.length).fill(0);
 
     function searchCombos(idx, remWidth) {
+      if (++steps > MAX_STEPS) return;
       const usedW = coilWidth - remWidth;
       if (usedW > 0) {
         let desiredKgSum = 0;
@@ -2040,16 +1953,17 @@
             if (diffSingle < minSingleDiff) minSingleDiff = diffSingle;
             combinedErrorKg += diffSingle;
             combinedRelPct += (diffSingle / Math.max(1, t.targetKg)) * 100;
-            if (producedKg >= tLo && producedKg <= tHi) {
-              inBandCount += 1;
-            }
+            if (producedKg >= tLo && producedKg <= tHi) inBandCount += 1;
           } else {
             combinedErrorKg += t.targetKg;
             combinedRelPct += 100;
           }
         }
 
-        const presetFill = fillRemainingWidthWithPresets(remWidth, presetWidths);
+        const presetFill = (steps % 4 === 0 || idx >= validTargets.length)
+          ? fillRemainingWidthWithPresets(remWidth, presetWidths)
+          : { strips: [], filledWidth: 0, finalWasteMm: Number(remWidth.toFixed(1)), inLimit: isWasteWithinFireLimits(remWidth) };
+
         const finalWasteMm = Number(presetFill.finalWasteMm ?? 0);
         const meetsLimit = !!presetFill.inLimit;
         const limitDist = fireLimitDistance(finalWasteMm);
@@ -2061,53 +1975,32 @@
         const singleDiffVal = (minSingleDiff === Infinity) ? totalDiffKg : minSingleDiff;
 
         const candidate = {
-          counts: [...counts],
-          usedW,
-          rawWasteMm: Number(Number(remWidth ?? 0).toFixed(1)),
-          presetFill,
-          finalWasteMm,
-          meetsLimit,
-          limitDist,
-          desiredKgSum: desiredKgRounded,
-          bestSingleTargetDiffKg: singleDiffVal,
-          combinedTargetErrorKg: Math.round(combinedErrorKg),
-          combinedRelErrorPct: Number(combinedRelPct.toFixed(2)),
-          anySingleInBand,
-          allTargetsInBand: allInBand,
-          inBandCount,
-          totalTargetDiffKg: totalDiffKg,
-          coversAll,
-          coveredCount
+          counts: [...counts], usedW, rawWasteMm: Number(Number(remWidth ?? 0).toFixed(1)),
+          presetFill, finalWasteMm, meetsLimit, limitDist, desiredKgSum: desiredKgRounded,
+          bestSingleTargetDiffKg: singleDiffVal, combinedTargetErrorKg: Math.round(combinedErrorKg),
+          combinedRelErrorPct: Number(combinedRelPct.toFixed(2)), anySingleInBand,
+          allTargetsInBand: allInBand, inBandCount, totalTargetDiffKg: totalDiffKg,
+          coversAll, coveredCount
         };
 
         let isBetter = false;
-        if (!bestCombo) {
-          isBetter = true;
-        } else if (candidate.meetsLimit !== bestCombo.meetsLimit) {
-          isBetter = candidate.meetsLimit;
-        } else if (!candidate.meetsLimit && Math.abs(candidate.limitDist - bestCombo.limitDist) > 0.01) {
-          isBetter = candidate.limitDist < bestCombo.limitDist;
-        } else if (candidate.allTargetsInBand !== bestCombo.allTargetsInBand) {
-          isBetter = candidate.allTargetsInBand;
-        } else if (candidate.inBandCount !== bestCombo.inBandCount) {
-          isBetter = candidate.inBandCount > bestCombo.inBandCount;
-        } else if (candidate.coversAll !== bestCombo.coversAll) {
-          isBetter = candidate.coversAll;
-        } else if (Math.abs(candidate.combinedRelErrorPct - bestCombo.combinedRelErrorPct) > 0.05) {
-          isBetter = candidate.combinedRelErrorPct < bestCombo.combinedRelErrorPct;
-        } else {
-          isBetter = candidate.combinedTargetErrorKg < bestCombo.combinedTargetErrorKg;
-        }
+        if (!bestCombo) isBetter = true;
+        else if (candidate.meetsLimit !== bestCombo.meetsLimit) isBetter = candidate.meetsLimit;
+        else if (!candidate.meetsLimit && Math.abs(candidate.limitDist - bestCombo.limitDist) > 0.01) isBetter = candidate.limitDist < bestCombo.limitDist;
+        else if (candidate.allTargetsInBand !== bestCombo.allTargetsInBand) isBetter = candidate.allTargetsInBand;
+        else if (candidate.inBandCount !== bestCombo.inBandCount) isBetter = candidate.inBandCount > bestCombo.inBandCount;
+        else if (candidate.coversAll !== bestCombo.coversAll) isBetter = candidate.coversAll;
+        else if (Math.abs(candidate.combinedRelErrorPct - bestCombo.combinedRelErrorPct) > 0.05) isBetter = candidate.combinedRelErrorPct < bestCombo.combinedRelErrorPct;
+        else isBetter = candidate.combinedTargetErrorKg < bestCombo.combinedTargetErrorKg;
 
-        if (isBetter) {
-          bestCombo = candidate;
-        }
+        if (isBetter) bestCombo = candidate;
       }
 
       if (idx >= validTargets.length) return;
       const w = validTargets[idx].width;
-      const maxC = Math.floor(remWidth / w);
+      const maxC = Math.min(Math.floor(remWidth / w), 12);
       for (let c = maxC; c >= 0; c--) {
+        if (steps > MAX_STEPS) return;
         counts[idx] = c;
         searchCombos(idx + 1, remWidth - c * w);
       }
@@ -2118,31 +2011,21 @@
 
     if (!bestCombo) {
       return {
-        coil,
-        hasAnyFit: false,
-        coversAllTargets: false,
-        allTargetsInBand: false,
-        inBandCount: 0,
-        layoutHtml: `<span style="color:#fda4af;">Uygun dizilim yok</span>`,
-        rawWidthWasteMm: coilWidth,
-        finalWidthWasteMm: coilWidth,
-        meetsFireLimit: false,
-        desiredUsedWidthMm: 0,
-        desiredProducedKg: 0,
-        presetProducedKg: 0,
-        totalWasteKg: coilKg,
-        wastePct: 100,
-        inWeightBand: false,
-        anySingleInBand: false,
-        bestSingleTargetDiffKg: Infinity,
-        combinedTargetErrorKg: Infinity,
-        combinedRelErrorPct: Infinity,
-        minAllowedKg: 0,
-        maxAllowedKg: 0,
-        targetDiffKg: Infinity,
-        targetBreakdown: []
+        coil, hasAnyFit: false, coversAllTargets: false, allTargetsInBand: false, inBandCount: 0,
+        layoutHtml: `<span style="color:#fda4af;">Uygun dizilim yok</span>`, rawWidthWasteMm: coilWidth,
+        finalWidthWasteMm: coilWidth, meetsFireLimit: false, desiredUsedWidthMm: 0,
+        desiredProducedKg: 0, presetProducedKg: 0, totalWasteKg: coilKg, wastePct: 100,
+        inWeightBand: false, anySingleInBand: false, bestSingleTargetDiffKg: Infinity,
+        combinedTargetErrorKg: Infinity, combinedRelErrorPct: Infinity, minAllowedKg: 0,
+        maxAllowedKg: 0, targetDiffKg: Infinity, targetBreakdown: []
       };
     }
+
+    // Seçilen en iyi kombinasyon için hazır stok yerleşimini kesinleştir
+    const finalPresetFill = fillRemainingWidthWithPresets(bestCombo.rawWasteMm, presetWidths);
+    bestCombo.presetFill = finalPresetFill;
+    bestCombo.finalWasteMm = Number(finalPresetFill.finalWasteMm ?? 0);
+    bestCombo.meetsLimit = !!finalPresetFill.inLimit;
 
     const desiredParts = [];
     const targetBreakdown = [];
@@ -2153,24 +2036,16 @@
         const tLo = Math.round(t.targetKg * (1 - tolPct / 100));
         const tHi = Math.round(t.targetKg * (1 + tolPct / 100));
         const inBand = (kgVal >= tLo && kgVal <= tHi);
-        const inBandMark = inBand ? " ✔" : "";
-        desiredParts.push(`<strong>${t.width}mm × ${c}</strong> (${formatKgShort(kgVal)}${inBandMark})`);
-        targetBreakdown.push({
-          width: t.width,
-          count: c,
-          producedKg: kgVal,
-          targetKg: t.targetKg,
-          inBand
-        });
+        desiredParts.push(`<strong>${t.width}mm × ${c}</strong> (${formatKgShort(kgVal)}${inBand ? " ✔" : ""})`);
+        targetBreakdown.push({ width: t.width, count: c, producedKg: kgVal, targetKg: t.targetKg, inBand });
       }
     });
 
     let presetProducedKg = 0;
-    const presetParts = [];
-    (bestCombo.presetFill.strips || []).forEach(ps => {
+    const presetParts = (finalPresetFill.strips || []).map(ps => {
       const pKg = Math.round(((ps.width * ps.count) / coilWidth) * coilKg);
       presetProducedKg += pKg;
-      presetParts.push(`<span class="badge badge-preset">+Hazır ${ps.width}mm × ${ps.count} (${formatKgShort(pKg)})</span>`);
+      return `<span class="badge badge-preset">+Hazır ${ps.width}mm × ${ps.count} (${formatKgShort(pKg)})</span>`;
     });
 
     const finalWasteMm = Number(bestCombo.finalWasteMm ?? 0);
@@ -2187,28 +2062,16 @@
     ].join("");
 
     return {
-      coil,
-      hasAnyFit: true,
-      coversAllTargets: bestCombo.coversAll,
-      allTargetsInBand: bestCombo.allTargetsInBand,
-      inBandCount: bestCombo.inBandCount,
-      layoutHtml,
-      rawWidthWasteMm: Number(bestCombo.rawWasteMm ?? 0),
-      finalWidthWasteMm: finalWasteMm,
-      meetsFireLimit: bestCombo.meetsLimit,
-      desiredUsedWidthMm: bestCombo.usedW,
-      desiredProducedKg: bestCombo.desiredKgSum,
-      presetProducedKg,
-      totalWasteKg,
-      wastePct,
-      inWeightBand,
-      anySingleInBand: bestCombo.anySingleInBand,
+      coil, hasAnyFit: true, coversAllTargets: bestCombo.coversAll,
+      allTargetsInBand: bestCombo.allTargetsInBand, inBandCount: bestCombo.inBandCount,
+      layoutHtml, rawWidthWasteMm: Number(bestCombo.rawWasteMm ?? 0), finalWidthWasteMm: finalWasteMm,
+      meetsFireLimit: bestCombo.meetsLimit, desiredUsedWidthMm: bestCombo.usedW,
+      desiredProducedKg: bestCombo.desiredKgSum, presetProducedKg, totalWasteKg, wastePct,
+      inWeightBand, anySingleInBand: bestCombo.anySingleInBand,
       bestSingleTargetDiffKg: bestCombo.bestSingleTargetDiffKg,
       combinedTargetErrorKg: bestCombo.combinedTargetErrorKg,
       combinedRelErrorPct: bestCombo.combinedRelErrorPct,
-      minAllowedKg,
-      maxAllowedKg,
-      targetDiffKg: bestCombo.totalTargetDiffKg,
+      minAllowedKg, maxAllowedKg, targetDiffKg: bestCombo.totalTargetDiffKg,
       targetBreakdown
     };
   }
@@ -2233,9 +2096,7 @@
     }
 
     const remainingNeeds = targets.map(t => ({
-      width: Number(t.width),
-      targetKg: Number(t.targetKg),
-      remainingKg: Number(t.targetKg),
+      width: Number(t.width), targetKg: Number(t.targetKg), remainingKg: Number(t.targetKg),
       minBand: Math.round(Number(t.targetKg) * (1 - tolPct / 100)),
       maxBand: Math.round(Number(t.targetKg) * (1 + tolPct / 100))
     }));
@@ -2264,18 +2125,12 @@
       text: `<strong>1. Rulo (${firstPlan.coil.id} • ${firstPlan.coil.width}mm • Fire: ${firstWaste}mm):</strong> ${firstAllocations.join(" • ")}`
     });
 
-    const allTargetsSatisfied = () => remainingNeeds.every(n => {
-      const delivered = n.targetKg - n.remainingKg;
-      return delivered >= n.minBand || n.remainingKg <= 0;
-    });
+    const allTargetsSatisfied = () => remainingNeeds.every(n => (n.targetKg - n.remainingKg) >= n.minBand || n.remainingKg <= 0);
 
     let safetyCounter = 0;
-    while (!allTargetsSatisfied() && safetyCounter < 4) {
+    while (!allTargetsSatisfied() && safetyCounter < 3) {
       safetyCounter++;
-      const activeRemainingTargets = remainingNeeds
-        .filter(n => n.remainingKg > 0)
-        .map(n => ({ width: n.width, targetKg: n.remainingKg }));
-
+      const activeRemainingTargets = remainingNeeds.filter(n => n.remainingKg > 0).map(n => ({ width: n.width, targetKg: n.remainingKg }));
       if (activeRemainingTargets.length === 0) break;
 
       const candidates = usable
@@ -2284,11 +2139,7 @@
         .filter(ev => ev.hasAnyFit && ev.desiredProducedKg > 0);
 
       if (candidates.length === 0) break;
-
-      candidates.sort((a, b) => {
-        if (a.meetsFireLimit !== b.meetsFireLimit) return a.meetsFireLimit ? -1 : 1;
-        return a.combinedRelErrorPct - b.combinedRelErrorPct;
-      });
+      candidates.sort((a, b) => (a.meetsFireLimit !== b.meetsFireLimit ? (a.meetsFireLimit ? -1 : 1) : a.combinedRelErrorPct - b.combinedRelErrorPct));
 
       const nextPlan = candidates[0];
       usedIds.add(nextPlan.coil.id);
@@ -2318,16 +2169,10 @@
       const nextWastePct = Number(nextPlan.coil.weight || 0) > 0 ? ((nextWasteKg / Number(nextPlan.coil.weight)) * 100) : 0;
 
       suggestedCoilOverrides[nextPlan.coil.id] = {
-        layoutHtml: [
-          rowDesiredParts.join(" + "),
-          presetParts.length > 0 ? `<div style="margin-top:4px;">${presetParts.join(" ")}</div>` : ""
-        ].join(""),
-        finalWidthWasteMm: nextWaste,
-        rawWidthWasteMm: Number(remWidthAfterTarget.toFixed(1)),
-        desiredProducedKg: nextPlan.desiredProducedKg,
-        totalWasteKg: nextWasteKg,
-        wastePct: nextWastePct,
-        meetsFireLimit: isWasteWithinFireLimits(nextWaste)
+        layoutHtml: [rowDesiredParts.join(" + "), presetParts.length > 0 ? `<div style="margin-top:4px;">${presetParts.join(" ")}</div>` : ""].join(""),
+        finalWidthWasteMm: nextWaste, rawWidthWasteMm: Number(remWidthAfterTarget.toFixed(1)),
+        desiredProducedKg: nextPlan.desiredProducedKg, totalWasteKg: nextWasteKg,
+        wastePct: nextWastePct, meetsFireLimit: isWasteWithinFireLimits(nextWaste)
       };
 
       steps.push({
@@ -2337,21 +2182,16 @@
     }
 
     if (steps.length < 2) {
-      suggestedMultiCoilIds = [];
-      suggestedCoilOverrides = {};
-      highlightMultiCoilsActive = false;
-      box.style.display = "none";
-      return;
+      suggestedMultiCoilIds = []; suggestedCoilOverrides = {}; highlightMultiCoilsActive = false;
+      box.style.display = "none"; return;
     }
 
     suggestedMultiCoilIds = steps.map(s => s.coilId);
-
     const remainingSummary = remainingNeeds.map(n => {
       const delivered = n.targetKg - n.remainingKg;
-      const statusTxt = delivered >= n.minBand
+      return delivered >= n.minBand
         ? `<span style="color:#86efac;">✔ ${n.width}mm: ${formatKgShort(delivered)} / ${formatKgShort(n.targetKg)} tamam</span>`
         : `<span style="color:#fde68a;">${n.width}mm: ${formatKgShort(delivered)} / ${formatKgShort(n.targetKg)} (Eksik: ${formatKgShort(n.remainingKg)})</span>`;
-      return statusTxt;
     }).join(" • ");
 
     box.style.display = "block";
@@ -2361,9 +2201,7 @@
         <h4>📦 Kademeli Rulo & Yan Ürün Birleştirme Planı (${steps.length} Rulo)</h4>
         <span class="click-hint-pill" id="multiCoilClickHint">${highlightMultiCoilsActive ? "✔ Rulolar Yeşil İşaretlendi (Kapatmak için tıkla)" : "👆 Ruloları Tabloda Yeşil Görmek İçin Tıkla"}</span>
       </div>
-      <div class="step-plan-list">
-        ${steps.map(s => `<div class="step-plan-item">${s.text}</div>`).join("")}
-      </div>
+      <div class="step-plan-list">${steps.map(s => `<div class="step-plan-item">${s.text}</div>`).join("")}</div>
       <div style="font-size:13px; font-weight:700; margin-top:6px;">${remainingSummary}</div>
     `;
   }
@@ -2382,9 +2220,7 @@
 
     const barEl = document.getElementById("activePresetsSummaryBar");
     if (barEl) {
-      const limitStr = limitMode
-        ? ` • Eşit Geçerli En Fire Bandı: <strong>${fireLimits.minMm ?? 0} - ${fireLimits.maxMm ?? "∞"} mm</strong>`
-        : "";
+      const limitStr = limitMode ? ` • Eşit Geçerli En Fire Bandı: <strong>${fireLimits.minMm ?? 0} - ${fireLimits.maxMm ?? "∞"} mm</strong>` : "";
       if (hasMin) {
         const matchedW = getMatchingPresetWidthsForThickness(minNum);
         barEl.innerHTML = matchedW.length > 0
@@ -2398,11 +2234,7 @@
     const activeStock = items.filter(i => {
       if (i.status !== "IN") return false;
       const t = Number(Number(i.thickness).toFixed(2));
-      if (hasMin && hasMax) {
-        const lo = Math.min(minNum, maxNum);
-        const hi = Math.max(minNum, maxNum);
-        return t >= lo - 0.0001 && t <= hi + 0.0001;
-      }
+      if (hasMin && hasMax) return t >= Math.min(minNum, maxNum) - 0.0001 && t <= Math.max(minNum, maxNum) + 0.0001;
       if (hasMin) return Math.abs(t - minNum) < 0.0001;
       if (hasMax) return t <= maxNum + 0.0001;
       return true;
@@ -2412,9 +2244,7 @@
     const counterEl = document.getElementById("extractResultCounter");
 
     if (activeStock.length === 0) {
-      suggestedMultiCoilIds = [];
-      suggestedCoilOverrides = {};
-      highlightMultiCoilsActive = false;
+      suggestedMultiCoilIds = []; suggestedCoilOverrides = {}; highlightMultiCoilsActive = false;
       document.getElementById("multiCoilSuggestionBox").style.display = "none";
       bodyEl.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">Seçili kalınlıkta aktif stok rulonuz bulunamadı.</td></tr>`;
       counterEl.textContent = "0 Uygun Rulo";
@@ -2425,20 +2255,12 @@
 
     ranked.sort((a, b) => {
       if (extractTargets.length > 0) {
-        if (a.hasAnyFit && !b.hasAnyFit) return -1;
-        if (!a.hasAnyFit && b.hasAnyFit) return 1;
-
+        if (a.hasAnyFit !== b.hasAnyFit) return a.hasAnyFit ? -1 : 1;
         if (a.meetsFireLimit !== b.meetsFireLimit) return a.meetsFireLimit ? -1 : 1;
-
         if (a.allTargetsInBand !== b.allTargetsInBand) return a.allTargetsInBand ? -1 : 1;
         if (a.inBandCount !== b.inBandCount) return b.inBandCount - a.inBandCount;
-
-        if (Math.abs(a.combinedRelErrorPct - b.combinedRelErrorPct) > 0.05) {
-          return a.combinedRelErrorPct - b.combinedRelErrorPct;
-        }
-        if (a.combinedTargetErrorKg !== b.combinedTargetErrorKg) {
-          return a.combinedTargetErrorKg - b.combinedTargetErrorKg;
-        }
+        if (Math.abs(a.combinedRelErrorPct - b.combinedRelErrorPct) > 0.05) return a.combinedRelErrorPct - b.combinedRelErrorPct;
+        if (a.combinedTargetErrorKg !== b.combinedTargetErrorKg) return a.combinedTargetErrorKg - b.combinedTargetErrorKg;
       }
       return a.coil.id.localeCompare(b.coil.id);
     });
@@ -2462,25 +2284,16 @@
       const wastePctOut = ov ? ov.wastePct : r.wastePct;
 
       const fireClass = meetsLimit ? "fire-best" : (finalWaste <= 60 ? "fire-mid" : "fire-high");
-      const rawNote = (usePresets && rawWaste !== finalWaste)
-        ? `<br><small style="color:var(--muted);">Ham boşluk: ${rawWaste} mm</small>`
-        : "";
+      const rawNote = (usePresets && rawWaste !== finalWaste) ? `<br><small style="color:var(--muted);">Ham boşluk: ${rawWaste} mm</small>` : "";
       const limitNote = (extractTargets.length > 0 && limitMode)
-        ? (meetsLimit
-            ? `<br><small style="color:#86efac;">✔ Fire bandı içinde</small>`
-            : `<br><small style="color:#fda4af;">⚠ Fire bandı dışı</small>`)
-        : "";
+        ? (meetsLimit ? `<br><small style="color:#86efac;">✔ Fire bandı içinde</small>` : `<br><small style="color:#fda4af;">⚠ Fire bandı dışı</small>`) : "";
       const bandNote = extractTargets.length > 0
-        ? `<br><small style="color:${r.allTargetsInBand ? "#86efac" : (r.anySingleInBand ? "#fde68a" : "#fda4af")};">${r.allTargetsInBand ? "✔ Tüm ölçüler hedefte" : `${r.inBandCount}/${extractTargets.length} ölçü hedefte`} (Sapma: ${formatKgShort(r.combinedTargetErrorKg)})</small>`
-        : "";
+        ? `<br><small style="color:${r.allTargetsInBand ? "#86efac" : (r.anySingleInBand ? "#fde68a" : "#fda4af")};">${r.allTargetsInBand ? "✔ Tüm ölçüler hedefte" : `${r.inBandCount}/${extractTargets.length} ölçü hedefte`} (Sapma: ${formatKgShort(r.combinedTargetErrorKg)})</small>` : "";
 
       return `
         <tr data-coil-id="${c.id}" class="${isSelected ? "coil-highlight-green" : ""}">
           <td><strong>#${idx + 1}</strong></td>
-          <td>
-            <strong>${c.id}</strong>${c.isWallQr ? `<span class="badge badge-wall">DUVAR</span>` : ""}
-            <span class="badge badge-selected-coil selected-coil-tag" style="display:${isSelected ? "inline-block" : "none"};">✔ SEÇİLEN RULO</span>
-          </td>
+          <td><strong>${c.id}</strong>${c.isWallQr ? `<span class="badge badge-wall">DUVAR</span>` : ""}<span class="badge badge-selected-coil selected-coil-tag" style="display:${isSelected ? "inline-block" : "none"};">✔ SEÇİLEN RULO</span></td>
           <td>${renderCategoryBadge(getCategoryLabel(c))}</td>
           <td><strong>${c.width} mm</strong> • ${formatKgShort(c.weight)}</td>
           <td><strong>${formatThickness(c.thickness)} mm</strong></td>
@@ -2505,14 +2318,10 @@
   window.toggleAdminForm = function(formType) {
     activeAdminForm = (activeAdminForm === formType) ? null : formType;
     currentView = activeAdminForm ? "admin" : "home";
-    document.getElementById("addFormScreenTitle").textContent =
-      formType === "wallAdd" ? "🧱 Duvar QR Sac Ekle" : "➕ Yeni Sac Ekle";
+    document.getElementById("addFormScreenTitle").textContent = formType === "wallAdd" ? "🧱 Duvar QR Sac Ekle" : "➕ Yeni Sac Ekle";
     applyViewState();
-    if (activeAdminForm === "add") {
-      document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
-    } else if (activeAdminForm === "wallAdd") {
-      document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
-    }
+    if (activeAdminForm === "add") document.getElementById("adminAddPanel").scrollIntoView({ behavior: "smooth" });
+    else if (activeAdminForm === "wallAdd") document.getElementById("adminWallAddPanel").scrollIntoView({ behavior: "smooth" });
   };
 
   function applyViewState() {
@@ -2529,77 +2338,36 @@
     document.getElementById("btnTopStock").classList.toggle("active", currentView === "stock");
     document.getElementById("btnTopExtract").classList.toggle("active", currentView === "extract");
 
-    if (currentView === "sold") {
-      syncSoldDateControls();
-    }
-
+    if (currentView === "sold") syncSoldDateControls();
     updateStats();
-    if (currentView === "stock" || currentView === "sold") {
-      renderPages();
-    }
-    if (currentView === "extract") {
-      syncFireLimitInputs();
-      renderPresetTable();
-      renderExtractTargets();
-      runAutoExtraction();
-    }
+    if (currentView === "stock" || currentView === "sold") renderPages();
+    if (currentView === "extract") { syncFireLimitInputs(); renderPresetTable(); renderExtractTargets(); runAutoExtraction(); }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  window.openHomeScreen = function() {
-    currentView = "home";
-    activeAdminForm = null;
-    applyViewState();
-  };
+  window.openHomeScreen = function() { currentView = "home"; activeAdminForm = null; applyViewState(); };
 
   window.openSection = function(sec) {
-    if (sec === "add") {
-      toggleAdminForm("add");
-      return;
-    }
-    if (sec === "wallAdd") {
-      toggleAdminForm("wallAdd");
-      return;
-    }
-    if (sec === "stock") {
-      activeAdminForm = null;
-      currentView = "stock";
-      applyViewState();
-      return;
-    }
-    if (sec === "extract") {
-      activeAdminForm = null;
-      currentView = "extract";
-      applyViewState();
-      return;
-    }
-    currentView = sec;
-    applyViewState();
+    if (sec === "add") { toggleAdminForm("add"); return; }
+    if (sec === "wallAdd") { toggleAdminForm("wallAdd"); return; }
+    if (sec === "stock" || sec === "extract") { activeAdminForm = null; currentView = sec; applyViewState(); return; }
+    currentView = sec; applyViewState();
   };
 
   window.toggleSection = function(sec) {
-    if (currentView === sec) {
-      currentView = "home";
-      applyViewState();
-      return;
-    }
+    if (currentView === sec) { currentView = "home"; applyViewState(); return; }
     openSection(sec);
   };
 
   window.syncSearch = function(val) {
     searchQuery = val;
-    document.querySelectorAll(".table-search-sync").forEach(inp => {
-      if (inp.value !== val) inp.value = val;
-    });
+    document.querySelectorAll(".table-search-sync").forEach(inp => { if (inp.value !== val) inp.value = val; });
     renderPages();
   };
 
   window.setCategoryView = function(cat) {
     selectedCategoryView = cat;
-    ["ALL", "İTHAL", "TOSYALI"].forEach(k => {
-      const btn = document.getElementById("catBtn" + k);
-      if (btn) btn.classList.toggle("active", k === cat);
-    });
+    ["ALL", "İTHAL", "TOSYALI"].forEach(k => { const btn = document.getElementById("catBtn" + k); if (btn) btn.classList.toggle("active", k === cat); });
     renderPages();
   };
 
@@ -2610,14 +2378,7 @@
       const dParts = (parts[0] || "").split(".");
       const tParts = (parts[1] || "00:00:00").split(":");
       if (dParts.length === 3) {
-        const dt = new Date(
-          Number(dParts[2]),
-          Number(dParts[1]) - 1,
-          Number(dParts[0]),
-          Number(tParts[0] || 0),
-          Number(tParts[1] || 0),
-          Number(tParts[2] || 0)
-        );
+        const dt = new Date(Number(dParts[2]), Number(dParts[1]) - 1, Number(dParts[0]), Number(tParts[0] || 0), Number(tParts[1] || 0), Number(tParts[2] || 0));
         if (!isNaN(dt.getTime())) return dt.getTime();
       }
     }
@@ -2627,36 +2388,16 @@
   function parseRecordDate(item) {
     if (item.soldIso) return item.soldIso;
     if (item.soldAt) {
-      const datePart = item.soldAt.split(" ")[0];
-      const parts = datePart.split(".");
-      if (parts.length === 3) {
-        return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
-      }
+      const parts = item.soldAt.split(" ")[0].split(".");
+      if (parts.length === 3) return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
     }
     return "";
   }
 
-  function getCategoryLabel(item) {
-    const raw = String(item.category || "").trim().toUpperCase();
-    return raw === "TOSYALI" ? "TOSYALI" : "İTHAL";
-  }
-
-  function renderCategoryBadge(cat) {
-    if (cat === "TOSYALI") {
-      return `<span class="badge badge-cat-tosyali">TOSYALI</span>`;
-    }
-    return `<span class="badge badge-cat-ithal">İTHAL</span>`;
-  }
-
-  function getQualityLabel(item) {
-    return item.quality || item.type || "A1";
-  }
-
-  function formatThickness(val) {
-    const num = parseFloat(val);
-    if (isNaN(num)) return String(val);
-    return num.toFixed(2);
-  }
+  function getCategoryLabel(item) { return String(item.category || "").trim().toUpperCase() === "TOSYALI" ? "TOSYALI" : "İTHAL"; }
+  function renderCategoryBadge(cat) { return cat === "TOSYALI" ? `<span class="badge badge-cat-tosyali">TOSYALI</span>` : `<span class="badge badge-cat-ithal">İTHAL</span>`; }
+  function getQualityLabel(item) { return item.quality || item.type || "A1"; }
+  function formatThickness(val) { const num = parseFloat(val); return isNaN(num) ? String(val) : num.toFixed(2); }
 
   function updateStats() {
     const activeItems = items.filter(i => i.status === "IN");
@@ -2664,12 +2405,9 @@
     const totalKg = activeItems.reduce((sum, i) => sum + parseFloat(i.weight || 0), 0);
     const soldKg = soldItems.reduce((sum, i) => sum + parseFloat(i.weight || 0), 0);
 
-    const ithalCount = activeItems.filter(i => getCategoryLabel(i) === "İTHAL").length;
-    const tosyaliCount = activeItems.filter(i => getCategoryLabel(i) === "TOSYALI").length;
-
     document.getElementById("catBadgeALL").textContent = activeItems.length;
-    document.getElementById("catBadgeİTHAL").textContent = ithalCount;
-    document.getElementById("catBadgeTOSYALI").textContent = tosyaliCount;
+    document.getElementById("catBadgeİTHAL").textContent = activeItems.filter(i => getCategoryLabel(i) === "İTHAL").length;
+    document.getElementById("catBadgeTOSYALI").textContent = activeItems.filter(i => getCategoryLabel(i) === "TOSYALI").length;
 
     document.getElementById("statCount").textContent = activeItems.length + " Adet";
     document.getElementById("statWeight").textContent = formatKgShort(totalKg);
@@ -2679,8 +2417,7 @@
 
     const todayStr = toIsoDate(new Date());
     const todayCount = soldItems.filter(i => parseRecordDate(i) === todayStr).length;
-    document.getElementById("badgeTopSold").textContent =
-      currentView === "sold" ? "Bugün ●" : `Bugün ${todayCount} →`;
+    document.getElementById("badgeTopSold").textContent = currentView === "sold" ? "Bugün ●" : `Bugün ${todayCount} →`;
   }
 
   function generateCode(prefix = "GLV") {
@@ -2689,108 +2426,52 @@
     const m = String(now.getMonth() + 1).padStart(2, "0");
     const d = String(now.getDate()).padStart(2, "0");
     let code = "";
-    do {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      code = `${prefix}-${y}${m}${d}-${rand}`;
-    } while (items.some(i => i.id === code));
+    do { code = `${prefix}-${y}${m}${d}-${Math.floor(1000 + Math.random() * 9000)}`; } while (items.some(i => i.id === code));
     return code;
   }
 
   document.getElementById("addForm").addEventListener("submit", function(e) {
     e.preventDefault();
-
-    const formattedThick = autoFormatThicknessInput(document.getElementById("thickness").value);
-    const thickNum = parseFloat(formattedThick);
-    if (isNaN(thickNum) || thickNum <= 0) {
-      alert("Lütfen geçerli bir kalınlık girin (Örn: 060 veya 0.60).");
-      return;
-    }
-
+    const thickNum = parseFloat(autoFormatThicknessInput(document.getElementById("thickness").value));
+    if (isNaN(thickNum) || thickNum <= 0) { alert("Lütfen geçerli bir kalınlık girin."); return; }
     const kgNum = parseKgInput(document.getElementById("weight").value);
-    if (isNaN(kgNum) || kgNum <= 0) {
-      alert("Lütfen geçerli bir kilo girin (Örn: 5500).");
-      return;
-    }
+    if (isNaN(kgNum) || kgNum <= 0) { alert("Lütfen geçerli bir kilo girin."); return; }
 
     const now = new Date();
     const newItem = {
-      id: generateCode("GLV"),
-      bvcCode: "",
-      isWallQr: false,
-      deductStepKg: null,
-      category: document.getElementById("category").value,
-      quality: document.getElementById("quality").value,
-      width: parseFloat(document.getElementById("width").value),
-      thickness: parseFloat(thickNum.toFixed(2)),
-      weight: kgNum,
-      note: document.getElementById("note").value.trim() || "-",
-      status: "IN",
-      createdAt: now.toLocaleString("tr-TR"),
-      soldAt: null,
-      soldAtMs: null,
-      soldIso: null,
-      customer: ""
+      id: generateCode("GLV"), bvcCode: "", isWallQr: false, deductStepKg: null,
+      category: document.getElementById("category").value, quality: document.getElementById("quality").value,
+      width: parseFloat(document.getElementById("width").value), thickness: parseFloat(thickNum.toFixed(2)),
+      weight: kgNum, note: document.getElementById("note").value.trim() || "-", status: "IN",
+      createdAt: now.toLocaleString("tr-TR"), soldAt: null, soldAtMs: null, soldIso: null, customer: ""
     };
-    items.unshift(newItem);
-    saveDB();
-    this.reset();
-    document.getElementById("category").value = "İTHAL";
-    showQRModal(newItem.id);
+    items.unshift(newItem); saveDB(); this.reset(); document.getElementById("category").value = "İTHAL"; showQRModal(newItem.id);
   });
 
   document.getElementById("wallAddForm").addEventListener("submit", function(e) {
     e.preventDefault();
-
-    const formattedThick = autoFormatThicknessInput(document.getElementById("wallThickness").value);
-    const thickNum = parseFloat(formattedThick);
-    if (isNaN(thickNum) || thickNum <= 0) {
-      alert("Lütfen geçerli bir kalınlık girin (Örn: 060 veya 0.60).");
-      return;
-    }
-
+    const thickNum = parseFloat(autoFormatThicknessInput(document.getElementById("wallThickness").value));
+    if (isNaN(thickNum) || thickNum <= 0) { alert("Lütfen geçerli bir kalınlık girin."); return; }
     const totalKgNum = parseKgInput(document.getElementById("wallWeight").value);
-    if (isNaN(totalKgNum) || totalKgNum <= 0) {
-      alert("Lütfen geçerli bir toplam kilo girin (Örn: 1500000).");
-      return;
-    }
-
+    if (isNaN(totalKgNum) || totalKgNum <= 0) { alert("Lütfen geçerli bir toplam kilo girin."); return; }
     const stepKgNum = parseKgInput(document.getElementById("wallStepKg").value);
-    if (isNaN(stepKgNum) || stepKgNum <= 0) {
-      alert("Lütfen her okutmada düşecek geçerli kilo girin (Örn: 6000).");
-      return;
-    }
+    if (isNaN(stepKgNum) || stepKgNum <= 0) { alert("Lütfen her okutmada düşecek geçerli kilo girin."); return; }
 
     const now = new Date();
     const newWallItem = {
-      id: generateCode("DVR"),
-      bvcCode: "",
-      isWallQr: true,
-      deductStepKg: stepKgNum,
-      category: document.getElementById("wallCategory").value,
-      quality: document.getElementById("wallQuality").value,
-      width: parseFloat(document.getElementById("wallWidth").value),
-      thickness: parseFloat(thickNum.toFixed(2)),
-      weight: totalKgNum,
-      note: document.getElementById("wallNote").value.trim() || "Duvar QR",
-      status: "IN",
-      createdAt: now.toLocaleString("tr-TR"),
-      soldAt: null,
-      soldAtMs: null,
-      soldIso: null,
-      customer: ""
+      id: generateCode("DVR"), bvcCode: "", isWallQr: true, deductStepKg: stepKgNum,
+      category: document.getElementById("wallCategory").value, quality: document.getElementById("wallQuality").value,
+      width: parseFloat(document.getElementById("wallWidth").value), thickness: parseFloat(thickNum.toFixed(2)),
+      weight: totalKgNum, note: document.getElementById("wallNote").value.trim() || "Duvar QR", status: "IN",
+      createdAt: now.toLocaleString("tr-TR"), soldAt: null, soldAtMs: null, soldIso: null, customer: ""
     };
-    items.unshift(newWallItem);
-    saveDB();
-    this.reset();
-    document.getElementById("wallCategory").value = "İTHAL";
-    document.getElementById("wallStepKg").value = "6000";
+    items.unshift(newWallItem); saveDB(); this.reset(); document.getElementById("wallCategory").value = "İTHAL"; document.getElementById("wallStepKg").value = "6000";
     showQRModal(newWallItem.id, `DUVAR QR • Her Okutmada ${formatKgShort(stepKgNum)} Düşer`);
   });
 
   window.openEditModal = function(id) {
     const item = items.find(i => i.id === id);
     if (!item) return;
-
     editingItemId = item.id;
     document.getElementById("editCodeBadge").textContent = item.id;
     document.getElementById("editCategory").value = getCategoryLabel(item);
@@ -2800,978 +2481,295 @@
     document.getElementById("editThickness").value = Number(item.thickness).toFixed(2);
     document.getElementById("editWeight").value = Math.round(Number(item.weight || 0));
     document.getElementById("editNote").value = (item.note && item.note !== "-") ? item.note : "";
-
     const wallGroup = document.getElementById("editWallStepGroup");
-    if (item.isWallQr) {
-      wallGroup.style.display = "flex";
-      document.getElementById("editWallStepKg").value = Math.round(Number(item.deductStepKg || 6000));
-    } else {
-      wallGroup.style.display = "none";
-    }
-
+    wallGroup.style.display = item.isWallQr ? "flex" : "none";
+    if (item.isWallQr) document.getElementById("editWallStepKg").value = Math.round(Number(item.deductStepKg || 6000));
     document.getElementById("editItemModal").classList.add("open");
   };
 
-  window.closeEditModal = function() {
-    document.getElementById("editItemModal").classList.remove("open");
-    editingItemId = null;
-  };
+  window.closeEditModal = function() { document.getElementById("editItemModal").classList.remove("open"); editingItemId = null; };
 
   document.getElementById("editItemForm").addEventListener("submit", function(e) {
     e.preventDefault();
-    if (!editingItemId) return;
     const item = items.find(i => i.id === editingItemId);
     if (!item) return;
-
-    const formattedThick = autoFormatThicknessInput(document.getElementById("editThickness").value);
-    const thickNum = parseFloat(formattedThick);
-    if (isNaN(thickNum) || thickNum <= 0) {
-      alert("Lütfen geçerli bir kalınlık girin.");
-      return;
-    }
-
+    const thickNum = parseFloat(autoFormatThicknessInput(document.getElementById("editThickness").value));
     const kgNum = parseKgInput(document.getElementById("editWeight").value);
-    if (isNaN(kgNum) || kgNum <= 0) {
-      alert("Lütfen geçerli bir kilo girin.");
-      return;
-    }
-
     const widthNum = parseFloat(document.getElementById("editWidth").value);
-    if (isNaN(widthNum) || widthNum <= 0) {
-      alert("Lütfen geçerli bir genişlik girin.");
-      return;
-    }
-
+    if (isNaN(thickNum) || thickNum <= 0 || isNaN(kgNum) || kgNum <= 0 || isNaN(widthNum) || widthNum <= 0) { alert("Lütfen geçerli değerler girin."); return; }
     if (item.isWallQr) {
       const stepNum = parseKgInput(document.getElementById("editWallStepKg").value);
-      if (isNaN(stepNum) || stepNum <= 0) {
-        alert("Lütfen geçerli bir okutma düşüm kilosu girin.");
-        return;
-      }
+      if (isNaN(stepNum) || stepNum <= 0) { alert("Lütfen geçerli okutma düşüm kilosu girin."); return; }
       item.deductStepKg = stepNum;
     }
-
     item.category = document.getElementById("editCategory").value;
     item.quality = document.getElementById("editQuality").value;
     item.bvcCode = document.getElementById("editBvcCode").value.trim();
-    item.width = widthNum;
-    item.thickness = parseFloat(thickNum.toFixed(2));
-    item.weight = kgNum;
+    item.width = widthNum; item.thickness = parseFloat(thickNum.toFixed(2)); item.weight = kgNum;
     item.note = document.getElementById("editNote").value.trim() || "-";
-
-    const savedId = item.id;
-    saveDB();
-    closeEditModal();
+    const savedId = item.id; saveDB(); closeEditModal();
     showDonePopup("Tamamlandı", `<strong>${savedId}</strong> kodlu stok kaydı güncellendi.`);
   });
 
   window.showQRModal = function(id, subNoteText = "") {
     const item = items.find(i => i.id === id);
     if (!item) return;
-
     lastLabelItem = item;
     lastLabelSubNote = subNoteText || (item.isWallQr ? `DUVAR QR • Okutmada ${formatKgShort(item.deductStepKg || 6000)}` : "");
-
-    const q = getQualityLabel(item);
-    const cat = getCategoryLabel(item);
+    const q = getQualityLabel(item); const cat = getCategoryLabel(item);
     document.getElementById("lblTitle").textContent = `${cat} GALVANİZ (${q})`;
-
     const subNoteEl = document.getElementById("lblSubNote");
-    if (lastLabelSubNote) {
-      subNoteEl.textContent = lastLabelSubNote;
-      subNoteEl.style.display = "block";
-    } else {
-      subNoteEl.style.display = "none";
-    }
-
+    subNoteEl.textContent = lastLabelSubNote; subNoteEl.style.display = lastLabelSubNote ? "block" : "none";
     document.getElementById("lblCode").textContent = item.id;
     document.getElementById("lblSpecs").innerHTML = `
-      <div class="spec-row-top">
-        <div class="spec-box"><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
-        <div class="spec-box box-qual"><strong>Kalite:</strong> ${q}</div>
-      </div>
-      <div class="spec-row-bottom">
-        <div class="spec-box"><strong>En:</strong> ${item.width}</div>
-        <div class="spec-box box-thick"><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div>
-      </div>
+      <div class="spec-row-top"><div class="spec-box"><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div><div class="spec-box box-qual"><strong>Kalite:</strong> ${q}</div></div>
+      <div class="spec-row-bottom"><div class="spec-box"><strong>En:</strong> ${item.width}</div><div class="spec-box box-thick"><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div></div>
       <div class="spec-full">${item.createdAt}</div>
     `;
-
-    const qrContainer = document.getElementById("qrcode");
-    qrContainer.innerHTML = "";
-    new QRCode(qrContainer, {
-      text: item.id,
-      width: 180,
-      height: 180,
-      correctLevel: QRCode.CorrectLevel.H
-    });
-
+    const qrContainer = document.getElementById("qrcode"); qrContainer.innerHTML = "";
+    new QRCode(qrContainer, { text: item.id, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.H });
     document.getElementById("qrModal").classList.add("open");
   };
 
   window.printLabelClean = function() {
     if (!lastLabelItem) return;
-    const item = lastLabelItem;
-    const q = getQualityLabel(item);
-    const cat = getCategoryLabel(item);
-    const qrSourceCanvas = document.querySelector("#qrcode canvas");
-    const qrSourceImg = document.querySelector("#qrcode img");
+    const item = lastLabelItem; const q = getQualityLabel(item); const cat = getCategoryLabel(item);
+    const qrSourceCanvas = document.querySelector("#qrcode canvas"); const qrSourceImg = document.querySelector("#qrcode img");
     const qrDataUrl = qrSourceCanvas ? qrSourceCanvas.toDataURL("image/png") : (qrSourceImg ? qrSourceImg.src : "");
-
     const win = window.open("", "_blank", "width=460,height=480");
-    if (!win) {
-      alert("Pop-up engelleyici pencereyi açamadı. Tarayıcıdan izin verip tekrar deneyin.");
-      return;
-    }
-
+    if (!win) { alert("Pop-up engelleyici pencereyi açamadı."); return; }
     win.document.open();
-    win.document.write(`
-      <!DOCTYPE html>
-      <html lang="tr">
-      <head>
-      <meta charset="UTF-8">
-      <title>${item.id}</title>
-      <style>
-        @page { size: 100mm 100mm; margin: 0mm; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        html, body { width: 100mm; height: 100mm; margin: 0; padding: 0; background: #fff; color: #000; }
-        .sheet {
-          width: 100mm; height: 100mm;
-          border: 1.5px solid #000;
-          padding: 1.4mm 1.8mm;
-          display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-        }
-        .hdr {
-          width: 100%; text-align: center; font-size: 11pt; font-weight: 900;
-          border-bottom: 1.5px solid #000; padding-bottom: 0.8mm;
-        }
-        .sub { font-size: 7.5pt; font-weight: 800; text-align: center; }
-        .qr-wrap { width: 39mm; height: 39mm; display: flex; justify-content: center; align-items: center; }
-        .qr-wrap img { width: 39mm; height: 39mm; display: block; }
-        .code { font-size: 10pt; font-weight: 900; letter-spacing: 0.3px; text-align: center; }
-        .specs {
-          width: 100%; display: flex; flex-direction: column; gap: 1mm;
-          border-top: 1.5px solid #000; padding-top: 1.2mm;
-        }
-        .row-top { width: 100%; display: grid; grid-template-columns: 1.5fr 0.5fr; gap: 1.4mm; }
-        .row-bottom { width: 100%; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.4mm; }
-        .box {
-          border: 1.5px solid #000; background: #f4f4f5; padding: 0.8mm 1.3mm;
-          border-radius: 1mm; font-size: 17pt; font-weight: 900; line-height: 1.08;
-          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .box strong { font-size: 9.5pt; font-weight: 800; }
-        .box-qual { font-size: 13pt; padding: 0.8mm 1mm; text-align: center; }
-        .box-qual strong { font-size: 8pt; }
-        .box-thick { font-size: 26pt; line-height: 1.02; padding: 0.5mm 1.2mm; }
-        .box-thick strong { font-size: 11pt; }
-        .full {
-          width: 100%; font-size: 7pt; font-weight: 600; text-align: center; color: #222;
-          padding-top: 0.2mm;
-        }
-      </style>
-      </head>
-      <body>
-        <div class="sheet">
-          <div class="hdr">${cat} GALVANİZ (${q})</div>
-          ${lastLabelSubNote ? `<div class="sub">${lastLabelSubNote}</div>` : ""}
-          <div class="qr-wrap">${qrDataUrl ? `<img src="${qrDataUrl}" alt="QR">` : ""}</div>
-          <div class="code">${item.id}</div>
-          <div class="specs">
-            <div class="row-top">
-              <div class="box"><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div>
-              <div class="box box-qual"><strong>Kalite:</strong> ${q}</div>
-            </div>
-            <div class="row-bottom">
-              <div class="box"><strong>En:</strong> ${item.width}</div>
-              <div class="box box-thick"><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div>
-            </div>
-            <div class="full">${item.createdAt}</div>
-          </div>
-        </div>
-        <script>
-          window.onload = function() {
-            setTimeout(function() {
-              window.print();
-              window.close();
-            }, 120);
-          };
-        <\/script>
-      </body>
-      </html>
-    `);
+    win.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${item.id}</title><style>@page{size:100mm 100mm;margin:0mm;}*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;}html,body{width:100mm;height:100mm;background:#fff;color:#000;}.sheet{width:100mm;height:100mm;border:1.5px solid #000;padding:1.4mm 1.8mm;display:flex;flex-direction:column;justify-content:space-between;align-items:center;}.hdr{width:100%;text-align:center;font-size:11pt;font-weight:900;border-bottom:1.5px solid #000;padding-bottom:0.8mm;}.sub{font-size:7.5pt;font-weight:800;text-align:center;}.qr-wrap{width:39mm;height:39mm;display:flex;justify-content:center;align-items:center;}.qr-wrap img{width:39mm;height:39mm;display:block;}.code{font-size:10pt;font-weight:900;letter-spacing:0.3px;text-align:center;}.specs{width:100%;display:flex;flex-direction:column;gap:1mm;border-top:1.5px solid #000;padding-top:1.2mm;}.row-top{width:100%;display:grid;grid-template-columns:1.5fr 0.5fr;gap:1.4mm;}.row-bottom{width:100%;display:grid;grid-template-columns:0.72fr 1.28fr;gap:1.4mm;}.box{border:1.5px solid #000;background:#f4f4f5;padding:0.8mm 1.3mm;border-radius:1mm;font-size:17pt;font-weight:900;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.box strong{font-size:9.5pt;font-weight:800;}.box-qual{font-size:13pt;padding:0.8mm 1mm;text-align:center;}.box-qual strong{font-size:8pt;}.box-thick{font-size:26pt;line-height:1.02;padding:0.5mm 1.2mm;}.box-thick strong{font-size:11pt;}.full{width:100%;font-size:7pt;font-weight:600;text-align:center;color:#222;padding-top:0.2mm;}</style></head><body><div class="sheet"><div class="hdr">${cat} GALVANİZ (${q})</div>${lastLabelSubNote ? `<div class="sub">${lastLabelSubNote}</div>` : ""}<div class="qr-wrap">${qrDataUrl ? `<img src="${qrDataUrl}" alt="QR">` : ""}</div><div class="code">${item.id}</div><div class="specs"><div class="row-top"><div class="box"><strong>Kilo:</strong> ${formatKgShort(item.weight)}</div><div class="box box-qual"><strong>Kalite:</strong> ${q}</div></div><div class="row-bottom"><div class="box"><strong>En:</strong> ${item.width}</div><div class="box box-thick"><strong>Kalınlık:</strong> ${formatThickness(item.thickness)}</div></div><div class="full">${item.createdAt}</div></div></div><script>window.onload=function(){setTimeout(function(){window.print();window.close();},120);};<\/script></body></html>`);
     win.document.close();
   };
 
-  window.closeModal = function() {
-    document.getElementById("qrModal").classList.remove("open");
-  };
+  window.closeModal = function() { document.getElementById("qrModal").classList.remove("open"); };
 
   const scanInput = document.getElementById("scanInput");
   let scanDebounce = null;
-
   scanInput.addEventListener("input", function() {
     clearTimeout(scanDebounce);
     const val = this.value.trim().toUpperCase();
     if (!val) return;
-    scanDebounce = setTimeout(() => {
-      if (items.some(i => i.id.toUpperCase() === val)) {
-        openScanPopupByCode(val);
-        closeManualCodeDrawer();
-      }
-    }, 180);
+    scanDebounce = setTimeout(() => { if (items.some(i => i.id.toUpperCase() === val)) { openScanPopupByCode(val); closeManualCodeDrawer(); } }, 180);
   });
-
   scanInput.addEventListener("keypress", function(e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      clearTimeout(scanDebounce);
-      const val = this.value.trim().toUpperCase();
-      if (!val) return;
-      openScanPopupByCode(val);
-      closeManualCodeDrawer();
-    }
+    if (e.key === "Enter") { e.preventDefault(); clearTimeout(scanDebounce); const val = this.value.trim().toUpperCase(); if (val) { openScanPopupByCode(val); closeManualCodeDrawer(); } }
   });
-
-  window.manualScanOpen = function() {
-    const val = scanInput.value.trim().toUpperCase();
-    if (!val) {
-      alert("Lütfen bir stok kodu girin veya okutun.");
-      return;
-    }
-    openScanPopupByCode(val);
-    closeManualCodeDrawer();
-  };
+  window.manualScanOpen = function() { const val = scanInput.value.trim().toUpperCase(); if (!val) { alert("Lütfen bir stok kodu girin."); return; } openScanPopupByCode(val); closeManualCodeDrawer(); };
 
   window.setFullCutWeight = function() {
-    if (!popupItemId) return;
-    const item = items.find(i => i.id === popupItemId);
-    if (!item) return;
-    if (item.isWallQr) {
-      const stepVal = Math.max(1, Math.round(Number(item.deductStepKg || 6000)));
-      popCutWeightInput.value = String(stepVal);
-    } else {
-      popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
-    }
+    const item = items.find(i => i.id === popupItemId); if (!item) return;
+    popCutWeightInput.value = item.isWallQr ? String(Math.max(1, Math.round(Number(item.deductStepKg || 6000)))) : String(Math.round(Number(item.weight || 0)));
     updatePartialCutPreview();
   };
 
   window.saveWallStepSetting = function() {
-    if (!popupItemId) return;
-    const item = items.find(i => i.id === popupItemId);
-    if (!item || !item.isWallQr) return;
-
+    const item = items.find(i => i.id === popupItemId); if (!item || !item.isWallQr) return;
     const newStep = parseKgInput(document.getElementById("popWallStepInput").value);
-    if (isNaN(newStep) || newStep <= 0) {
-      alert("Lütfen geçerli bir düşüm kilosu (kg) girin.");
-      return;
-    }
-
-    item.deductStepKg = newStep;
-    saveDB();
-    popCutWeightInput.value = String(newStep);
-    updatePartialCutPreview();
-    showDonePopup("Ayar Kaydedildi", `<strong>${item.id}</strong> Duvar QR için her okutmada düşecek kilo <strong>${formatKgShort(newStep)}</strong> olarak ayarlandı.`);
+    if (isNaN(newStep) || newStep <= 0) { alert("Lütfen geçerli bir düşüm kilosu girin."); return; }
+    item.deductStepKg = newStep; saveDB(); popCutWeightInput.value = String(newStep); updatePartialCutPreview();
+    showDonePopup("Ayar Kaydedildi", `<strong>${item.id}</strong> Duvar QR düşümü <strong>${formatKgShort(newStep)}</strong> olarak ayarlandı.`);
   };
 
   function updatePartialCutPreview() {
     const summaryEl = document.getElementById("partialCutSummary");
-    if (!popupItemId) return;
-    const item = items.find(i => i.id === popupItemId);
-    if (!item) return;
-
-    const totalKg = Math.round(Number(item.weight || 0));
-    const cutKg = parseKgInput(popCutWeightInput.value);
-
-    if (isNaN(cutKg) || cutKg <= 0) {
-      summaryEl.innerHTML = `<span style="color:#fda4af;">Lütfen geçerli bir kesim/düşüm kilosu (kg) girin.</span>`;
-      return;
-    }
-    if (cutKg > totalKg) {
-      summaryEl.innerHTML = `<span style="color:#fda4af;">Hata: Girilen kilo mevcut kilodan (${formatKgShort(totalKg)}) fazla olamaz!</span>`;
-      return;
-    }
-
+    const item = items.find(i => i.id === popupItemId); if (!item) return;
+    const totalKg = Math.round(Number(item.weight || 0)); const cutKg = parseKgInput(popCutWeightInput.value);
+    if (isNaN(cutKg) || cutKg <= 0) { summaryEl.innerHTML = `<span style="color:#fda4af;">Geçerli kilo girin.</span>`; return; }
+    if (cutKg > totalKg) { summaryEl.innerHTML = `<span style="color:#fda4af;">Mevcut kilodan fazla olamaz!</span>`; return; }
     const remKg = totalKg - cutKg;
     if (item.isWallQr) {
-      if (remKg === 0) {
-        summaryEl.innerHTML = `<span style="color:#86efac;"><strong>Son Düşüm:</strong> Kalan son ${formatKgWithTon(totalKg)} düşülecek ve Duvar QR tamamlanacak.</span>`;
-      } else {
-        summaryEl.innerHTML = `
-          <span style="color:#fde68a;"><strong>Duvar QR Düşümü:</strong> ${formatKgShort(cutKg)} düşülecek • </span>
-          <span style="color:#86efac;"><strong>Kalan Stok:</strong> ${formatKgWithTon(remKg)} (Aynı Duvar QR kalır)</span>
-        `;
-      }
-      return;
-    }
-
-    if (remKg === 0) {
-      summaryEl.innerHTML = `<span style="color:#86efac;"><strong>Tam Kesim:</strong> Rulonun tamamı (${formatKgWithTon(totalKg)}) Satılanlar'a aktarılacak.</span>`;
+      summaryEl.innerHTML = remKg === 0 ? `<span style="color:#86efac;">Son düşüm yapılacak.</span>` : `<span style="color:#fde68a;">Düşüm: ${formatKgShort(cutKg)}</span> • <span style="color:#86efac;">Kalan: ${formatKgWithTon(remKg)}</span>`;
     } else {
-      summaryEl.innerHTML = `
-        <span style="color:#fde68a;"><strong>Kısmi Kesim:</strong> ${formatKgShort(cutKg)} satılacak • </span>
-        <span style="color:#86efac;"><strong>Kalan ${formatKgShort(remKg)}</strong> için otomatik yeni QR üretilecek.</span>
-      `;
+      summaryEl.innerHTML = remKg === 0 ? `<span style="color:#86efac;">Tam kesim yapılacak.</span>` : `<span style="color:#fde68a;">Satılan: ${formatKgShort(cutKg)}</span> • <span style="color:#86efac;">Kalan ${formatKgShort(remKg)} için yeni QR üretilir.</span>`;
     }
   }
 
   window.openScanPopupByCode = function(code) {
     const item = items.find(i => i.id.toUpperCase() === code);
-    if (!item) {
-      alert(code + " kodlu sac kaydı bulunamadı.");
-      return;
-    }
+    if (!item) { alert(code + " kodlu sac kaydı bulunamadı."); return; }
+    popupItemId = item.id; const q = getQualityLabel(item); const cat = getCategoryLabel(item);
+    document.getElementById("popCode").textContent = item.id; document.getElementById("popQuality").textContent = `${cat} / ${q}`;
+    document.getElementById("popWidth").textContent = item.width + " mm"; document.getElementById("popThickness").textContent = formatThickness(item.thickness) + " mm";
+    document.getElementById("popWeight").textContent = formatKgWithTon(item.weight); document.getElementById("popCustomerInput").value = "";
 
-    popupItemId = item.id;
-    const q = getQualityLabel(item);
-    const cat = getCategoryLabel(item);
-
-    document.getElementById("popCode").textContent = item.id;
-    document.getElementById("popQuality").textContent = `${cat} / ${q}`;
-    document.getElementById("popWidth").textContent = item.width + " mm";
-    document.getElementById("popThickness").textContent = formatThickness(item.thickness) + " mm";
-    document.getElementById("popWeight").textContent = formatKgWithTon(item.weight);
-    document.getElementById("popCustomerInput").value = "";
-
-    const questionBox = document.getElementById("popupQuestionBox");
-    const returnOkBox = document.getElementById("popupReturnOkBox");
-    const returnExpiredBox = document.getElementById("popupReturnExpiredBox");
-    const cutForm = document.getElementById("popCutForm");
-    const confirmCutBtn = document.getElementById("popConfirmCutBtn");
-    const restoreBtn = document.getElementById("popRestoreBtn");
-    const wallStepBox = document.getElementById("wallStepSettingBox");
-    const fullOrStepBtn = document.getElementById("popFullOrStepBtn");
+    const questionBox = document.getElementById("popupQuestionBox"); const returnOkBox = document.getElementById("popupReturnOkBox");
+    const returnExpiredBox = document.getElementById("popupReturnExpiredBox"); const cutForm = document.getElementById("popCutForm");
+    const confirmCutBtn = document.getElementById("popConfirmCutBtn"); const restoreBtn = document.getElementById("popRestoreBtn");
+    const wallStepBox = document.getElementById("wallStepSettingBox"); const fullOrStepBtn = document.getElementById("popFullOrStepBtn");
     const badge = document.getElementById("popupBadge");
 
-    questionBox.style.display = "none";
-    returnOkBox.style.display = "none";
-    returnExpiredBox.style.display = "none";
-    cutForm.style.display = "none";
-    confirmCutBtn.style.display = "none";
-    restoreBtn.style.display = "none";
-    wallStepBox.style.display = "none";
+    questionBox.style.display = returnOkBox.style.display = returnExpiredBox.style.display = cutForm.style.display = confirmCutBtn.style.display = restoreBtn.style.display = wallStepBox.style.display = "none";
 
     if (item.status === "IN") {
       document.getElementById("popupTitle").textContent = item.isWallQr ? "Duvar QR Düşüm Onayı" : "Kesim Onayı";
-      document.getElementById("popDate").textContent = item.createdAt;
-      badge.textContent = item.isWallQr ? "DUVAR QR • STOKTA" : "STOKTA MEVCUT";
-      badge.className = "badge badge-in";
-
+      document.getElementById("popDate").textContent = item.createdAt; badge.textContent = item.isWallQr ? "DUVAR QR • STOKTA" : "STOKTA MEVCUT"; badge.className = "badge badge-in";
       if (item.isWallQr) {
         const defaultStep = Math.max(1, Math.round(Number(item.deductStepKg || 6000)));
-        const stepToUse = Math.min(defaultStep, Math.round(Number(item.weight || 0)));
-        questionBox.textContent = `Bu sacı kesiyorsun, onaylı musun? (${item.id} • Ayarlanan düşüm: ${formatKgShort(defaultStep)})`;
-        fullOrStepBtn.textContent = `Ayar (${formatKgShort(defaultStep)})`;
-        wallStepBox.style.display = "flex";
-        document.getElementById("popWallStepInput").value = String(defaultStep);
-        popCutWeightInput.value = String(stepToUse);
+        questionBox.textContent = `Bu sacı kesiyorsun, onaylı musun? (${item.id} • Ayar: ${formatKgShort(defaultStep)})`;
+        fullOrStepBtn.textContent = `Ayar (${formatKgShort(defaultStep)})`; wallStepBox.style.display = "flex";
+        document.getElementById("popWallStepInput").value = String(defaultStep); popCutWeightInput.value = String(Math.min(defaultStep, Math.round(Number(item.weight || 0))));
       } else {
         questionBox.textContent = `Bu sacı kesiyorsun, onaylı musun? (${item.id} • ${cat} • ${formatThickness(item.thickness)} mm • ${formatKgShort(item.weight)})`;
-        fullOrStepBtn.textContent = "Tamamı";
-        popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
+        fullOrStepBtn.textContent = "Tamamı"; popCutWeightInput.value = String(Math.round(Number(item.weight || 0)));
       }
-
-      questionBox.style.display = "block";
-      cutForm.style.display = "block";
-      confirmCutBtn.style.display = "inline-flex";
-      updatePartialCutPreview();
+      questionBox.style.display = cutForm.style.display = "block"; confirmCutBtn.style.display = "inline-flex"; updatePartialCutPreview();
     } else {
-      document.getElementById("popupTitle").textContent = "Kesilmiş / Satılmış Sac";
-      document.getElementById("popDate").textContent = item.soldAt || "-";
-      badge.textContent = "SATILANLARDA";
-      badge.className = "badge badge-out";
-
-      const soldMs = parseSoldTimestamp(item);
-      const elapsedMs = soldMs ? (Date.now() - soldMs) : null;
-
+      document.getElementById("popupTitle").textContent = "Kesilmiş / Satılmış Sac"; document.getElementById("popDate").textContent = item.soldAt || "-";
+      badge.textContent = "SATILANLARDA"; badge.className = "badge badge-out";
+      const soldMs = parseSoldTimestamp(item); const elapsedMs = soldMs ? (Date.now() - soldMs) : null;
       if (elapsedMs !== null && elapsedMs <= SEVEN_DAYS_MS) {
-        const remainingDays = Math.max(0, Math.ceil((SEVEN_DAYS_MS - elapsedMs) / (24 * 60 * 60 * 1000)));
-        returnOkBox.innerHTML = `
-          Bu sac <strong>${item.soldAt}</strong> tarihinde kesilmiş/satılmış görünüyor.<br>
-          <strong>1 haftalık geri alma süresi devam ediyor</strong> (Kalan süre: ~${remainingDays} gün). Vazgeçtiyseniz stoğa geri ekleyebilirsiniz.
-        `;
-        returnOkBox.style.display = "block";
-        restoreBtn.style.display = "inline-flex";
+        const remDays = Math.max(0, Math.ceil((SEVEN_DAYS_MS - elapsedMs) / (24 * 60 * 60 * 1000)));
+        returnOkBox.innerHTML = `<strong>${item.soldAt}</strong> tarihinde kesilmiş. 7 günlük geri alma süresi devam ediyor (~${remDays} gün).`;
+        returnOkBox.style.display = "block"; restoreBtn.style.display = "inline-flex";
       } else {
-        returnExpiredBox.innerHTML = `
-          Bu sac <strong>${item.soldAt || "-"}</strong> tarihinde kesilmiş/satılmış.<br>
-          <strong>1 haftalık (7 gün)</strong> stoğa geri ekleme süresi dolmuştur.
-        `;
+        returnExpiredBox.innerHTML = `<strong>${item.soldAt || "-"}</strong> tarihinde kesilmiş. 7 günlük geri alma süresi dolmuştur.`;
         returnExpiredBox.style.display = "block";
       }
     }
-
     document.getElementById("scanPopupModal").classList.add("open");
   };
 
-  window.closeScanPopup = function() {
-    document.getElementById("scanPopupModal").classList.remove("open");
-    popupItemId = null;
-  };
+  window.closeScanPopup = function() { document.getElementById("scanPopupModal").classList.remove("open"); popupItemId = null; };
 
   window.confirmCutFromPopup = function() {
-    if (!popupItemId) return;
-    const item = items.find(i => i.id === popupItemId);
-    if (!item || item.status !== "IN") return;
-
-    const totalKg = Math.round(Number(item.weight || 0));
-    const cutKg = parseKgInput(popCutWeightInput.value);
-
-    if (isNaN(cutKg) || cutKg <= 0) {
-      alert("Lütfen geçerli bir kesim/düşüm kilosu (kg) girin.");
-      return;
-    }
-    if (cutKg > totalKg) {
-      alert(`Girilen kilo (${formatKgShort(cutKg)}), mevcut kilodan (${formatKgShort(totalKg)}) fazla olamaz!`);
-      return;
-    }
-
-    const now = new Date();
-    const customerName = document.getElementById("popCustomerInput").value.trim() || "-";
-    const remainingKg = totalKg - cutKg;
-    const oldCode = item.id;
+    const item = items.find(i => i.id === popupItemId); if (!item || item.status !== "IN") return;
+    const totalKg = Math.round(Number(item.weight || 0)); const cutKg = parseKgInput(popCutWeightInput.value);
+    if (isNaN(cutKg) || cutKg <= 0 || cutKg > totalKg) { alert("Geçerli kesim kilosu girin."); return; }
+    const now = new Date(); const customerName = document.getElementById("popCustomerInput").value.trim() || "-";
+    const remainingKg = totalKg - cutKg; const oldCode = item.id;
 
     if (item.isWallQr) {
-      const soldEntry = {
-        id: generateCode("SAT"),
-        sourceWallId: item.id,
-        bvcCode: item.bvcCode || "",
-        category: getCategoryLabel(item),
-        quality: getQualityLabel(item),
-        width: item.width,
-        thickness: item.thickness,
-        weight: cutKg,
-        note: `${item.id} Duvar QR düşümü`,
-        status: "OUT",
-        createdAt: item.createdAt,
-        soldAt: now.toLocaleString("tr-TR"),
-        soldAtMs: now.getTime(),
-        soldIso: toIsoDate(now),
-        customer: customerName
-      };
-
-      items.unshift(soldEntry);
-
-      if (remainingKg === 0) {
-        item.weight = 0;
-        item.status = "OUT";
-        item.soldAt = now.toLocaleString("tr-TR");
-        item.soldAtMs = now.getTime();
-        item.soldIso = toIsoDate(now);
-        item.customer = customerName;
-      } else {
-        item.weight = remainingKg;
-      }
-
-      saveDB();
-      closeScanPopup();
-      if (currentView === "stock" || currentView === "sold") renderPages();
-      showDonePopup(
-        "Tamamlandı",
-        `<strong>${oldCode}</strong> Duvar QR'dan <strong>${formatKgShort(cutKg)}</strong> düşüldü.<br>Kalan Stok: <strong>${formatKgWithTon(remainingKg)}</strong>`
-      );
-      return;
+      items.unshift({ id: generateCode("SAT"), sourceWallId: item.id, bvcCode: item.bvcCode || "", category: getCategoryLabel(item), quality: getQualityLabel(item), width: item.width, thickness: item.thickness, weight: cutKg, note: `${item.id} Duvar QR düşümü`, status: "OUT", createdAt: item.createdAt, soldAt: now.toLocaleString("tr-TR"), soldAtMs: now.getTime(), soldIso: toIsoDate(now), customer: customerName });
+      if (remainingKg === 0) { item.weight = 0; item.status = "OUT"; item.soldAt = now.toLocaleString("tr-TR"); item.soldAtMs = now.getTime(); item.soldIso = toIsoDate(now); item.customer = customerName; }
+      else item.weight = remainingKg;
+      saveDB(); closeScanPopup(); showDonePopup("Tamamlandı", `<strong>${oldCode}</strong> Duvar QR'dan <strong>${formatKgShort(cutKg)}</strong> düşüldü.`); return;
     }
 
     if (remainingKg === 0) {
-      item.status = "OUT";
-      item.soldAt = now.toLocaleString("tr-TR");
-      item.soldAtMs = now.getTime();
-      item.soldIso = toIsoDate(now);
-      item.customer = customerName;
-
-      saveDB();
-      closeScanPopup();
-      if (currentView === "sold") renderPages();
-      showDonePopup(
-        "Tamamlandı",
-        `<strong>${oldCode}</strong> kodlu rulo (<strong>${formatKgWithTon(totalKg)}</strong>) stoktan düşüldü ve <strong>Satılanlar</strong> listesine aktarıldı.`
-      );
+      item.status = "OUT"; item.soldAt = now.toLocaleString("tr-TR"); item.soldAtMs = now.getTime(); item.soldIso = toIsoDate(now); item.customer = customerName;
+      saveDB(); closeScanPopup(); showDonePopup("Tamamlandı", `<strong>${oldCode}</strong> Satılanlar'a aktarıldı.`);
     } else {
-      const soldRecord = {
-        id: item.id,
-        bvcCode: item.bvcCode || "",
-        category: getCategoryLabel(item),
-        quality: getQualityLabel(item),
-        width: item.width,
-        thickness: item.thickness,
-        weight: cutKg,
-        note: item.note || "-",
-        status: "OUT",
-        createdAt: item.createdAt,
-        soldAt: now.toLocaleString("tr-TR"),
-        soldAtMs: now.getTime(),
-        soldIso: toIsoDate(now),
-        customer: customerName
-      };
-
-      const remainingItem = {
-        id: generateCode("GLV"),
-        bvcCode: item.bvcCode || "",
-        isWallQr: false,
-        deductStepKg: null,
-        category: getCategoryLabel(item),
-        quality: getQualityLabel(item),
-        width: item.width,
-        thickness: item.thickness,
-        weight: remainingKg,
-        note: item.note && item.note !== "-" ? `${item.note} (${item.id} kalanı)` : `${item.id} kalanı`,
-        status: "IN",
-        createdAt: now.toLocaleString("tr-TR"),
-        soldAt: null,
-        soldAtMs: null,
-        soldIso: null,
-        customer: ""
-      };
-
       const idx = items.findIndex(i => i.id === item.id);
-      if (idx !== -1) items[idx] = soldRecord;
-      items.unshift(remainingItem);
-
-      saveDB();
-      closeScanPopup();
-      if (currentView === "stock" || currentView === "sold") renderPages();
-      showDonePopup(
-        "Tamamlandı",
-        `<strong>${oldCode}</strong> kodlu rulodan <strong>${formatKgShort(cutKg)}</strong> satıldı.<br>Kalan <strong>${formatKgShort(remainingKg)}</strong> için yeni kod (<strong>${remainingItem.id}</strong>) ve QR etiket oluşturuldu.`
-      );
-      showQRModal(remainingItem.id, `KALAN RULO (${oldCode} Kalanı)`);
+      if (idx !== -1) items[idx] = { ...item, weight: cutKg, status: "OUT", soldAt: now.toLocaleString("tr-TR"), soldAtMs: now.getTime(), soldIso: toIsoDate(now), customer: customerName };
+      const remItem = { id: generateCode("GLV"), bvcCode: item.bvcCode || "", isWallQr: false, deductStepKg: null, category: getCategoryLabel(item), quality: getQualityLabel(item), width: item.width, thickness: item.thickness, weight: remainingKg, note: `${item.id} kalanı`, status: "IN", createdAt: now.toLocaleString("tr-TR"), soldAt: null, soldAtMs: null, soldIso: null, customer: "" };
+      items.unshift(remItem); saveDB(); closeScanPopup();
+      showDonePopup("Tamamlandı", `Kalan <strong>${formatKgShort(remainingKg)}</strong> için <strong>${remItem.id}</strong> QR üretildi.`);
+      showQRModal(remItem.id, `KALAN RULO (${oldCode} Kalanı)`);
     }
   };
 
   window.restoreFromPopup = function() {
-    if (!popupItemId) return;
-    const item = items.find(i => i.id === popupItemId);
-    if (!item || item.status !== "OUT") return;
-
-    const soldMs = parseSoldTimestamp(item);
-    if (soldMs === null || (Date.now() - soldMs) > SEVEN_DAYS_MS) {
-      alert("1 haftalık (7 gün) stoğa geri ekleme süresi dolduğu için bu ürün geri alınamaz.");
-      return;
-    }
-
+    const item = items.find(i => i.id === popupItemId); if (!item || item.status !== "OUT") return;
     if (item.sourceWallId) {
       const wallParent = items.find(w => w.id === item.sourceWallId);
-      if (wallParent) {
-        wallParent.weight = Math.round(Number(wallParent.weight || 0)) + Math.round(Number(item.weight || 0));
-        wallParent.status = "IN";
-        items = items.filter(x => x.id !== item.id);
-        saveDB();
-        closeScanPopup();
-        if (currentView === "stock" || currentView === "sold") renderPages();
-        showDonePopup(
-          "Tamamlandı",
-          `<strong>${formatKgShort(item.weight)}</strong> geri alındı ve <strong>${wallParent.id}</strong> Duvar QR stoğuna eklendi.`
-        );
-        return;
-      }
+      if (wallParent) { wallParent.weight = Math.round(Number(wallParent.weight || 0)) + Math.round(Number(item.weight || 0)); wallParent.status = "IN"; items = items.filter(x => x.id !== item.id); saveDB(); closeScanPopup(); showDonePopup("Tamamlandı", "Duvar QR stoğuna geri eklendi."); return; }
     }
-
-    item.status = "IN";
-    item.soldAt = null;
-    item.soldAtMs = null;
-    item.soldIso = null;
-
-    saveDB();
-    closeScanPopup();
-    if (currentView === "stock") renderPages();
-    showDonePopup(
-      "Tamamlandı",
-      `<strong>${item.id}</strong> kodlu rulo (<strong>${formatKgShort(item.weight)}</strong>) tekrar aktif stoğa eklendi.`
-    );
+    item.status = "IN"; item.soldAt = null; item.soldAtMs = null; item.soldIso = null;
+    saveDB(); closeScanPopup(); showDonePopup("Tamamlandı", `<strong>${item.id}</strong> tekrar stoğa eklendi.`);
   };
 
   function setCamButtonState(isOn) {
-    const btn = document.getElementById("camSquareBtn");
-    cameraActive = isOn;
-    if (isOn) {
-      btn.innerHTML = `<span class="cam-emoji">⏹</span><span>KAMERAYI KAPAT</span>`;
-      btn.classList.add("active-cam");
-    } else {
-      btn.innerHTML = `<span class="cam-emoji">📷</span><span>KAMERA OKUT</span>`;
-      btn.classList.remove("active-cam");
-    }
+    const btn = document.getElementById("camSquareBtn"); cameraActive = isOn;
+    btn.innerHTML = isOn ? `<span class="cam-emoji">⏹</span><span>KAMERAYI KAPAT</span>` : `<span class="cam-emoji">📷</span><span>KAMERA OKUT</span>`;
+    btn.classList.toggle("active-cam", isOn);
   }
 
   window.toggleCamera = function() {
     const readerEl = document.getElementById("reader");
-    if (cameraActive && html5QrCode) {
-      html5QrCode.stop().then(() => {
-        html5QrCode.clear();
-        readerEl.style.display = "none";
-        setCamButtonState(false);
-      }).catch(() => {
-        readerEl.style.display = "none";
-        setCamButtonState(false);
-      });
-      return;
-    }
-
-    readerEl.style.display = "block";
-    html5QrCode = new Html5Qrcode("reader");
-    setCamButtonState(true);
-
+    if (cameraActive && html5QrCode) { html5QrCode.stop().then(() => { html5QrCode.clear(); readerEl.style.display = "none"; setCamButtonState(false); }).catch(() => { readerEl.style.display = "none"; setCamButtonState(false); }); return; }
+    readerEl.style.display = "block"; html5QrCode = new Html5Qrcode("reader"); setCamButtonState(true);
     const onSuccess = (decodedText) => {
       const code = decodedText.trim().toUpperCase();
-      html5QrCode.stop().then(() => {
-        html5QrCode.clear();
-        readerEl.style.display = "none";
-        setCamButtonState(false);
-        openScanPopupByCode(code);
-      }).catch(() => {
-        readerEl.style.display = "none";
-        setCamButtonState(false);
-        openScanPopupByCode(code);
-      });
+      html5QrCode.stop().finally(() => { html5QrCode.clear(); readerEl.style.display = "none"; setCamButtonState(false); openScanPopupByCode(code); });
     };
-
-    html5QrCode.start(
-      { facingMode: "environment" },
-      { fps: 12, qrbox: { width: 220, height: 220 } },
-      onSuccess,
-      () => {}
-    ).catch(async () => {
-      try {
-        const cameras = await Html5Qrcode.getCameras();
-        if (cameras && cameras.length > 0) {
-          await html5QrCode.start(
-            cameras[0].id,
-            { fps: 12, qrbox: { width: 220, height: 220 } },
-            onSuccess,
-            () => {}
-          );
-        } else {
-          throw new Error("Kamera bulunamadı.");
-        }
-      } catch (err) {
-        readerEl.style.display = "none";
-        setCamButtonState(false);
-        alert("Kamera açılamadı: " + (err && err.message ? err.message : err) + "\nTarayıcıda kamera izninin açık olduğundan emin olun.");
-      }
-    });
+    html5QrCode.start({ facingMode: "environment" }, { fps: 12, qrbox: { width: 220, height: 220 } }, onSuccess, () => {}).catch(() => { readerEl.style.display = "none"; setCamButtonState(false); alert("Kamera açılamadı."); });
   };
 
-  window.setThicknessFilter = function(val) {
-    selectedThickness = val;
-    if (val !== "ALL") {
-      document.getElementById("thickMinInput").value = "";
-      document.getElementById("thickMaxInput").value = "";
-      thickRangeMin = null;
-      thickRangeMax = null;
-    }
-    renderPages();
-  };
+  window.setThicknessFilter = function(val) { selectedThickness = val; if (val !== "ALL") { document.getElementById("thickMinInput").value = ""; document.getElementById("thickMaxInput").value = ""; thickRangeMin = thickRangeMax = null; } renderPages(); };
+  window.setSoldThicknessFilter = function(val) { selectedSoldThickness = val; renderPages(); };
+  window.setQualityFilter = function(q) { selectedQuality = q; ["ALL", "A1", "A2", "A3"].forEach(k => { const b = document.getElementById("qBtn" + k); if (b) b.classList.toggle("active", k === q); }); renderPages(); };
 
-  window.setSoldThicknessFilter = function(val) {
-    selectedSoldThickness = val;
-    renderPages();
-  };
-
-  window.setQualityFilter = function(q) {
-    selectedQuality = q;
-    ["ALL", "A1", "A2", "A3"].forEach(key => {
-      const btn = document.getElementById("qBtn" + key);
-      if (btn) btn.classList.toggle("active", key === q);
-    });
-    renderPages();
-  };
-
-  function getCategoryFilteredStock(allInStock) {
-    if (selectedCategoryView === "ALL") return allInStock;
-    return allInStock.filter(i => getCategoryLabel(i) === selectedCategoryView);
-  }
-
+  function getCategoryFilteredStock(allInStock) { return selectedCategoryView === "ALL" ? allInStock : allInStock.filter(i => getCategoryLabel(i) === selectedCategoryView); }
   function matchesThicknessCondition(itemThickness) {
     const t = Number(Number(itemThickness).toFixed(2));
-    if (thickRangeMin !== null || thickRangeMax !== null) {
-      const lo = thickRangeMin !== null ? thickRangeMin : 0;
-      const hi = thickRangeMax !== null ? thickRangeMax : Infinity;
-      const minBound = Math.min(lo, hi);
-      const maxBound = Math.max(lo, hi);
-      return t >= minBound - 0.0001 && t <= maxBound + 0.0001;
-    }
-    if (selectedThickness !== "ALL") {
-      return Number(itemThickness).toFixed(2) === selectedThickness;
-    }
-    return true;
+    if (thickRangeMin !== null || thickRangeMax !== null) return t >= Math.min(thickRangeMin ?? 0, thickRangeMax ?? Infinity) - 0.0001 && t <= Math.max(thickRangeMin ?? 0, thickRangeMax ?? Infinity) + 0.0001;
+    return selectedThickness === "ALL" || Number(itemThickness).toFixed(2) === selectedThickness;
   }
 
   function renderThicknessChips(catStockList) {
-    const chipsContainer = document.getElementById("thicknessChips");
-    const groups = {};
-
-    catStockList.forEach(item => {
-      const key = Number(item.thickness).toFixed(2);
-      if (!groups[key]) groups[key] = { count: 0, kg: 0 };
-      groups[key].count += 1;
-      groups[key].kg += parseFloat(item.weight || 0);
-    });
-
-    if (selectedThickness !== "ALL" && !groups[selectedThickness]) {
-      selectedThickness = "ALL";
-    }
-
+    const chipsContainer = document.getElementById("thicknessChips"); const groups = {};
+    catStockList.forEach(item => { const k = Number(item.thickness).toFixed(2); if (!groups[k]) groups[k] = { count: 0, kg: 0 }; groups[k].count++; groups[k].kg += parseFloat(item.weight || 0); });
     const sortedKeys = Object.keys(groups).sort((a, b) => parseFloat(a) - parseFloat(b));
     const totalCatKg = catStockList.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
-
-    let html = `
-      <button type="button" class="thick-chip ${(selectedThickness === "ALL" && thickRangeMin === null && thickRangeMax === null) ? "active" : ""}" onclick="setThicknessFilter('ALL')">
-        Tümü <small>(${catStockList.length} Adet - ${formatKgShort(totalCatKg)})</small>
-      </button>
-    `;
-
-    sortedKeys.forEach(k => {
-      const g = groups[k];
-      const isChipActive = (thickRangeMin === null && thickRangeMax === null && selectedThickness === k);
-      html += `
-        <button type="button" class="thick-chip ${isChipActive ? "active" : ""}" onclick="setThicknessFilter('${k}')">
-          ${k} mm <small>(${g.count} Adet - ${formatKgShort(g.kg)})</small>
-        </button>
-      `;
-    });
-
+    let html = `<button type="button" class="thick-chip ${(selectedThickness === "ALL" && thickRangeMin === null && thickRangeMax === null) ? "active" : ""}" onclick="setThicknessFilter('ALL')">Tümü <small>(${catStockList.length} Adet - ${formatKgShort(totalCatKg)})</small></button>`;
+    sortedKeys.forEach(k => { const g = groups[k]; html += `<button type="button" class="thick-chip ${(thickRangeMin === null && thickRangeMax === null && selectedThickness === k) ? "active" : ""}" onclick="setThicknessFilter('${k}')">${k} mm <small>(${g.count} Adet - ${formatKgShort(g.kg)})</small></button>`; });
     chipsContainer.innerHTML = html;
-
-    const filteredByThickAndQual = catStockList.filter(i => {
-      const matchThick = matchesThicknessCondition(i.thickness);
-      const matchQual = selectedQuality === "ALL" || getQualityLabel(i) === selectedQuality;
-      return matchThick && matchQual;
-    });
-
-    const filteredKg = filteredByThickAndQual.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
-    const catText = selectedCategoryView === "ALL" ? "Tüm Kategoriler" : selectedCategoryView;
-
-    let thickText = "Tüm Kalınlıklar";
-    if (thickRangeMin !== null || thickRangeMax !== null) {
-      const minStr = thickRangeMin !== null ? thickRangeMin.toFixed(2) : "0.00";
-      const maxStr = thickRangeMax !== null ? thickRangeMax.toFixed(2) : "∞";
-      thickText = `${minStr} - ${maxStr} mm`;
-    } else if (selectedThickness !== "ALL") {
-      thickText = `${selectedThickness} mm`;
-    }
-
-    const qualText = selectedQuality === "ALL" ? "Tüm Kaliteler" : selectedQuality;
-
-    document.getElementById("selectedThicknessInfo").textContent =
-      `${catText} • ${thickText} • ${qualText}: ${filteredByThickAndQual.length} Rulo | ${(filteredKg / 1000).toFixed(3)} Ton`;
-
-    const rangePill = document.getElementById("rangeSummaryPill");
-    if (thickRangeMin !== null || thickRangeMax !== null) {
-      rangePill.textContent = `Aralıkta ${filteredByThickAndQual.length} Rulo • ${(filteredKg / 1000).toFixed(3)} Ton (${formatKgShort(filteredKg)})`;
-    } else {
-      rangePill.textContent = `Toplam: ${(filteredKg / 1000).toFixed(3)} Ton`;
-    }
+    const filtered = catStockList.filter(i => matchesThicknessCondition(i.thickness) && (selectedQuality === "ALL" || getQualityLabel(i) === selectedQuality));
+    const filteredKg = filtered.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
+    document.getElementById("selectedThicknessInfo").textContent = `${filtered.length} Rulo | ${(filteredKg / 1000).toFixed(3)} Ton`;
+    document.getElementById("rangeSummaryPill").textContent = `Toplam: ${(filteredKg / 1000).toFixed(3)} Ton`;
   }
 
   function renderSoldThicknessChips(allSold) {
-    const chipsContainer = document.getElementById("soldThicknessChips");
-    const groups = {};
-
-    allSold.forEach(item => {
-      const key = Number(item.thickness).toFixed(2);
-      if (!groups[key]) groups[key] = { count: 0, kg: 0 };
-      groups[key].count += 1;
-      groups[key].kg += parseFloat(item.weight || 0);
-    });
-
-    if (selectedSoldThickness !== "ALL" && !groups[selectedSoldThickness]) {
-      selectedSoldThickness = "ALL";
-    }
-
+    const chipsContainer = document.getElementById("soldThicknessChips"); const groups = {};
+    allSold.forEach(item => { const k = Number(item.thickness).toFixed(2); if (!groups[k]) groups[k] = { count: 0, kg: 0 }; groups[k].count++; groups[k].kg += parseFloat(item.weight || 0); });
     const sortedKeys = Object.keys(groups).sort((a, b) => parseFloat(a) - parseFloat(b));
     const totalSoldKg = allSold.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
-
-    let html = `
-      <button type="button" class="thick-chip ${selectedSoldThickness === "ALL" ? "active" : ""}" onclick="setSoldThicknessFilter('ALL')">
-        Tümü <small>(${allSold.length} Satış - ${formatKgShort(totalSoldKg)})</small>
-      </button>
-    `;
-
-    sortedKeys.forEach(k => {
-      const g = groups[k];
-      html += `
-        <button type="button" class="thick-chip ${selectedSoldThickness === k ? "active" : ""}" onclick="setSoldThicknessFilter('${k}')">
-          ${k} mm <small>(${g.count} Satış - ${formatKgShort(g.kg)})</small>
-        </button>
-      `;
-    });
-
+    let html = `<button type="button" class="thick-chip ${selectedSoldThickness === "ALL" ? "active" : ""}" onclick="setSoldThicknessFilter('ALL')">Tümü <small>(${allSold.length} Satış)</small></button>`;
+    sortedKeys.forEach(k => { const g = groups[k]; html += `<button type="button" class="thick-chip ${selectedSoldThickness === k ? "active" : ""}" onclick="setSoldThicknessFilter('${k}')">${k} mm <small>(${g.count} Satış)</small></button>`; });
     chipsContainer.innerHTML = html;
-
-    const infoEl = document.getElementById("selectedSoldThicknessInfo");
-    if (selectedSoldThickness === "ALL") {
-      infoEl.textContent = `Tümü: ${allSold.length} Satış | ${formatKgWithTon(totalSoldKg)}`;
-    } else {
-      const g = groups[selectedSoldThickness];
-      infoEl.textContent = `Seçili Kalınlık (${selectedSoldThickness} mm): ${g.count} Satış | Toplam ${formatKgWithTon(g.kg)}`;
-    }
+    document.getElementById("selectedSoldThicknessInfo").textContent = `${allSold.length} Satış | ${formatKgWithTon(totalSoldKg)}`;
   }
 
   function renderDetailBoxHtml(item) {
-    const q = getQualityLabel(item);
-    const bvc = item.bvcCode ? item.bvcCode : "-";
-    const note = item.note ? item.note : "-";
-    const dateVal = item.status === "OUT" ? (item.soldAt || item.createdAt || "-") : (item.createdAt || "-");
-    const dateLabel = item.status === "OUT" ? "Çıkış / Giriş" : "Giriş Tarihi";
-    return `
-      <div class="row-detail-box">
-        <div class="row-detail-grid">
-          <div><span>Kalite:</span> <strong>${q}</strong></div>
-          <div><span>BVC Kodu:</span> <strong>${bvc}</strong></div>
-          <div><span>${dateLabel}:</span> <strong>${dateVal}</strong></div>
-          <div><span>Konum / Not:</span> <strong>${note}</strong></div>
-        </div>
-      </div>
-    `;
+    return `<div class="row-detail-box"><div class="row-detail-grid"><div><span>Kalite:</span> <strong>${getQualityLabel(item)}</strong></div><div><span>BVC Kodu:</span> <strong>${item.bvcCode || "-"}</strong></div><div><span>Tarih:</span> <strong>${item.status === "OUT" ? (item.soldAt || "-") : item.createdAt}</strong></div><div><span>Konum / Not:</span> <strong>${item.note || "-"}</strong></div></div></div>`;
   }
 
   window.renderPages = function() {
     if (currentView !== "stock" && currentView !== "sold") return;
+    const rawQuery = searchQuery.trim().toLowerCase(); const normQuery = rawQuery.replace(",", ".");
+    const matchFn = (i) => !rawQuery || i.id.toLowerCase().includes(rawQuery) || getCategoryLabel(i).toLowerCase().includes(rawQuery) || getQualityLabel(i).toLowerCase().includes(rawQuery) || String(i.bvcCode || "").toLowerCase().includes(rawQuery) || String(i.width).includes(rawQuery) || formatThickness(i.thickness).includes(normQuery) || String(i.weight).includes(rawQuery);
 
-    const rawQuery = searchQuery.trim().toLowerCase();
-    const normQuery = rawQuery.replace(",", ".");
-
-    const matchFn = (i) => {
-      const qVal = getQualityLabel(i).toLowerCase();
-      const catVal = getCategoryLabel(i).toLowerCase();
-      const bvcVal = String(i.bvcCode || "").toLowerCase();
-      const thickFormatted = formatThickness(i.thickness);
-      return !rawQuery ||
-        i.id.toLowerCase().includes(rawQuery) ||
-        catVal.includes(rawQuery) ||
-        qVal.includes(rawQuery) ||
-        bvcVal.includes(rawQuery) ||
-        String(i.width).includes(rawQuery) ||
-        thickFormatted.includes(normQuery) ||
-        String(i.weight).includes(rawQuery) ||
-        (i.note && i.note.toLowerCase().includes(rawQuery)) ||
-        (i.customer && i.customer.toLowerCase().includes(rawQuery)) ||
-        (i.soldAt && i.soldAt.toLowerCase().includes(rawQuery));
-    };
-
-    const allInStock = items.filter(i => i.status === "IN");
-    const allSold = items.filter(i => i.status === "OUT");
+    const allInStock = items.filter(i => i.status === "IN"); const allSold = items.filter(i => i.status === "OUT");
     const catStockBase = getCategoryFilteredStock(allInStock);
+    renderThicknessChips(catStockBase); renderSoldThicknessChips(allSold);
 
-    renderThicknessChips(catStockBase);
-    renderSoldThicknessChips(allSold);
-
-    const stockList = catStockBase.filter(i => {
-      const matchThick = matchesThicknessCondition(i.thickness);
-      const matchQual = selectedQuality === "ALL" || getQualityLabel(i) === selectedQuality;
-      return matchThick && matchQual && matchFn(i);
-    });
-
-    const todayStr = toIsoDate(new Date());
-    const monthStr = todayStr.slice(0, 7);
-
+    const stockList = catStockBase.filter(i => matchesThicknessCondition(i.thickness) && (selectedQuality === "ALL" || getQualityLabel(i) === selectedQuality) && matchFn(i));
+    const todayStr = toIsoDate(new Date()); const monthStr = todayStr.slice(0, 7);
     const allMonthlyItems = allSold.filter(i => parseRecordDate(i).startsWith(monthStr));
     const allMonthlyKg = allMonthlyItems.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
-
-    const soldList = allSold.filter(i => {
-      const matchThick = selectedSoldThickness === "ALL" || Number(i.thickness).toFixed(2) === selectedSoldThickness;
-      const matchDate = soldShowAllDates || (parseRecordDate(i) === (selectedSoldDate || todayStr));
-      return matchThick && matchDate && matchFn(i);
-    });
+    const soldList = allSold.filter(i => (selectedSoldThickness === "ALL" || Number(i.thickness).toFixed(2) === selectedSoldThickness) && (soldShowAllDates || parseRecordDate(i) === (selectedSoldDate || todayStr)) && matchFn(i));
 
     const stockKg = stockList.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
     const soldKg = soldList.reduce((s, i) => s + parseFloat(i.weight || 0), 0);
 
-    document.getElementById("statCount").textContent = stockList.length + " Adet";
-    document.getElementById("statCatLabel").textContent =
-      selectedCategoryView === "ALL" ? "Tüm Kategoriler" : `Kategori: ${selectedCategoryView}`;
-    document.getElementById("statWeight").textContent = formatKgShort(stockKg);
-    document.getElementById("statWeightTon").textContent = (stockKg / 1000).toFixed(3) + " Ton";
-
     document.getElementById("stockPageSummary").textContent = `${stockList.length} Kalem | ${formatKgWithTon(stockKg)}`;
     document.getElementById("soldPageSummary").textContent = `${soldList.length} Satış | ${formatKgWithTon(soldKg)}`;
-
     document.getElementById("monthlySoldKg").textContent = formatKgShort(allMonthlyKg);
     document.getElementById("monthlySoldCount").textContent = `${allMonthlyItems.length} Satış (${monthStr})`;
-
     document.getElementById("filteredSoldKg").textContent = formatKgShort(soldKg);
     document.getElementById("filteredSoldCount").textContent = `${soldList.length} Satış (${(soldKg / 1000).toFixed(3)} Ton)`;
 
-    const stockBody = document.getElementById("stockTableBody");
-    stockBody.innerHTML = stockList.length === 0
-      ? `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:25px;">Seçili filtreye uygun stok kaydı yok.</td></tr>`
+    document.getElementById("stockTableBody").innerHTML = stockList.length === 0
+      ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:25px;">Stok kaydı yok.</td></tr>`
       : stockList.map(i => {
-        const wallBadge = i.isWallQr
-          ? `<span class="badge badge-wall">DUVAR QR (-${formatKgShort(i.deductStepKg || 6000)})</span>`
-          : "";
         const isOpen = !!expandedRowIds[i.id];
-        return `
-          <tr>
-            <td><strong>${i.id}</strong>${wallBadge}</td>
-            <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
-            <td>${i.width} mm</td>
-            <td><strong>${formatThickness(i.thickness)} mm</strong></td>
-            <td><strong>${formatKgShort(i.weight)}</strong></td>
-            <td>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-blue btn-sm" onclick="openEditModal('${i.id}')">Düzenle</button>
-                <button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button>
-                <button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">${i.isWallQr ? "Düşüm / Ayar" : "Kesim Onayı"}</button>
-                <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
-                <button class="btn btn-dark btn-sm" onclick="toggleRowDetails('${i.id}')">${isOpen ? "Kapat" : "Detaylar"}</button>
-              </div>
-              ${isOpen ? renderDetailBoxHtml(i) : ""}
-            </td>
-          </tr>
-        `;
+        return `<tr><td><strong>${i.id}</strong>${i.isWallQr ? `<span class="badge badge-wall">DUVAR QR</span>` : ""}</td><td>${renderCategoryBadge(getCategoryLabel(i))}</td><td>${i.width} mm</td><td><strong>${formatThickness(i.thickness)} mm</strong></td><td><strong>${formatKgShort(i.weight)}</strong></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-blue btn-sm" onclick="openEditModal('${i.id}')">Düzenle</button><button class="btn btn-dark btn-sm" onclick="showQRModal('${i.id}')">QR Etiket</button><button class="btn btn-success btn-sm" onclick="openScanPopupByCode('${i.id}')">${i.isWallQr ? "Düşüm / Ayar" : "Kesim Onayı"}</button><button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button><button class="btn btn-dark btn-sm" onclick="toggleRowDetails('${i.id}')">${isOpen ? "Kapat" : "Detaylar"}</button></div>${isOpen ? renderDetailBoxHtml(i) : ""}</td></tr>`;
       }).join("");
 
-    const soldBody = document.getElementById("soldTableBody");
-    soldBody.innerHTML = soldList.length === 0
-      ? `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:25px;">Seçili tarih/filtrede satış kaydı yok.</td></tr>`
+    document.getElementById("soldTableBody").innerHTML = soldList.length === 0
+      ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:25px;">Bugün/seçili tarihte satış kaydı yok.</td></tr>`
       : soldList.map(i => {
-        const soldMs = parseSoldTimestamp(i);
-        const canRestore = soldMs !== null && (Date.now() - soldMs) <= SEVEN_DAYS_MS;
-        const isOpen = !!expandedRowIds[i.id];
-        return `
-          <tr>
-            <td><strong>${i.id}</strong>${i.sourceWallId ? `<span class="badge badge-wall">${i.sourceWallId}</span>` : ""}</td>
-            <td>${renderCategoryBadge(getCategoryLabel(i))}</td>
-            <td>${i.width} mm</td>
-            <td><strong>${formatThickness(i.thickness)} mm</strong></td>
-            <td><strong>${formatKgShort(i.weight)}</strong></td>
-            <td>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${canRestore
-                  ? `<button class="btn btn-dark btn-sm" onclick="openScanPopupByCode('${i.id}')">Stoğa Geri Ekle (7 Gün)</button>`
-                  : `<span style="color:var(--muted); font-size:12px; align-self:center;">7 gün geçti</span>`
-                }
-                <button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button>
-                <button class="btn btn-dark btn-sm" onclick="toggleRowDetails('${i.id}')">${isOpen ? "Kapat" : "Detaylar"}</button>
-              </div>
-              ${isOpen ? renderDetailBoxHtml(i) : ""}
-            </td>
-          </tr>
-        `;
+        const soldMs = parseSoldTimestamp(i); const canRestore = soldMs !== null && (Date.now() - soldMs) <= SEVEN_DAYS_MS; const isOpen = !!expandedRowIds[i.id];
+        return `<tr><td><strong>${i.id}</strong>${i.sourceWallId ? `<span class="badge badge-wall">${i.sourceWallId}</span>` : ""}</td><td>${renderCategoryBadge(getCategoryLabel(i))}</td><td>${i.width} mm</td><td><strong>${formatThickness(i.thickness)} mm</strong></td><td><strong>${formatKgShort(i.weight)}</strong></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;">${canRestore ? `<button class="btn btn-dark btn-sm" onclick="openScanPopupByCode('${i.id}')">Stoğa Geri Ekle (7 Gün)</button>` : `<span style="color:var(--muted);font-size:12px;">7 gün geçti</span>`}<button class="btn btn-primary btn-sm" onclick="deleteItem('${i.id}')">Sil</button><button class="btn btn-dark btn-sm" onclick="toggleRowDetails('${i.id}')">${isOpen ? "Kapat" : "Detaylar"}</button></div>${isOpen ? renderDetailBoxHtml(i) : ""}</td></tr>`;
       }).join("");
   };
 
-  window.deleteItem = function(id) {
-    pendingDeleteId = id;
-    document.getElementById("deleteConfirmText").innerHTML =
-      `<strong>${id}</strong> kodlu ürünü silmek istediğinden emin misin?`;
-    document.getElementById("deleteConfirmModal").classList.add("open");
-  };
-
-  window.closeDeleteModal = function() {
-    document.getElementById("deleteConfirmModal").classList.remove("open");
-    pendingDeleteId = null;
-  };
-
-  window.confirmDeleteItem = function() {
-    if (!pendingDeleteId) return;
-    const idToDelete = pendingDeleteId;
-    items = items.filter(i => i.id !== idToDelete);
-    delete expandedRowIds[idToDelete];
-    saveDB();
-    closeDeleteModal();
-    showDonePopup("Tamamlandı", `<strong>${idToDelete}</strong> kodlu ürün silindi.`);
-  };
+  window.deleteItem = function(id) { pendingDeleteId = id; document.getElementById("deleteConfirmText").innerHTML = `<strong>${id}</strong> kodlu ürünü silmek istediğinden emin misin?`; document.getElementById("deleteConfirmModal").classList.add("open"); };
+  window.closeDeleteModal = function() { document.getElementById("deleteConfirmModal").classList.remove("open"); pendingDeleteId = null; };
+  window.confirmDeleteItem = function() { if (!pendingDeleteId) return; const id = pendingDeleteId; items = items.filter(i => i.id !== id); delete expandedRowIds[id]; saveDB(); closeDeleteModal(); showDonePopup("Tamamlandı", `<strong>${id}</strong> silindi.`); };
 
   syncSoldDateControls();
   syncFireLimitInputs();
